@@ -1,0 +1,190 @@
+.Card {
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 3px;
+}
+
+.Card .card-errors {
+  display: none;
+  margin: 0;
+  width: 100%;
+  padding: 10px 15px;
+  background: #ffe6e6;
+  color: red;
+  font-size: 13px;
+  border-radius: 0 0 3px 3px;
+}
+
+.StripeElement {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background-color: white;
+  box-shadow: 0 1px 3px 0 #e6ebf1;
+  transition: box-shadow 150ms ease;
+}
+
+.StripeElement--focus {
+  box-shadow: 0 1px 3px 0 #cfd7df;
+}
+
+.StripeElement--invalid {
+  border-color: #fa755a;
+}
+
+.StripeElement--webkit-autofill {
+  background-color: #fefde5 !important;
+}
+
+.Invoices {
+  margin-top: 2em;
+}
+
+.Subscription .UpdatePayment {
+  margin-top: 10px;
+}
+
+.Subscription .UpdatePayment .Card {
+  margin-bottom: 10px;
+}
+
+.Subscription .Invoices .label {
+  position: relative;
+  top: -1px;
+}
+@media screen and (min-width: 768px) {
+  .Subscription .list-group-item .btn {
+    margin-top: 0;
+  }
+
+  .Subscription .cancel-link {
+    float: right;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .page-header {
+    margin-top: 20px;
+  }
+}
+
+.Plans {
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 3px;
+}
+
+.Plans .Plan {
+  display: block;
+  padding: 15px;
+  margin: 0;
+}
+
+.Plans .Plan input {
+  margin-right: 10px;
+}
+
+.Plans .Plan:not(:last-child) {
+  border-bottom: 1px solid #eee;
+}
+
+.Plans .Plan.current {
+  pointer-events: none;
+}
+
+.Plans .Plan.current:after {
+  float: right;
+  content: "Current Plan";
+  background: #5cb85c;
+  border: 1px solid #4cae4c;
+  color: #fff;
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-left: 10px;
+}
+
+.Plans .Plan:hover {
+  cursor: pointer;
+  background: #f3f3f3;
+}
+
+.Signup {
+  margin-bottom: 40px;
+}
+
+.Signup form + p {
+  margin-top: 20px;
+}
+
+.Signup .Plans {
+  margin-bottom: 20px;
+}
+
+.Signup .Card {
+  margin-bottom: 20px;
+}
+
+.Subscription .alert {
+  position: relative;
+  z-index: 5;
+  margin: -11px -16px;
+  border-radius: 3px 3px 0 0;
+}
+
+.Subscription .alert a {
+  text-decoration: underline;
+}
+
+.Subscription .alert.alert-success {
+  border: 1px solid #b2dba1;
+}
+
+.Subscription .alert.alert-success a {
+  color: #3c763d;
+}
+
+.Subscription .alert.alert-warning {
+  border: 1px solid #f0db70;
+}
+
+.Subscription .alert.alert-danger {
+  border: 1px solid #dca7a7;
+}
+
+.Subscription .alert.alert-info {
+  border: 1px solid #9acfea;
+}
+
+.Subscription .row div[class^="col-"]:nth-child(1) p,
+.Subscription .row div[class^="col-"]:nth-child(2) p {
+  margin: 7px 0 0 0;
+}
+
+.Subscription .list-group-item .btn {
+  margin-top: 10px;
+}
+
+.Subscription .ChangePlan {
+  margin-top: 10px;
+}
+
+.Subscription .ChangePlan .Plans {
+  margin-bottom: 10px;
+}
+
+.Subscription .UpdatePayment {
+  margin-top: 10px;
+}
+
+.Subscription .UpdatePayment .Card {
+  margin-bottom: 10px;
+}
+
+.Subscription .Invoices .label {
+  position: relative;
+  top: -1px;
+}

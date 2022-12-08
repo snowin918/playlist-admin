@@ -1,0 +1,83 @@
+@tailwind components;
+@layer components {
+  #__next {
+    @apply h-full;
+  }
+  html,
+  body {
+    @apply h-full;
+  }
+  .touchPadButton {
+    @apply border-gray-200 hover:border-gray-300;
+  }
+  .touchPadButton.middle {
+    @apply border-l border-r border-gray-200 hover:border-gray-300;
+  }
+}
+
+.touchpadOutput {
+  -webkit-transition: background-color 0.25s; /* For Safari 3.1 to 6.0 */
+  transition: background-color 0.25s;
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  font-size: calc(1.4rem + 2vh + 4vw);
+}
+.trainLockup {
+  bottom: 0.1em;
+  right: 0.1em;
+}
+
+.dataLockup {
+  top: 0.15em;
+  left: 0.15em;
+}
+
+.dark .touchpadOutput {
+  background-color: black !important;
+}
+.light .touchpadOutput {
+  background-color: white !important;
+}
+
+.light .touchpadOutput.correct,
+.dark .touchpadOutput.correct {
+  background-color: rgb(47, 199, 30, 0.25) !important;
+  border-color: rgb(47, 199, 30, 0.25) !important;
+}
+
+.light .touchpadOutput.wrong,
+.dark .touchpadOutput.wrong {
+  background-color: rgb(255, 0, 0, 0.25) !important;
+  border-color: rgb(255, 0, 0, 0.25) !important;
+}
+
+.touchPad {
+  display: flex;
+  flex-flow: column;
+  flex: 0 0 auto;
+}
+
+.touchPadButton {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.touchPadButton.left {
+  flex-basis: 33%;
+}
+
+.touchPadButton.middle {
+  flex: 1;
+}
+
+.touchPadButton.right {
+  flex-basis: 33%;
+}
+
+.touchPadButton.one {
+}

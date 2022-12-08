@@ -1,0 +1,78 @@
+/*********************************/
+/*             Contact           */
+/*===============================*/
+
+.Plans {
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 3px;
+}
+
+.Plans .Plan {
+  display: block;
+  padding: 15px;
+  margin: 0;
+}
+
+.Plans .Plan input {
+  margin-right: 10px;
+}
+
+.Plans .Plan:not(:last-child) {
+  border-bottom: 1px solid #eee;
+}
+
+.Plans .Plan.current {
+  pointer-events: none;
+}
+
+.Plans .Plan.current:after {
+  float: right;
+  content: "Current Plan";
+  background: #5cb85c;
+  border: 1px solid #4cae4c;
+  color: #fff;
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-left: 10px;
+}
+
+.Plans .Plan:hover {
+  cursor: pointer;
+  background: #f3f3f3;
+}
+
+.form-input {
+  @apply w-full py-2 px-3 border border-inherit dark:border-gray-800 dark:bg-slate-900 dark:text-slate-200 rounded h-10 outline-none bg-transparent;
+  &:focus {
+    @apply border-indigo-600 shadow-none;
+  }
+}
+
+/* Validation */
+.error {
+  @apply my-2 mx-0 hidden text-red-600;
+}
+
+#ajaxsuccess {
+  @apply text-base w-full hidden clear-both my-2 mx-0;
+}
+
+.error_message,
+#success_page {
+  @apply p-2.5 mb-5 text-center rounded-md;
+}
+
+.error_message {
+  @apply bg-red-600/5 text-red-600;
+}
+
+.contact-loader {
+  @apply hidden;
+}
+
+#success_page {
+  @apply bg-emerald-600/5 text-emerald-600;
+}

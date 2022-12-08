@@ -1,0 +1,41 @@
+/* Template Name: RangeTrainer.app - Multipurpose Tailwind CSS Landing Page Template
+   Author: Matt McElligott
+   Email: support@rangetrainerpro.com
+   Website: https://rangetrainerpro.com
+   Version: 1.4.0
+   Created: May 2022
+   File: Main Css File
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// FONTS
+@import 'custom/fonts';
+
+//@import "@primer/css/index.scss";
+
+// general
+@import 'custom/general';
+
+// components
+@import 'components/buttons';
+@import 'components/breadcrumb';
+
+// structure
+@import 'custom/structure/topnav';
+@import 'custom/structure/footer';
+
+// pages
+@import 'custom/pages/helper';
+@import 'custom/pages/hero';
+@import 'custom/pages/countdown';
+@import 'custom/pages/portfolio';
+@import 'custom/pages/contact';
+
+// Plugins
+@import 'custom/plugins/swiper-slider';
+@import 'custom/plugins/testi';
+@import 'custom/plugins/choices';
+@import 'custom/plugins/datepicker';

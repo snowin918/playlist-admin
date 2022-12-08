@@ -1,0 +1,18 @@
+{
+  "editor.insertSpaces": true,
+  "editor.tabSize": 2,
+  "editor.detectIndentation": false,
+  "prettier.jsxSingleQuote": true,
+  "prettier.singleQuote": true,
+  "scssFormatter.singleQuote": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "search.exclude": {
+    "**/dist": true,
+    "**/.next": true
+  },
+  "files.associations": {
+    "*.css": "postcss",
+    "*.scss": "postcss"
+  }
+}
