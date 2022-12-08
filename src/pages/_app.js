@@ -185,7 +185,7 @@ class MyApp extends App {
           <Layout>
             <Head>
               <title>
-                RangeTrainer.app - The best way to improve your mental math!
+                RangeTrainer.app - The best way to improve your poker game!
               </title>
               <meta
                 name='viewport'

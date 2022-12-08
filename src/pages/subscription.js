@@ -140,7 +140,7 @@ class Subscription extends React.Component {
         subscription.plan.planId == 'price_1HPUyoHMILE3W5qoK9AM6evP') &&
       subscription.status == 'trialing'
     ) {
-      swal('Wait!', 'Are you really a mental math master?', 'warning', {
+      swal('Wait!', 'Are you really a GTO master?', 'warning', {
         buttons: {
           cancel: 'No, cancel now.',
           upgrade: {

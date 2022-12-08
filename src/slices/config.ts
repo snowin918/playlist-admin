@@ -15,7 +15,7 @@ interface ConfigState {
 // Define the initial state using that type
 const initialState: ConfigState = {
   name: 'RangeTrainer.app',
-  description: 'The best way to improve your mental math!',
+  description: 'The best way to improve your poker game!',
   url: 'https://rangetrainerpro.com',
   layout: 'layout-1',
   collapsed: true,

@@ -117,7 +117,7 @@ const LandingPageFooter = () => {
           className='flex flex-col xl:flex-row gap-y-5 xl:gap-y-0 xl:items-center 
           justify-between mt-8 xl:mt-11'
         >
-          <p className=' '>© 2023 RangeTrainer.app</p>
+          <p className=' '>© 2023 RangeTrainerPro, LLC.</p>
 
           {/* Logo */}
           <div>

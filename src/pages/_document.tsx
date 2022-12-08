@@ -25,18 +25,18 @@ class MyDocument extends Document {
 
           <meta
             name='description'
-            content='RangeTrainer.app - The best way to improve your mental math!'
+            content='RangeTrainer.app - The best way to improve your poker game!'
           />
 
           <meta property='og:url' content='https://rangetrainerpro.com' />
           <meta property='og:type' content='website' />
           <meta
             property='og:title'
-            content='RangeTrainer.app - The best way to improve your mental math!'
+            content='RangeTrainer.app - The best way to improve your poker game!'
           />
           <meta
             property='og:description'
-            content='RangeTrainer.app - The best way to improve your mental math!'
+            content='RangeTrainer.app - The best way to improve your poker game!'
           />
           <meta
             property='og:image'
@@ -46,11 +46,11 @@ class MyDocument extends Document {
           <meta name='twitter:card' content='summary_large_image' />
           <meta
             name='twitter:title'
-            content='RangeTrainer.app - The best way to improve your mental math!'
+            content='RangeTrainer.app - The best way to improve your poker game!'
           />
           <meta
             name='twitter:description'
-            content='RangeTrainer.app - The best way to improve your mental math!'
+            content='RangeTrainer.app - The best way to improve your poker game!'
           />
           <meta
             name='twitter:image'
