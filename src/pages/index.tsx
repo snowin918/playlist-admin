@@ -1,15 +1,20 @@
 import Logo from 'components/landing/logo';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import axios from 'axios';
 import { setConfig } from 'slices/config';
 import { setCookie, parseCookies } from 'nookies';
+import baseUrl from 'utils/baseUrl';
 import { useAppSelector, useAppDispatch } from 'store';
+import InferNextPropsType from 'infer-next-props-type';
 import feather from 'feather-icons';
 import Footer from 'components/landing/footer';
 
-export default function Index() {
+export default function Index({
+  user,
+  cookieProp,
+}: InferNextPropsType<typeof getServerSideProps>) {
   const dispatch = useAppDispatch();
-  //const [cookieState, setCookieState] = useState(false);
   const [navbar, setNavbar] = useState(false);
   const [showSidebar, setShowSidebar] = useState(false);
   const [cookieAccepted, setCookieAccepted] = useState(true);
@@ -17,7 +22,7 @@ export default function Index() {
   const { background } = config;
   const isServer = typeof window === 'undefined';
   const WOW = !isServer ? require('wow.js') : null;
-  // const tinySlider = !isServer ? require("tiny-slider") : null;
+  const tinySlider = !isServer ? require('tiny-slider') : null;
 
   useEffect(() => {
     //get the cookie for Cookie Accepted
@@ -50,28 +55,32 @@ export default function Index() {
   };
 
   useEffect(() => {
-    // const slider = tinySlider.tns({
-    //   container: ".my-slider",
-    //   items: 1,
-    //   slideBy: 1,
-    //   autoplay: true,
-    //   // mode: 'carousel',
-    //   // controls: true,
-    //   mouseDrag: true,
-    //   nav: false,
-    //   // navPosition: 'bottom',
-    //   autoplayButtonOutput: false,
-    //   controlsContainer: "#customize-controls",
-    //   // prevButton: '.previous',
-    //   // nextButton: '.next',
-    //   speed: 600,
-    //   loop: true,
-    //   responsive: {
-    //     768: {
-    //       items: 2,
-    //     },
-    //   },
-    // });
+    const slider = tinySlider.tns({
+      container: '.my-slider',
+      items: 1,
+      slideBy: 1,
+      autoplay: true,
+      // mode: 'carousel',
+      // controls: true,
+      mouseDrag: true,
+      nav: false,
+      // navPosition: 'bottom',
+      autoplayButtonOutput: false,
+      controlsContainer: '#customize-controls',
+      // prevButton: '.previous',
+      // nextButton: '.next',
+      speed: 600,
+      loop: true,
+      responsive: {
+        768: {
+          items: 2,
+        },
+      },
+    });
+
+    if (!cookieProp) {
+      setCookieAccepted(false);
+    }
 
     feather.replace();
 
@@ -1179,4 +1188,47 @@ export default function Index() {
       <Footer />
     </>
   );
+}
+
+export function getServerSideProps(ctx) {
+  try {
+    const user = {
+      name: 'Matt',
+      surname: 'McEgg',
+      email: 'mattmcegg@gmail.com',
+      age: 32,
+      residence: {
+        address: '1234 Main Street',
+        zipCode: '12345',
+        country: {
+          name: 'United States',
+          isoCode: 'US',
+        },
+      },
+    }; // retrieving data ...
+    // retrieving other data ...
+
+    const cookies = parseCookies(ctx);
+    console.log(cookies.CookieConsent);
+
+    if (cookies.CookieConsent === 'true') {
+      return {
+        props: {
+          user,
+          cookieProp: true,
+        },
+      };
+    } else {
+      return {
+        props: {
+          user,
+          cookieProp: false,
+        },
+      };
+    }
+  } catch (error) {
+    return {
+      notFound: true,
+    };
+  }
 }

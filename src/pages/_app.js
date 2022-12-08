@@ -191,6 +191,12 @@ class MyApp extends App {
                 name='viewport'
                 content='width=device-width, initial-scale=1, shrink-to-fit=no'
               />
+              <link
+                href='assets/css/line.css'
+                type='text/css'
+                rel='stylesheet'
+              />
+              <link rel='stylesheet' href='assets/css/icons.css' />
             </Head>
             <Component {...pageProps} />
           </Layout>
