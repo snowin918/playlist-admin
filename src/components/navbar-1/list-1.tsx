@@ -48,6 +48,12 @@ const List1: React.FC = () => {
           className='w-1/2 p-2 text-gray-900 bg-white dark:bg-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700'
           href={item.url}
         >
+          <defs>
+            <linearGradient id='gradient' x1='0' y1='0' x2='0' y2='1'>
+              <stop offset='0%' stop-color='#2563EB' />
+              <stop offset='100%' stop-color='#7c3aed' />
+            </linearGradient>
+          </defs>
           <div className='flex flex-row items-center justify-start'>
             <div className='shrink-0 w-8'>
               <span

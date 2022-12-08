@@ -120,9 +120,49 @@ const LandingPageFooter = () => {
           <p className=' '>© 2023 RangeTrainer.app</p>
 
           {/* Logo */}
-          {/* <div>
-            <img src="/static/images/logo.png" />
-          </div> */}
+          <div>
+            <svg width='50' height='50' viewBox='0 0 100 100'>
+              <defs>
+                <linearGradient id='gradient' x1='0' y1='0' x2='0' y2='1'>
+                  <stop offset='0%' stop-color='#2563EB' />
+                  <stop offset='100%' stop-color='#7c3aed' />
+                </linearGradient>
+              </defs>
+              <circle
+                cx='50'
+                cy='50'
+                r='40'
+                stroke='url(#gradient)'
+                stroke-width='12'
+                fill='none'
+              />
+              <line
+                x1='25'
+                y1='50'
+                x2='75'
+                y2='50'
+                stroke='url(#gradient)'
+                stroke-width='12'
+              />
+
+              <line
+                x1='20'
+                y1='20'
+                x2='80'
+                y2='80'
+                stroke='url(#gradient)'
+                stroke-width='12'
+              />
+              <line
+                x1='20'
+                y1='80'
+                x2='80'
+                y2='20'
+                stroke='url(#gradient)'
+                stroke-width='12'
+              />
+            </svg>
+          </div>
         </div>
       </div>
     </footer>
