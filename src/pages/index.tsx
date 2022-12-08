@@ -181,7 +181,7 @@ export default function Index({
         <div className='container z-2'>
           <div className='grid grid-cols-1 md:mt-44 mt-32 text-center'>
             <div className='animate__animated animate__fadeIn'>
-              <h4 className='mb-4 font-extrabold text-transparent text-8xl bg-clip-text bg-gradient-to-r from-blue-600 to-pink-600'>
+              <h4 className='mb-4 font-extrabold text-transparent text-6xl lg:text-8xl bg-clip-text bg-gradient-to-r from-blue-600 to-pink-600'>
                 The most precise GTO solves in the industry.
               </h4>
               <p className='text-slate-400 text-lg max-w-xl mx-auto'>
