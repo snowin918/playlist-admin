@@ -165,10 +165,6 @@ class MyDocument extends Document {
           ></script>
           <meta name='msapplication-TileColor' content='#22a9fd' />
           <meta name='theme-color' content='#22a9fd' />
-          <link
-            rel='stylesheet'
-            href='https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.4/tiny-slider.css'
-          />
         </Head>
         <body className='text-base text-black bg-gray-50 dark:text-white dark:bg-slate-900'>
           <div id='portal' />

@@ -30,6 +30,11 @@ import 'scss/styles.scss';
 import 'scss/train/train.scss';
 import 'scss/stripe.scss';
 
+import 'css/line.css';
+import 'css/icons.css';
+
+import 'css/tiny-slider.css';
+
 // import "css/landing-page/css/animate.css";
 // import "css/landing-page/css/tailwind.css";
 // import "css/landing-page/css/glightbox.min.css";
@@ -191,12 +196,12 @@ class MyApp extends App {
                 name='viewport'
                 content='width=device-width, initial-scale=1, shrink-to-fit=no'
               />
-              <link
+              {/* <link
                 href='assets/css/line.css'
                 type='text/css'
                 rel='stylesheet'
               />
-              <link rel='stylesheet' href='assets/css/icons.css' />
+              <link rel='stylesheet' href='assets/css/icons.css' /> */}
             </Head>
             <Component {...pageProps} />
           </Layout>
