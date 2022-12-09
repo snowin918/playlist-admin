@@ -50,7 +50,7 @@ const RangeContentWidget: React.FC = () => {
                     <div key={item.key} className={classNames(
                       state.isActiveKey === item.key ? 'rtc_active z-10' : 'z-0 rangeItem',
                       'min-h-[0.5rem] lg:min-h-[2rem] bg-customBlack-100',
-                      'flex shrink-0 overflow-hidden cursor-pointer relative z-0 text-gray-100'
+                      'flex shrink-0 overflow-hidden cursor-pointer relative text-gray-100'
                     )} style={{ backgroundImage: 'linear-gradient(#ff8f00, #ff8f00)', backgroundSize: `100%, 100%` }}  onClick={() => handleActiveToggleKey(item.key)}>
                       <div className="z-1 absolute top-0 left-0 h-full w-full hidden sm:flex items-center justify-center text-[0.8rem] text-gray-100">{item.title}</div>
                     </div>
