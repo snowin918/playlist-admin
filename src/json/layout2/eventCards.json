@@ -1,0 +1,48 @@
+[
+  {
+    "title": "UTG",
+    "actions": [
+      { "text": "Fold" },
+      { "text": "Raise", "value": 2 },
+      { "text": "Allin", "value": 100 }
+    ],
+    "active": true
+  },
+  {
+    "title": "HJ",
+    "actions": [
+      { "text": "Fold" },
+      { "text": "Raise", "value": 2 },
+      { "text": "Allin", "value": 100 }
+    ],
+    "active": false
+  },
+  {
+    "title": "CO",
+    "actions": [
+      { "text": "Fold" },
+      { "text": "Raise", "value": 2.3 },
+      { "text": "Allin", "value": 100 }
+    ],
+    "active": false
+  },
+  {
+    "title": "BTN",
+    "actions": [
+      { "text": "Fold" },
+      { "text": "Raise", "value": 2.5 },
+      { "text": "Allin", "value": 100 }
+    ],
+    "active": false
+  },
+  {
+    "title": "SB",
+    "actions": [
+      { "text": "Fold" },
+      { "text": "Call" },
+      { "text": "Raise", "value": 2.5 },
+      { "text": "Allin", "value": 100 }
+    ],
+    "active": false
+  }
+]

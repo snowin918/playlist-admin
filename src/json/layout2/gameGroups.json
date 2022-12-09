@@ -1,0 +1,1381 @@
+[
+  {
+    "id": 1,
+    "title": "Cash",
+    "prefix": "cash",
+    "active": true,
+    "events": [
+      {
+        "title": "UTG",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Raise", "value": 2 },
+          { "text": "Allin", "value": 100 }
+        ],
+        "active": true
+      },
+      {
+        "title": "HJ",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Raise", "value": 2 },
+          { "text": "Allin", "value": 100 }
+        ],
+        "active": false
+      },
+      {
+        "title": "CO",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Raise", "value": 2.3 },
+          { "text": "Allin", "value": 100 }
+        ],
+        "active": false
+      },
+      {
+        "title": "BTN",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Raise", "value": 2.5 },
+          { "text": "Allin", "value": 100 }
+        ],
+        "active": false
+      },
+      {
+        "title": "SB",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Call" },
+          { "text": "Raise", "value": 2.5 },
+          { "text": "Allin", "value": 100 }
+        ],
+        "active": false
+      }
+    ],
+    "tagsList": [
+      {
+        "id": 1,
+        "title": "Format",
+        "prefix": "format",
+        "tags": [
+          {
+            "title": "6Max",
+            "subTitle": "",
+            "description": "",
+            "unlock": false,
+            "active": true,
+            "disabled": false
+          },
+          {
+            "title": "9Max",
+            "subTitle": "",
+            "description": "",
+            "unlock": false,
+            "active": false,
+            "disabled": false
+          },
+          {
+            "title": "Heads-up",
+            "subTitle": "",
+            "description": "",
+            "unlock": false,
+            "active": false,
+            "disabled": false
+          },
+          {
+            "title": "6Max",
+            "subTitle": "",
+            "description": "Straddle+Ante",
+            "unlock": false,
+            "active": false,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Stack",
+        "prefix": "stack",
+        "tags": [
+          {
+            "title": "200",
+            "subTitle": "bb",
+            "description": "",
+            "active": true,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "150",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "100",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "75",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "50",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "40",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "20",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Type",
+        "prefix": "type",
+        "tags": [
+          {
+            "title": "General",
+            "subTitle": "",
+            "description": "",
+            "topTag": true,
+            "active": true,
+            "unlock": true,
+            "disabled": false
+          },
+          {
+            "title": "General 2.5x",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": true,
+            "disabled": false
+          },
+          {
+            "title": "Simple",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": true,
+            "disabled": false
+          },
+          {
+            "title": "Simple 2.5x",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": true,
+            "disabled": false
+          },
+          {
+            "title": "Complex",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": true,
+            "disabled": false
+          },
+          {
+            "title": "Basic",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": true,
+            "disabled": false
+          },
+          {
+            "title": "Simplified",
+            "subTitle": "",
+            "description": "",
+            "soonTag": true,
+            "active": false,
+            "unlock": true,
+            "disabled": true
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Rake",
+        "prefix": "rake",
+        "tags": [
+          {
+            "title": "NL500",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": true,
+            "disabled": false
+          },
+          {
+            "title": "NL50",
+            "subTitle": "",
+            "description": "",
+            "active": true,
+            "unlock": true,
+            "disabled": false
+          },
+          {
+            "title": "GG NL1k",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": true,
+            "disabled": false
+          },
+          {
+            "title": "GG NL50",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": true,
+            "disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "MTT",
+    "prefix": "mtt",
+    "active": false,
+    "events": [
+      {
+        "title": "UTG",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Raise", "value": 2.3 },
+          { "text": "Allin", "value": 100 }
+        ],
+        "active": true
+      },
+      {
+        "title": "UTG1",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Raise", "value": 2.3 },
+          { "text": "Allin", "value": 100 }
+        ],
+        "active": false
+      },
+      {
+        "title": "LJ",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Raise", "value": 2.3 },
+          { "text": "Allin", "value": 100 }
+        ],
+        "active": false
+      },
+      {
+        "title": "HJ",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Raise", "value": 2.3 },
+          { "text": "Allin", "value": 100 }
+        ],
+        "active": false
+      },
+      {
+        "title": "CO",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Raise", "value": 2.3 },
+          { "text": "Allin", "value": 100 }
+        ],
+        "active": false
+      },
+      {
+        "title": "BTN",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Raise", "value": 2.3 },
+          { "text": "Allin", "value": 100 }
+        ],
+        "active": false
+      },
+      {
+        "title": "SB",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Call" },
+          { "text": "Raise", "value": 4 },
+          { "text": "Allin", "value": 100 }
+        ],
+        "active": false
+      }
+    ],
+    "tagsList": [
+      {
+        "id": 1,
+        "title": "Format",
+        "prefix": "format",
+        "tags": [
+          {
+            "title": "8Max",
+            "subTitle": "",
+            "description": "",
+            "active": true,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "ICM",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "Heads-up",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Stack",
+        "prefix": "stack",
+        "tags": [
+          {
+            "title": "100",
+            "subTitle": "bb",
+            "description": "",
+            "active": true,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "80",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "60",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "50",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "40",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "35",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "30",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "25",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "20",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "17",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "14",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "12",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "10",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "9",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "8",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "7",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "6",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "4",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "3",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "2",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Type",
+        "prefix": "type",
+        "tags": [
+          {
+            "title": "General",
+            "subTitle": "",
+            "description": "",
+            "topTag": true,
+            "active": true,
+            "unlock": true,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Variant",
+        "prefix": "variant",
+        "tags": [
+          {
+            "title": "With limps",
+            "subTitle": "",
+            "description": "",
+            "active": true,
+            "unlock": true,
+            "disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Spin & Go",
+    "prefix": "spin_go",
+    "active": false,
+    "events": [
+      {
+        "title": "BTN",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Raise", "value": 2 },
+          { "text": "Allin", "value": 25 }
+        ],
+        "active": true
+      },
+      {
+        "title": "SB",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Call" },
+          { "text": "Raise", "value": 3 },
+          { "text": "Allin", "value": 25 }
+        ],
+        "active": false
+      }
+    ],
+    "tagsList": [
+      {
+        "id": 1,
+        "title": "Stack",
+        "prefix": "stack",
+        "tags": [
+          {
+            "title": "25",
+            "subTitle": "bb",
+            "description": "",
+            "active": true,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "22",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "19",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "16",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "15",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "14",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "13",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "12",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "11",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "10",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "9.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "9",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "8.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "8",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "7.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "7",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "6.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "6",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "5.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "4.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "4",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "3.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "3",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "2.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "2",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "1.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "1",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "BTN-SB-BB",
+        "prefix": "stacks",
+        "tags": [
+          {
+            "title": "25-25-25",
+            "subTitle": "",
+            "description": "",
+            "active": true,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "25-25-16",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "25-25-12",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "25-25-9",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "25-25-6",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "25-25-3",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "25-16-25",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "25-12-25",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "25-9-25",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "25-6-25",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "25-3-25",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Type",
+        "prefix": "type",
+        "tags": [
+          {
+            "title": "General",
+            "subTitle": "",
+            "description": "",
+            "topTag": true,
+            "active": true,
+            "unlock": true,
+            "disabled": false
+          },
+          {
+            "title": "Complex",
+            "subTitle": "",
+            "description": "",
+            "active": false,
+            "unlock": true,
+            "disabled": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Hu SnG",
+    "prefix": "hu_sng",
+    "active": false,
+    "events": [
+      {
+        "title": "SB",
+        "actions": [
+          { "text": "Fold" },
+          { "text": "Call" },
+          { "text": "Raise", "value": 2 },
+          { "text": "Allin", "value": 72 }
+        ],
+        "active": true
+      }
+    ],
+    "tagsList": [
+      {
+        "id": 1,
+        "title": "Stack",
+        "prefix": "stack",
+        "tags": [
+          {
+            "title": "72",
+            "subTitle": "bb",
+            "description": "",
+            "active": true,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "60",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "55",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "50",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "45",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "40",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "35",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "30",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "25",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "24",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "23",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "22.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "22",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "21",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "20",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "19",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "18",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "17",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "16",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "15",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "14.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "14",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "13.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "13",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "12.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "12",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "11.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "11",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "10.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "10",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "9.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "9",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "8.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "8",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "7.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "7",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "6.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "6",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "5.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "4.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "4",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "3.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "3",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "2.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "2",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "1.5",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "1",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Type",
+        "prefix": "type",
+        "tags": [
+          {
+            "title": "General",
+            "subTitle": "",
+            "description": "",
+            "topTag": true,
+            "active": true,
+            "unlock": true,
+            "disabled": false
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -27,6 +27,7 @@ module.exports = {
       lg: "1024px",
       xl: "1280px",
       "2xl": "1536px",
+      custom2xl: "1365px"
     },
     fontFamily: {
       nunito: ['"Nunito", sans-serif'],
@@ -42,12 +43,34 @@ module.exports = {
       },
     },
     extend: {
+      fontFamily: {
+        inter: ['"Inter", sans-serif'],
+      },
       colors: {
         current: "currentColor",
         green: colors.emerald,
         yellow: colors.amber,
         purple: colors.violet,
         gray: colors.neutral,
+        primary: "#00ac8d",
+        error: "#f55353",
+        customBlack: {
+          50: "#121212",
+          100: "#1e1e1e",
+          200: "#2f2f2f",
+          300: "#3f3f3f",
+          400: "#4f4f4f",
+          500: "#272727",
+          900: "#9f9f9f"
+        },
+        diamondColor: "#448aff",
+        clubColor: "#66bb6a",
+        heartColor: "#ef5350",
+        checkColor: "#5ab966",
+        bet1Color: "#f03c3c",
+        bet2Color: "#ca3232",
+        allInColor: "#a32929",
+        orangeColor: "#ff8f00"
       },
       backgroundImage: {
         ellipses:
@@ -64,6 +87,7 @@ module.exports = {
         "2xl": "0 25px 50px -12px rgb(60 72 88 / 0.25)",
         inner: "inset 0 2px 4px 0 rgb(60 72 88 / 0.05)",
         testi: "2px 2px 2px -1px rgb(60 72 88 / 0.15)",
+        menuShadow: "0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12)"
       },
 
       spacing: {
@@ -75,12 +99,14 @@ module.exports = {
         1200: "71.25rem",
         992: "60rem",
         768: "45rem",
+        "screen": "100vw",
       }),
 
       zIndex: {
         1: "1",
         2: "2",
         3: "3",
+        10: "10",
         999: "999",
       },
     },

@@ -1,0 +1,46 @@
+[
+  {
+    "key": "combos",
+    "win": {
+      "value": 1326,
+      "percent": 100
+    },
+    "lose": {
+      "value": 0,
+      "percent": 0
+    }
+  },
+  {
+    "key": "ev",
+    "win": {
+      "value": 0.08,
+      "percent": 100
+    },
+    "lose": {
+      "value": 0,
+      "percent": 0
+    }
+  },
+  {
+    "key": "equity",
+    "win": {
+      "value": null,
+      "percent": 0
+    },
+    "lose": {
+      "value": null,
+      "percent": 0
+    }
+  },
+  {
+    "key": "eqr",
+    "win": {
+      "value": null,
+      "percent": 0
+    },
+    "lose": {
+      "value": null,
+      "percent": 0
+    }
+  }
+]
