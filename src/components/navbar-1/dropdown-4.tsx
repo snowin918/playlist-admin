@@ -1,4 +1,5 @@
 import { FiPlayCircle, FiPlusSquare } from 'react-icons/fi';
+import { TbSwords } from 'react-icons/tb';
 import ProjectStatus from './project-status';
 import clsx from 'clsx';
 import { Menu, Transition } from '@headlessui/react';
@@ -9,7 +10,7 @@ const Dropdown: React.FC = () => {
     <Menu as='div' className='mx-4 relative text-left lg:inline-block'>
       <div>
         <Menu.Button className='relative py-2 focus:outline-none'>
-          <FiPlayCircle size={22} />
+          <TbSwords size={22} />
           <span className='absolute inline-flex items-center justify-center w-4 h-4 p-0 font-bold leading-none text-center text-white bg-blue-600 rounded-full top-[-2px] right-[8px] text-xs ring-2 ring-white'>
             3
           </span>
