@@ -17,6 +17,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 
 //import "css/main.css";
 import 'css/layouts/layout-1.css';
+import "css/layouts/layout-2.css";
 //import "css/layouts/e-commerce.css";
 import 'css/animate.css';
 import 'css/components/left-sidebar-1/styles-lg.css';
@@ -191,6 +192,7 @@ class MyApp extends App {
                 name='viewport'
                 content='width=device-width, initial-scale=1, shrink-to-fit=no'
               />
+              <link rel="stylesheet" href="assets/css/icons.css" />
             </Head>
             <Component {...pageProps} />
           </Layout>

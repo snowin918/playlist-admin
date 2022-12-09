@@ -7,6 +7,7 @@ import ECommerce from 'layouts/e-commerce';
 import { setConfig } from 'slices/config';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { useAppSelector, useAppDispatch } from 'store';
+import Layout2 from './layout-2';
 
 export type LayoutProps = {
   children: React.ReactNode;
@@ -73,6 +74,8 @@ const Layouts: React.FC<LayoutProps> = ({ children }) => {
       return <ECommerce>{children}</ECommerce>;
     case '/train':
       return <TrainLayout>{children}</TrainLayout>;
+    case "/view":
+      return <Layout2>{children}</Layout2>;
     default:
       return <Layout1>{children}</Layout1>;
   }

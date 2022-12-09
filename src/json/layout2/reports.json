@@ -1,0 +1,1224 @@
+[
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "2"
+      },
+      {
+        "symbol": 1,
+        "name": "2"
+      },
+      {
+        "symbol": 2,
+        "name": "2"
+      }
+    ],
+    "check": 0.527,
+    "bet1_5": 78.10000000000001,
+    "bet4": 4.9494,
+    "allIn": 0,
+    "evIP": 3.93,
+    "evOOP": 1.4,
+    "eqIP": 55.5,
+    "eqOOP": 44.5,
+    "eqrIP": 128.7,
+    "eqrOOP": 57.2
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "3"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      },
+      {
+        "symbol": 1,
+        "name": "2"
+      }
+    ],
+    "check": 38.788,
+    "bet1_5": 22.656000000000002,
+    "bet4": 1.2489999999999999,
+    "allIn": 0,
+    "evIP": 3.26,
+    "evOOP": 2.15,
+    "eqIP": 53.4,
+    "eqOOP": 46.6,
+    "eqrIP": 110.9,
+    "eqrOOP": 84.1
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "3"
+      },
+      {
+        "symbol": 1,
+        "name": "2"
+      },
+      {
+        "symbol": 2,
+        "name": "2"
+      }
+    ],
+    "check": 40.153,
+    "bet1_5": 33.586,
+    "bet4": 1.7469999999999999,
+    "allIn": 0,
+    "evIP": 3.23,
+    "evOOP": 2.18,
+    "eqIP": 53.2,
+    "eqOOP": 46.8,
+    "eqrIP": 110.3,
+    "eqrOOP": 84.8
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "3"
+      },
+      {
+        "symbol": 1,
+        "name": "3"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 39.265,
+    "bet1_5": 15.974,
+    "bet4": 0.9809999999999999,
+    "allIn": 0,
+    "evIP": 3.27,
+    "evOOP": 2.14,
+    "eqIP": 53.9,
+    "eqOOP": 46.1,
+    "eqrIP": 110.4,
+    "eqrOOP": 84.5
+  },
+  {
+    "cards": [
+      {
+        "symbol": 1,
+        "name": "3"
+      },
+      {
+        "symbol": 2,
+        "name": "3"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 42.868,
+    "bet1_5": 26.237,
+    "bet4": 1.303,
+    "allIn": 0,
+    "evIP": 3.23,
+    "evOOP": 2.19,
+    "eqIP": 53.6,
+    "eqOOP": 46.4,
+    "eqrIP": 109.6,
+    "eqrOOP": 85.7
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "3"
+      },
+      {
+        "symbol": 1,
+        "name": "3"
+      },
+      {
+        "symbol": 2,
+        "name": "3"
+      }
+    ],
+    "check": 2.5,
+    "bet1_5": 70.1,
+    "bet4": 3.5,
+    "allIn": 0,
+    "evIP": 3.79,
+    "evOOP": 1.54,
+    "eqIP": 55,
+    "eqOOP": 45,
+    "eqrIP": 125.3,
+    "eqrOOP": 62.4
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      },
+      {
+        "symbol": 1,
+        "name": "2"
+      }
+    ],
+    "check": 39.3,
+    "bet1_5": 20.8,
+    "bet4": 1.1,
+    "allIn": 0,
+    "evIP": 3.26,
+    "evOOP": 2.16,
+    "eqIP": 53.6,
+    "eqOOP": 46.4,
+    "eqrIP": 110.5,
+    "eqrOOP": 84.5
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 1,
+        "name": "2"
+      },
+      {
+        "symbol": 2,
+        "name": "2"
+      }
+    ],
+    "check": 38.9,
+    "bet1_5": 36.4,
+    "bet4": 2,
+    "allIn": 0,
+    "evIP": 3.23,
+    "evOOP": 2.18,
+    "eqIP": 53.2,
+    "eqOOP": 46.8,
+    "eqrIP": 110.4,
+    "eqrOOP": 84.6
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 36.9,
+    "bet1_5": 15,
+    "bet4": 0.8,
+    "allIn": 0,
+    "evIP": 3.22,
+    "evOOP": 2.21,
+    "eqIP": 52,
+    "eqOOP": 48,
+    "eqrIP": 112.7,
+    "eqrOOP": 83.9
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      },
+      {
+        "symbol": 1,
+        "name": "2"
+      }
+    ],
+    "check": 48,
+    "bet1_5": 19.6,
+    "bet4": 0.7,
+    "allIn": 0,
+    "evIP": 3.26,
+    "evOOP": 2.16,
+    "eqIP": 53,
+    "eqOOP": 47,
+    "eqrIP": 111.8,
+    "eqrOOP": 83.8
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 1,
+        "name": "3"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 48,
+    "bet1_5": 19.7,
+    "bet4": 0.7,
+    "allIn": 0,
+    "evIP": 3.26,
+    "evOOP": 2.16,
+    "eqIP": 53,
+    "eqOOP": 47,
+    "eqrIP": 111.9,
+    "eqrOOP": 83.7
+  },
+  {
+    "cards": [
+      {
+        "symbol": 1,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 47.9,
+    "bet1_5": 21,
+    "bet4": 0.8,
+    "allIn": 0,
+    "evIP": 3.27,
+    "evOOP": 2.15,
+    "eqIP": 53,
+    "eqOOP": 47,
+    "eqrIP": 112.2,
+    "eqrOOP": 83.3
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 1,
+        "name": "3"
+      },
+      {
+        "symbol": 2,
+        "name": "2"
+      }
+    ],
+    "check": 47,
+    "bet1_5": 20.1,
+    "bet4": 0.7,
+    "allIn": 0,
+    "evIP": 3.29,
+    "evOOP": 2.14,
+    "eqIP": 53.3,
+    "eqOOP": 46.7,
+    "eqrIP": 112.3,
+    "eqrOOP": 83.2
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      },
+      {
+        "symbol": 1,
+        "name": "2"
+      }
+    ],
+    "check": 42.4,
+    "bet1_5": 15.4,
+    "bet4": 0.7,
+    "allIn": 0,
+    "evIP": 3.28,
+    "evOOP": 2.14,
+    "eqIP": 53.8,
+    "eqOOP": 46.2,
+    "eqrIP": 110.9,
+    "eqrOOP": 84.2
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 1,
+        "name": "3"
+      },
+      {
+        "symbol": 2,
+        "name": "2"
+      }
+    ],
+    "check": 44.6,
+    "bet1_5": 28.7,
+    "bet4": 1.3,
+    "allIn": 0,
+    "evIP": 3.25,
+    "evOOP": 2.17,
+    "eqIP": 53.5,
+    "eqOOP": 46.5,
+    "eqrIP": 110.4,
+    "eqrOOP": 84.8
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 1,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 39.5,
+    "bet1_5": 9.2,
+    "bet4": 0.6,
+    "allIn": 0,
+    "evIP": 3.32,
+    "evOOP": 2.1,
+    "eqIP": 54.3,
+    "eqOOP": 45.7,
+    "eqrIP": 111,
+    "eqrOOP": 83.7
+  },
+  {
+    "cards": [
+      {
+        "symbol": 1,
+        "name": "4"
+      },
+      {
+        "symbol": 2,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 42.9,
+    "bet1_5": 18.4,
+    "bet4": 0.4,
+    "allIn": 0,
+    "evIP": 3.3,
+    "evOOP": 2.12,
+    "eqIP": 54,
+    "eqOOP": 46,
+    "eqrIP": 111.1,
+    "eqrOOP": 83.9
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 1,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      }
+    ],
+    "check": 40.7,
+    "bet1_5": 12,
+    "bet4": 0.6,
+    "allIn": 0,
+    "evIP": 3.32,
+    "evOOP": 2.09,
+    "eqIP": 54.2,
+    "eqOOP": 45.8,
+    "eqrIP": 111.6,
+    "eqrOOP": 83.1
+  },
+  {
+    "cards": [
+      {
+        "symbol": 1,
+        "name": "4"
+      },
+      {
+        "symbol": 2,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      }
+    ],
+    "check": 43.5,
+    "bet1_5": 20.9,
+    "bet4": 0.7,
+    "allIn": 0,
+    "evIP": 3.32,
+    "evOOP": 2.1,
+    "eqIP": 53.9,
+    "eqOOP": 46.1,
+    "eqrIP": 112,
+    "eqrOOP": 82.8
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 1,
+        "name": "4"
+      },
+      {
+        "symbol": 2,
+        "name": "4"
+      }
+    ],
+    "check": 1,
+    "bet1_5": 69.2,
+    "bet4": 2.6,
+    "allIn": 0,
+    "evIP": 3.77,
+    "evOOP": 1.57,
+    "eqIP": 55.1,
+    "eqOOP": 44.9,
+    "eqrIP": 124.2,
+    "eqrOOP": 63.5
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      },
+      {
+        "symbol": 1,
+        "name": "2"
+      }
+    ],
+    "check": 40.7,
+    "bet1_5": 21.9,
+    "bet4": 1.1,
+    "allIn": 0,
+    "evIP": 3.25,
+    "evOOP": 2.16,
+    "eqIP": 53.6,
+    "eqOOP": 46.4,
+    "eqrIP": 110.4,
+    "eqrOOP": 84.7
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "2"
+      },
+      {
+        "symbol": 2,
+        "name": "2"
+      }
+    ],
+    "check": 39.7,
+    "bet1_5": 36.5,
+    "bet4": 2.4,
+    "allIn": 0,
+    "evIP": 3.22,
+    "evOOP": 2.19,
+    "eqIP": 53,
+    "eqOOP": 46.9,
+    "eqrIP": 110.4,
+    "eqrOOP": 84.8
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 38.6,
+    "bet1_5": 17,
+    "bet4": 0.8,
+    "allIn": 0,
+    "evIP": 3.21,
+    "evOOP": 2.23,
+    "eqIP": 52,
+    "eqOOP": 48,
+    "eqrIP": 112.3,
+    "eqrOOP": 84.3
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      },
+      {
+        "symbol": 1,
+        "name": "2"
+      }
+    ],
+    "check": 48.4,
+    "bet1_5": 20.7,
+    "bet4": 0.8,
+    "allIn": 0,
+    "evIP": 3.25,
+    "evOOP": 2.18,
+    "eqIP": 52.8,
+    "eqOOP": 47.2,
+    "eqrIP": 111.9,
+    "eqrOOP": 83.9
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "3"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 48.9,
+    "bet1_5": 19.7,
+    "bet4": 0.7,
+    "allIn": 0,
+    "evIP": 3.24,
+    "evOOP": 2.18,
+    "eqIP": 52.8,
+    "eqOOP": 47.2,
+    "eqrIP": 111.7,
+    "eqrOOP": 84.1
+  },
+  {
+    "cards": [
+      {
+        "symbol": 1,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 48.5,
+    "bet1_5": 22.3,
+    "bet4": 0.9,
+    "allIn": 0,
+    "evIP": 3.26,
+    "evOOP": 2.16,
+    "eqIP": 52.8,
+    "eqOOP": 47.2,
+    "eqrIP": 112.3,
+    "eqrOOP": 83.4
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "3"
+      },
+      {
+        "symbol": 2,
+        "name": "2"
+      }
+    ],
+    "check": 48.5,
+    "bet1_5": 22.2,
+    "bet4": 0.9,
+    "allIn": 0,
+    "evIP": 3.27,
+    "evOOP": 2.15,
+    "eqIP": 53,
+    "eqOOP": 47,
+    "eqrIP": 112.3,
+    "eqrOOP": 83.4
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      },
+      {
+        "symbol": 1,
+        "name": "3"
+      }
+    ],
+    "check": 42.5,
+    "bet1_5": 17.1,
+    "bet4": 0.8,
+    "allIn": 0,
+    "evIP": 3.27,
+    "evOOP": 2.14,
+    "eqIP": 53.6,
+    "eqOOP": 46.4,
+    "eqrIP": 111,
+    "eqrOOP": 84.1
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "3"
+      },
+      {
+        "symbol": 2,
+        "name": "3"
+      }
+    ],
+    "check": 43.8,
+    "bet1_5": 29.1,
+    "bet4": 1.5,
+    "allIn": 0,
+    "evIP": 3.23,
+    "evOOP": 2.18,
+    "eqIP": 53.3,
+    "eqOOP": 46.7,
+    "eqrIP": 110.3,
+    "eqrOOP": 84.9
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 40.9,
+    "bet1_5": 18.9,
+    "bet4": 0.8,
+    "allIn": 0,
+    "evIP": 3.17,
+    "evOOP": 2.27,
+    "eqIP": 51.5,
+    "eqOOP": 48.5,
+    "eqrIP": 111.8,
+    "eqrOOP": 85.1
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 1,
+        "name": "2"
+      }
+    ],
+    "check": 50.9,
+    "bet1_5": 21.5,
+    "bet4": 0.9,
+    "allIn": 0,
+    "evIP": 3.25,
+    "evOOP": 2.18,
+    "eqIP": 52.7,
+    "eqOOP": 47.3,
+    "eqrIP": 112,
+    "eqrOOP": 83.8
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 51.6,
+    "bet1_5": 21.7,
+    "bet4": 0.9,
+    "allIn": 0,
+    "evIP": 3.25,
+    "evOOP": 2.18,
+    "eqIP": 52.8,
+    "eqOOP": 47.2,
+    "eqrIP": 112,
+    "eqrOOP": 83.8
+  },
+  {
+    "cards": [
+      {
+        "symbol": 1,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 51.3,
+    "bet1_5": 21,
+    "bet4": 0.9,
+    "allIn": 0,
+    "evIP": 3.25,
+    "evOOP": 2.18,
+    "eqIP": 52.7,
+    "eqOOP": 47.3,
+    "eqrIP": 111.9,
+    "eqrOOP": 83.9
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "4"
+      },
+      {
+        "symbol": 2,
+        "name": "2"
+      }
+    ],
+    "check": 51.8,
+    "bet1_5": 23.9,
+    "bet4": 1.5,
+    "allIn": 0,
+    "evIP": 3.24,
+    "evOOP": 2.19,
+    "eqIP": 52.9,
+    "eqOOP": 47.1,
+    "eqrIP": 111.5,
+    "eqrOOP": 84.3
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      }
+    ],
+    "check": 42.1,
+    "bet1_5": 21.4,
+    "bet4": 0.7,
+    "allIn": 0,
+    "evIP": 3.16,
+    "evOOP": 2.28,
+    "eqIP": 51.1,
+    "eqOOP": 48.9,
+    "eqrIP": 112.4,
+    "eqrOOP": 84.7
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      }
+    ],
+    "check": 51.8,
+    "bet1_5": 21.2,
+    "bet4": 0.9,
+    "allIn": 0,
+    "evIP": 3.23,
+    "evOOP": 2.2,
+    "eqIP": 52.3,
+    "eqOOP": 47.7,
+    "eqrIP": 112.3,
+    "eqrOOP": 83.9
+  },
+  {
+    "cards": [
+      {
+        "symbol": 1,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      }
+    ],
+    "check": 51.8,
+    "bet1_5": 21.2,
+    "bet4": 0.8,
+    "allIn": 0,
+    "evIP": 3.23,
+    "evOOP": 2.2,
+    "eqIP": 52.2,
+    "eqOOP": 47.8,
+    "eqrIP": 112.4,
+    "eqrOOP": 83.9
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "4"
+      },
+      {
+        "symbol": 2,
+        "name": "3"
+      }
+    ],
+    "check": 52,
+    "bet1_5": 22.8,
+    "bet4": 1.1,
+    "allIn": 0,
+    "evIP": 3.24,
+    "evOOP": 2.19,
+    "eqIP": 52.6,
+    "eqOOP": 47.4,
+    "eqrIP": 112.1,
+    "eqrOOP": 83.9
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "4"
+      },
+      {
+        "symbol": 1,
+        "name": "4"
+      }
+    ],
+    "check": 42,
+    "bet1_5": 16.5,
+    "bet4": 0.6,
+    "allIn": 0,
+    "evIP": 3.34,
+    "evOOP": 2.08,
+    "eqIP": 53.6,
+    "eqOOP": 46.4,
+    "eqrIP": 113.1,
+    "eqrOOP": 81.6
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "4"
+      },
+      {
+        "symbol": 2,
+        "name": "4"
+      }
+    ],
+    "check": 45.3,
+    "bet1_5": 22.5,
+    "bet4": 0.7,
+    "allIn": 0,
+    "evIP": 3.34,
+    "evOOP": 2.08,
+    "eqIP": 53.6,
+    "eqOOP": 46.4,
+    "eqrIP": 113.2,
+    "eqrOOP": 81.5
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 39.4,
+    "bet1_5": 5.3,
+    "bet4": 0.6,
+    "allIn": 0,
+    "evIP": 3.35,
+    "evOOP": 2.07,
+    "eqIP": 54.7,
+    "eqOOP": 45.3,
+    "eqrIP": 111.3,
+    "eqrOOP": 83
+  },
+  {
+    "cards": [
+      {
+        "symbol": 1,
+        "name": "5"
+      },
+      {
+        "symbol": 2,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "2"
+      }
+    ],
+    "check": 43.1,
+    "bet1_5": 12,
+    "bet4": 0.8,
+    "allIn": 0,
+    "evIP": 3.36,
+    "evOOP": 2.06,
+    "eqIP": 54.5,
+    "eqOOP": 45.5,
+    "eqrIP": 112.1,
+    "eqrOOP": 82.4
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      }
+    ],
+    "check": 40.6,
+    "bet1_5": 6.6,
+    "bet4": 0.5,
+    "allIn": 0,
+    "evIP": 3.35,
+    "evOOP": 2.07,
+    "eqIP": 54.4,
+    "eqOOP": 45.6,
+    "eqrIP": 111.9,
+    "eqrOOP": 82.6
+  },
+  {
+    "cards": [
+      {
+        "symbol": 1,
+        "name": "5"
+      },
+      {
+        "symbol": 2,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "3"
+      }
+    ],
+    "check": 44.1,
+    "bet1_5": 13.4,
+    "bet4": 0.6,
+    "allIn": 0,
+    "evIP": 3.36,
+    "evOOP": 2.06,
+    "eqIP": 54.3,
+    "eqOOP": 45.7,
+    "eqrIP": 112.5,
+    "eqrOOP": 82
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "4"
+      }
+    ],
+    "check": 41.1,
+    "bet1_5": 9.9,
+    "bet4": 0.5,
+    "allIn": 0,
+    "evIP": 3.36,
+    "evOOP": 2.06,
+    "eqIP": 54.1,
+    "eqOOP": 45.9,
+    "eqrIP": 112.7,
+    "eqrOOP": 81.7
+  },
+  {
+    "cards": [
+      {
+        "symbol": 1,
+        "name": "5"
+      },
+      {
+        "symbol": 2,
+        "name": "5"
+      },
+      {
+        "symbol": 3,
+        "name": "4"
+      }
+    ],
+    "check": 43.9,
+    "bet1_5": 15.4,
+    "bet4": 0.4,
+    "allIn": 0,
+    "evIP": 3.38,
+    "evOOP": 2.03,
+    "eqIP": 54.2,
+    "eqOOP": 45.8,
+    "eqrIP": 113.5,
+    "eqrOOP": 80.8
+  },
+  {
+    "cards": [
+      {
+        "symbol": 3,
+        "name": "5"
+      },
+      {
+        "symbol": 1,
+        "name": "5"
+      },
+      {
+        "symbol": 2,
+        "name": "5"
+      }
+    ],
+    "check": 2.4,
+    "bet1_5": 58,
+    "bet4": 2,
+    "allIn": 0,
+    "evIP": 3.6,
+    "evOOP": 1.75,
+    "eqIP": 54.9,
+    "eqOOP": 45.1,
+    "eqrIP": 119.2,
+    "eqrOOP": 70.4
+  }
+]
