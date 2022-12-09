@@ -72,8 +72,6 @@ const Index: React.FC = (redirect) => {
 
   return (
     <>
-      <link href='assets/css/line.css' type='text/css' rel='stylesheet' />
-      <link rel='stylesheet' href='assets/css/icons.css' />
       <div className='flex flex-row w-full h-screen overflow-hidden bg-white dark:bg-slate-900'>
         <div className='relative items-start justify-between hidden w-1/3 p-8 lg:flex lg:flex-col'>
           <Text />
