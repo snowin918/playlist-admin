@@ -31,6 +31,11 @@ import 'scss/styles.scss';
 import 'scss/train/train.scss';
 import 'scss/stripe.scss';
 
+import 'css/line.css';
+import 'css/icons.css';
+
+import 'css/tiny-slider.css';
+
 // import "css/landing-page/css/animate.css";
 // import "css/landing-page/css/tailwind.css";
 // import "css/landing-page/css/glightbox.min.css";

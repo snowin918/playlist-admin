@@ -11,6 +11,7 @@ import DropdownTrain from 'components/navbar-1/dropdown-train';
 import LogoTrain from 'components/left-sidebar-1/logoTrain';
 // import Search from "components/navbar-1/search";
 import { setConfig } from 'slices/config';
+import { TbSwords } from 'react-icons/tb';
 
 const Navbar: React.FC = () => {
   const config = useAppSelector((state) => state.config);
@@ -30,7 +31,7 @@ const Navbar: React.FC = () => {
         {/* <Dropdown3 /> */}
         <div className='mx-4 flex lg:hidden cursor-pointer'>
           <Link href='/train'>
-            <FiPlayCircle size={22} />
+            <TbSwords size={22} />
           </Link>
         </div>
 

@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { useState } from 'react';
 import { FiBookOpen, FiPlay, FiPlayCircle } from 'react-icons/fi';
+import { TbSwords } from 'react-icons/tb';
 import { Menu, Transition } from '@headlessui/react';
 import { Fragment } from 'react';
 import List1 from 'components/navbar-1/list-1';
@@ -13,7 +14,7 @@ const Dropdown: React.FC = () => {
         <Menu.Button className='flex items-center justify-center w-full px-4 py-2 text-xs font-bold uppercase focus:outline-none'>
           {({ open }) => (
             <>
-              <FiPlayCircle
+              <TbSwords
                 className={clsx(
                   'w-4 h-4 mt-[-2px] mr-2 duration-300 ease-in-out',
                   !open && '',

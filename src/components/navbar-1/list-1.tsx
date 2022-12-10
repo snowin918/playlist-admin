@@ -50,8 +50,8 @@ const List1: React.FC = () => {
         >
           <defs>
             <linearGradient id='gradient' x1='0' y1='0' x2='0' y2='1'>
-              <stop offset='0%' stop-color='#2563EB' />
-              <stop offset='100%' stop-color='#7c3aed' />
+              <stop offset='0%' stopColor='#2563EB' />
+              <stop offset='100%' stopColor='#7c3aed' />
             </linearGradient>
           </defs>
           <div className='flex flex-row items-center justify-start'>
