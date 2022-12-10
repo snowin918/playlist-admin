@@ -3,7 +3,7 @@ var baseUrl;
 
 if (process.env.NODE_ENV === 'production') {
   if (branch == 'master') {
-    baseUrl = 'https://rangetrainerpro.com';
+    baseUrl = 'https://mmtortp.vercel.app';
   } else if (branch == 'something') {
     baseUrl = 'https://something.rangetrainerpro.com';
   } else {
