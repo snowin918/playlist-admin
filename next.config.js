@@ -26,7 +26,7 @@ module.exports = (phase) => {
         (isProd && process.env.VERCEL_GIT_COMMIT_REF === 'master-br') ||
         (isProd && process.env.VERCEL_GIT_COMMIT_REF === 'test-br')
       ) {
-        return process.env.MONGO_URL;
+        return 'mongodb+srv://mmdev:pirate29@cluster0.0xjlw.mongodb.net/test?retryWrites=true&w=majority';
       } else {
         return 'mongodb+srv://mmdev:pirate29@cluster0.0xjlw.mongodb.net/test?retryWrites=true&w=majority';
       }
@@ -57,7 +57,7 @@ module.exports = (phase) => {
     })(),
     JWT_SECRET: (() => {
       if (isDev) return 'dev-secret';
-      if (isProd) return process.env.JWT_SECRET_VERCEL;
+      if (isProd) return 'stage-secret';
       if (isStaging) return 'dev-secret';
       return 'JWT_SECRET:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
@@ -120,12 +120,11 @@ module.exports = (phase) => {
     })(),
   };
 
-  //reutrn the config inside the withTM function
+  //how to reutrn the config inside the a function
   // return withTM({
-  //   //next config
   //   env,
   // });
-  // // next.config.js object
+
   return {
     env,
   };
