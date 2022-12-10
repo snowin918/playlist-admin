@@ -43,6 +43,15 @@ module.exports = {
       },
     },
     extend: {
+      animation: {
+        border: 'border 4s ease infinite',
+      },
+      keyframes: {
+        border: {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
+      },
       fontFamily: {
         inter: ['"Inter", sans-serif'],
       },
@@ -52,7 +61,7 @@ module.exports = {
         yellow: colors.amber,
         purple: colors.violet,
         gray: colors.neutral,
-        primary: '#00ac8d',
+        primary: '#3B82F6',
         error: '#f55353',
         customBlack: {
           50: '#121212',
