@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 import {
   FiToggleLeft,
   FiList,
@@ -15,7 +15,8 @@ import {
   FiShoppingCart,
   FiHome,
   FiPlay,
-} from "react-icons/fi";
+} from 'react-icons/fi';
+import { TbSwords } from 'react-icons/tb';
 
 export type NavigationState = {
   title: string;
@@ -30,60 +31,60 @@ export type NavigationState = {
 
 const initialState: NavigationState[] = [
   {
-    title: "Applications",
+    title: 'Applications',
     items: [
       {
-        url: "/train",
-        icon: <FiPlay size={20} />,
-        title: "Train",
+        url: '/train',
+        icon: <TbSwords size={20} />,
+        title: 'Train',
         items: [],
       },
       {
-        url: "/",
+        url: '/',
         icon: <FiActivity size={20} />,
-        title: "Apps",
+        title: 'Apps',
         items: [
           {
-            url: "/social-feed",
-            title: "Social feed",
+            url: '/social-feed',
+            title: 'Social feed',
             items: [],
           },
           {
-            url: "/tasks",
-            title: "Tasks",
+            url: '/tasks',
+            title: 'Tasks',
             items: [],
           },
           {
-            url: "/inbox",
-            title: "Inbox",
+            url: '/inbox',
+            title: 'Inbox',
             items: [],
           },
           {
-            url: "/todo",
-            title: "Todo",
+            url: '/todo',
+            title: 'Todo',
             items: [],
           },
         ],
       },
       {
-        url: "/",
+        url: '/',
         icon: <FiList size={20} />,
-        title: "Menu levels",
+        title: 'Menu levels',
         items: Array.from(Array(4).keys()).map((i) => {
           return {
-            url: "/",
+            url: '/',
             title: `Level 1-${i + 1}`,
             items: Array.from(Array(4).keys()).map((j) => {
               return {
-                url: "/",
+                url: '/',
                 title: `Level 2-${j + 1}`,
                 items: Array.from(Array(4).keys()).map((k) => {
                   return {
-                    url: "/",
+                    url: '/',
                     title: `Level 3-${k + 1}`,
                     items: Array.from(Array(4).keys()).map((l) => {
                       return {
-                        url: "/",
+                        url: '/',
                         title: `Level 4-${l + 1}`,
                         items: [],
                       };
@@ -96,49 +97,49 @@ const initialState: NavigationState[] = [
         }),
       },
       {
-        url: "/",
+        url: '/',
         icon: <FiStar size={20} />,
-        title: "Demos",
+        title: 'Demos',
         badge: {
-          color: "bg-indigo-500 text-white",
+          color: 'bg-indigo-500 text-white',
           text: 6,
         },
         items: [
           {
-            url: "/demo-1",
-            title: "Light background",
+            url: '/demo-1',
+            title: 'Light background',
             items: [],
           },
           {
-            url: "/demo-2",
-            title: "Dark background",
+            url: '/demo-2',
+            title: 'Dark background',
             items: [],
           },
           {
-            url: "/demo-3",
-            title: "Small sidebar",
+            url: '/demo-3',
+            title: 'Small sidebar',
             items: [],
           },
         ],
       },
       {
-        url: "/",
+        url: '/',
         icon: <FiShoppingCart size={20} />,
-        title: "E-commerce",
+        title: 'E-commerce',
         items: [
           {
-            url: "/e-commerce",
-            title: "Products",
+            url: '/e-commerce',
+            title: 'Products',
             items: [],
           },
           {
-            url: "/invoice",
-            title: "Invoice",
+            url: '/invoice',
+            title: 'Invoice',
             items: [],
           },
           {
-            url: "/pricing-tables",
-            title: "Pricing tables",
+            url: '/pricing-tables',
+            title: 'Pricing tables',
             items: [],
           },
         ],
@@ -146,140 +147,140 @@ const initialState: NavigationState[] = [
     ],
   },
   {
-    title: "Components",
+    title: 'Components',
     items: [
       {
-        url: "/",
+        url: '/',
         icon: <FiDroplet size={20} />,
-        title: "UI Elements",
+        title: 'UI Elements',
         items: [
           {
-            url: "/badges",
-            title: "Badges",
+            url: '/badges',
+            title: 'Badges',
             items: [],
           },
           {
-            url: "/breadcrumbs",
-            title: "Breadcrumbs",
+            url: '/breadcrumbs',
+            title: 'Breadcrumbs',
             items: [],
           },
           {
-            url: "/buttons",
-            title: "Buttons",
+            url: '/buttons',
+            title: 'Buttons',
             items: [],
           },
           {
-            url: "/dropdowns",
-            title: "Dropdowns",
+            url: '/dropdowns',
+            title: 'Dropdowns',
             items: [],
           },
           {
-            url: "/images",
-            title: "Images",
+            url: '/images',
+            title: 'Images',
             items: [],
           },
           {
-            url: "/lists",
-            title: "Lists",
+            url: '/lists',
+            title: 'Lists',
             items: [],
           },
           {
-            url: "/progress-bars",
-            title: "Progress bars",
+            url: '/progress-bars',
+            title: 'Progress bars',
             items: [],
           },
           {
-            url: "/pagination",
-            title: "Pagination",
+            url: '/pagination',
+            title: 'Pagination',
             items: [],
           },
           {
-            url: "/tabs",
-            title: "Tabs",
+            url: '/tabs',
+            title: 'Tabs',
             items: [],
           },
           {
-            url: "/typography",
-            title: "Typography",
+            url: '/typography',
+            title: 'Typography',
             items: [],
           },
         ],
       },
       {
-        url: "/",
+        url: '/',
         icon: <FiCalendar size={20} />,
-        title: "Forms",
+        title: 'Forms',
         badge: {
-          color: "bg-indigo-500 text-white",
+          color: 'bg-indigo-500 text-white',
           text: 6,
         },
         items: [
           {
-            url: "/default-forms",
-            title: "Default forms",
+            url: '/default-forms',
+            title: 'Default forms',
             items: [],
           },
           {
-            url: "/switches",
-            title: "Switches",
+            url: '/switches',
+            title: 'Switches',
             items: [],
           },
           {
-            url: "/steps",
-            title: "Form steps",
+            url: '/steps',
+            title: 'Form steps',
             items: [],
           },
           {
-            url: "/validation",
-            title: "Form validation",
+            url: '/validation',
+            title: 'Form validation',
             items: [],
           },
         ],
       },
       {
-        url: "/",
+        url: '/',
         icon: <FiGrid size={20} />,
-        title: "Tables",
+        title: 'Tables',
         items: [
           {
-            url: "/default-tables",
-            title: "Default tables",
+            url: '/default-tables',
+            title: 'Default tables',
             items: [],
           },
         ],
       },
       {
-        url: "/",
+        url: '/',
         icon: <FiClock size={20} />,
-        title: "Notifications",
+        title: 'Notifications',
         badge: {
-          color: "bg-indigo-500 text-white",
+          color: 'bg-indigo-500 text-white',
           text: 2,
         },
         items: [
           {
-            url: "/alerts",
-            title: "Alerts",
+            url: '/alerts',
+            title: 'Alerts',
             items: [],
           },
           {
-            url: "/notifications",
-            title: "Notifications",
+            url: '/notifications',
+            title: 'Notifications',
             items: [],
           },
           {
-            url: "/modals",
-            title: "Modals",
+            url: '/modals',
+            title: 'Modals',
             items: [],
           },
           {
-            url: "/popovers",
-            title: "Popovers",
+            url: '/popovers',
+            title: 'Popovers',
             items: [],
           },
           {
-            url: "/tooltips",
-            title: "Tooltips",
+            url: '/tooltips',
+            title: 'Tooltips',
             items: [],
           },
         ],
@@ -287,119 +288,119 @@ const initialState: NavigationState[] = [
     ],
   },
   {
-    title: "Pages",
+    title: 'Pages',
     items: [
       {
-        url: "/",
+        url: '/',
         icon: <FiCopy size={20} />,
-        title: "Authentication",
+        title: 'Authentication',
         badge: {
-          color: "bg-indigo-500 text-white",
+          color: 'bg-indigo-500 text-white',
           text: 7,
         },
         items: [
           {
-            url: "/contact-us-1",
-            title: "Contact us",
+            url: '/contact-us-1',
+            title: 'Contact us',
             items: [],
           },
           {
-            url: "/login-1",
-            title: "Login 1",
+            url: '/login-1',
+            title: 'Login 1',
             items: [],
           },
           {
-            url: "/login-2",
-            title: "Login 2",
+            url: '/login-2',
+            title: 'Login 2',
             items: [],
           },
           {
-            url: "/login-3",
-            title: "Login 3",
+            url: '/login-3',
+            title: 'Login 3',
             items: [],
           },
           {
-            url: "/signup",
-            title: "Signup",
+            url: '/signup',
+            title: 'Signup',
             items: [],
           },
           {
-            url: "/email-confirmation",
-            title: "Email confirmation",
+            url: '/email-confirmation',
+            title: 'Email confirmation',
             items: [],
           },
           {
-            url: "/logout",
-            title: "Logout",
+            url: '/logout',
+            title: 'Logout',
             items: [],
           },
           {
-            url: "/reset-password",
-            title: "Reset password",
+            url: '/reset-password',
+            title: 'Reset password',
             items: [],
           },
           {
-            url: "/forgotPassword",
-            title: "Forgot password",
+            url: '/forgotPassword',
+            title: 'Forgot password',
             items: [],
           },
           {
-            url: "/lock-screen",
-            title: "Lock screen",
+            url: '/lock-screen',
+            title: 'Lock screen',
             items: [],
           },
           {
-            url: "/subscribe",
-            title: "Subscribe",
+            url: '/subscribe',
+            title: 'Subscribe',
             items: [],
           },
         ],
       },
       {
-        url: "/",
+        url: '/',
         icon: <FiUser size={20} />,
-        title: "User",
+        title: 'User',
         items: [
           {
-            url: "/user-profile",
-            title: "User profile",
+            url: '/user-profile',
+            title: 'User profile',
             items: [],
           },
           {
-            url: "/social-feed",
-            title: "Social feed",
+            url: '/social-feed',
+            title: 'Social feed',
             items: [],
           },
         ],
       },
       {
-        url: "/",
+        url: '/',
         icon: <FiClock size={20} />,
-        title: "Pages",
+        title: 'Pages',
         items: [
           {
-            url: "/support-1",
-            title: "Support",
+            url: '/support-1',
+            title: 'Support',
             items: [],
           },
           {
-            url: "/empty-page",
-            title: "Empty page",
+            url: '/empty-page',
+            title: 'Empty page',
             items: [],
           },
           {
-            url: "/terms-of-service",
-            title: "Terms of service",
+            url: '/terms-of-service',
+            title: 'Terms of service',
             items: [],
           },
           {
-            url: "/privacy-policy",
-            title: "Privacy policy",
+            url: '/privacy-policy',
+            title: 'Privacy policy',
             items: [],
           },
           {
-            url: "/error-page",
-            title: "Error page",
+            url: '/error-page',
+            title: 'Error page',
             items: [],
           },
         ],
@@ -407,47 +408,47 @@ const initialState: NavigationState[] = [
     ],
   },
   {
-    title: "Other",
+    title: 'Other',
     items: [
       {
-        url: "/",
+        url: '/',
         icon: <FiPieChart size={20} />,
-        title: "Charts",
+        title: 'Charts',
         badge: {
-          color: "bg-indigo-500 text-white",
+          color: 'bg-indigo-500 text-white',
           text: 4,
         },
         items: [
           {
-            url: "/bar-charts",
-            title: "Bar charts",
+            url: '/bar-charts',
+            title: 'Bar charts',
             items: [],
           },
           {
-            url: "/line-charts",
-            title: "Line and area charts",
+            url: '/line-charts',
+            title: 'Line and area charts',
             items: [],
           },
           {
-            url: "/pie-charts",
-            title: "Pie and doughnut charts",
+            url: '/pie-charts',
+            title: 'Pie and doughnut charts',
             items: [],
           },
         ],
       },
       {
-        url: "/",
+        url: '/',
         icon: <FiToggleLeft size={20} />,
-        title: "Icons",
+        title: 'Icons',
         items: [
           {
-            url: "/react-icons",
-            title: "React icons",
+            url: '/react-icons',
+            title: 'React icons',
             items: [],
           },
           {
-            url: "/country-flags",
-            title: "Country flags",
+            url: '/country-flags',
+            title: 'Country flags',
             items: [],
           },
         ],
@@ -455,12 +456,12 @@ const initialState: NavigationState[] = [
     ],
   },
   {
-    title: "Docs",
+    title: 'Docs',
     items: [
       {
-        url: "/documentation",
+        url: '/documentation',
         icon: <FiHelpCircle size={20} />,
-        title: "Documentation",
+        title: 'Documentation',
         items: [],
       },
     ],
@@ -470,7 +471,7 @@ const initialState: NavigationState[] = [
 // Define the initial state using that type
 
 export const navigationSlice = createSlice({
-  name: "navigation",
+  name: 'navigation',
   // `createSlice` will infer the state type from the `initialState` argument
   initialState,
   reducers: {},
