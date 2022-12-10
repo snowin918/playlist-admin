@@ -227,7 +227,7 @@ export default function Index({
       </section>
 
       {/* Brands Images Section */}
-      <section className='py-6'>
+      {/* <section className='py-6'>
         <div className='container'>
           <div className='grid md:grid-cols-6 grid-cols-2 justify-center gap-[30px]'>
             <div
@@ -296,7 +296,7 @@ export default function Index({
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section className='relative md:py-24 py-16 overflow-hidden'>
         {/* Key Feature Section */}
@@ -310,8 +310,8 @@ export default function Index({
             </h3>
 
             <p className='text-slate-400 max-w-xl mx-auto'>
-              Start working with GTO Solves that can provide everything you need
-              to generate awareness, drive traffic, connect.
+              We've built one the best tools to help your poker game, with help
+              from poker's top minds.
             </p>
           </div>
 

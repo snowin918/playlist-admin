@@ -52,9 +52,6 @@ module.exports = {
           '50%': { backgroundPosition: '100% 50%' },
         },
       },
-      fontFamily: {
-        inter: ['"Inter", sans-serif'],
-      },
       colors: {
         current: 'currentColor',
         green: colors.emerald,

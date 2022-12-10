@@ -18,7 +18,7 @@ class MyDocument extends Document {
 
   render(): React.ReactElement {
     return (
-      <Html lang='en' className='light'>
+      <Html lang='en' className='dark'>
         <Head>
           <meta name='msapplication-TileColor' content='#22a9fd' />
           <meta name='theme-color' content='#22a9fd' />

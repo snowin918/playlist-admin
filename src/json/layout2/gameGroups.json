@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "title": "Cash",
+    "title": "MTT",
     "prefix": "cash",
     "active": true,
     "events": [
@@ -59,7 +59,7 @@
         "prefix": "format",
         "tags": [
           {
-            "title": "6Max",
+            "title": "8Max",
             "subTitle": "",
             "description": "",
             "unlock": false,
@@ -98,7 +98,7 @@
         "prefix": "stack",
         "tags": [
           {
-            "title": "200",
+            "title": "30",
             "subTitle": "bb",
             "description": "",
             "active": true,
@@ -106,23 +106,7 @@
             "disabled": false
           },
           {
-            "title": "150",
-            "subTitle": "bb",
-            "description": "",
-            "active": false,
-            "unlock": false,
-            "disabled": false
-          },
-          {
-            "title": "100",
-            "subTitle": "bb",
-            "description": "",
-            "active": false,
-            "unlock": false,
-            "disabled": false
-          },
-          {
-            "title": "75",
+            "title": "40",
             "subTitle": "bb",
             "description": "",
             "active": false,
@@ -138,7 +122,7 @@
             "disabled": false
           },
           {
-            "title": "40",
+            "title": "60",
             "subTitle": "bb",
             "description": "",
             "active": false,
@@ -146,7 +130,23 @@
             "disabled": false
           },
           {
-            "title": "20",
+            "title": "70",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "80",
+            "subTitle": "bb",
+            "description": "",
+            "active": false,
+            "unlock": false,
+            "disabled": false
+          },
+          {
+            "title": "90",
             "subTitle": "bb",
             "description": "",
             "active": false,
@@ -263,9 +263,9 @@
   },
   {
     "id": 2,
-    "title": "MTT",
+    "title": "Cash",
     "prefix": "mtt",
-    "active": false,
+    "active": true,
     "events": [
       {
         "title": "UTG",

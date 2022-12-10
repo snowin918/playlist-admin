@@ -16,6 +16,7 @@ const RightSidebar: React.FC = () => {
 
   return (
     <div
+      style={{ zIndex: '9999' }}
       className={clsx(
         'bg-white text-gray-900 dark:bg-gray-800 dark:text-white text-sm w-64 transform transition duration-300 ease-in-out shadow fixed top-0 bottom-0 h-full overflow-hidden z-[99] right-0',
         !rightSidebar && 'translate-x-64',

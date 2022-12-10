@@ -20,7 +20,7 @@ const initialState: ConfigState = {
   layout: 'layout-1',
   collapsed: true,
   rightSidebar: false,
-  background: 'light',
+  background: 'dark',
   plan: 'basic',
 };
 
