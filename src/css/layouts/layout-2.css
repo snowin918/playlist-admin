@@ -2,14 +2,6 @@ html {
   font-size: 16px;
 }
 
-body, html {
-  padding: 0;
-  margin: 0;
-  background: #121212;
-  color: #f5f5f5;
-  /* height: calc(100vh + 10px); */
-}
-
 body ::-webkit-scrollbar {
   height: 0px !important;
 }
@@ -100,7 +92,7 @@ body ::-webkit-scrollbar {
 }
 
 .studyRangeItem {
-  text-shadow: 1px 0px 2px rgba(0,0,0,0.6);
+  text-shadow: 1px 0px 2px rgba(0, 0, 0, 0.6);
   background-repeat: no-repeat;
   background-position-y: 100%;
   display: flex;
@@ -112,11 +104,11 @@ body ::-webkit-scrollbar {
   width: 100%;
   top: 0;
   left: 0;
-  will-change: height,width;
+  will-change: height, width;
 }
 
 .rangeItem {
-  text-shadow: 1px 0px 2px rgba(0,0,0,0.6);
+  text-shadow: 1px 0px 2px rgba(0, 0, 0, 0.6);
   background-repeat: no-repeat;
   background-position-y: 100%;
   display: flex;
@@ -129,48 +121,54 @@ body ::-webkit-scrollbar {
   width: 100%;
   top: 0;
   left: 0;
-  will-change: height,width;
+  will-change: height, width;
 }
 .rangeItem:hover:after {
-  content: "";
+  content: '';
   position: absolute;
   height: 100%;
   width: 100%;
   top: 0;
   left: 0;
   z-index: 0;
-  background: rgba(0,0,0,.4);
+  background: rgba(0, 0, 0, 0.4);
 }
 
 @media screen and (max-width: 1024px) {
-  .cash, .mtt {
+  .cash,
+  .mtt {
     grid-template-columns: auto;
     grid-template-rows: 1fr 1fr;
     grid-template-areas:
-      "a b"
-      "c d";
+      'a b'
+      'c d';
   }
-  .cash .format, .mtt .format {
+  .cash .format,
+  .mtt .format {
     grid-area: a;
   }
-  .cash .stack, .mtt .stack {
+  .cash .stack,
+  .mtt .stack {
     grid-area: b;
   }
-  .cash .type, .mtt .type {
+  .cash .type,
+  .mtt .type {
     grid-area: c;
   }
-  .cash .rake, .mtt .rake {
+  .cash .rake,
+  .mtt .rake {
     grid-area: d;
   }
-  .cash .variant, .mtt .variant {
+  .cash .variant,
+  .mtt .variant {
     grid-area: d;
   }
-  
+
   .spin_go {
     grid-template-columns: auto;
     grid-template-areas:
-      "a b"
-      "c c";
+      'a b'
+      'c c';
   }
   .spin_go .stack {
     grid-area: b;
@@ -181,10 +179,10 @@ body ::-webkit-scrollbar {
   .spin_go .stacks {
     grid-area: c;
   }
-  
+
   .hu_sng {
     grid-template-columns: auto;
-    grid-template-areas: "a b";
+    grid-template-areas: 'a b';
   }
   .hu_sng .stack {
     grid-area: a;
@@ -198,8 +196,8 @@ body ::-webkit-scrollbar {
     display: flex;
     align-items: center;
     justify-content: center;
-    left: 0!important;
-    right: 0!important;
+    left: 0 !important;
+    right: 0 !important;
   }
 }
 
@@ -217,8 +215,8 @@ body ::-webkit-scrollbar {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: calc(clamp(12rem, 28rem, 50vw) + 0.5rem) auto;
     grid-template-areas:
-      "a b"
-      "c c";
+      'a b'
+      'c c';
   }
   .rangeLayoutLeft {
     grid-area: a;
@@ -234,12 +232,12 @@ body ::-webkit-scrollbar {
 .rtc_active {
   height: 300%;
   width: 300%;
-  transition: .15s;
+  transition: 0.15s;
   border-radius: 4px;
-  box-shadow: 0 0 0 4px #00ac8d, 0 0 16px 0 rgba(0,0,0,.85);
+  box-shadow: 0 0 0 4px #00ac8d, 0 0 16px 0 rgba(0, 0, 0, 0.85);
   top: 0;
   left: 0;
-  text-shadow: 1px 0px 2px rgba(0,0,0,0.6);
+  text-shadow: 1px 0px 2px rgba(0, 0, 0, 0.6);
   background-repeat: no-repeat;
   background-position-y: 100%;
   display: flex;
@@ -247,25 +245,25 @@ body ::-webkit-scrollbar {
   cursor: pointer;
   position: relative;
   flex-shrink: 0;
-  will-change: height,width;
+  will-change: height, width;
 }
 
-.rtc_active:nth-child(n+1):nth-child(-n+13) {
-  top: 4px
+.rtc_active:nth-child(n + 1):nth-child(-n + 13) {
+  top: 4px;
 }
-.rtc_active:nth-child(n+144):nth-child(-n+156) {
+.rtc_active:nth-child(n + 144):nth-child(-n + 156) {
   top: calc(-100% - 4px);
 }
-.rtc_active:nth-child(n+157):nth-child(-n+169) {
+.rtc_active:nth-child(n + 157):nth-child(-n + 169) {
   top: calc(-200% - 4px);
 }
-.rtc_active:nth-child(13n+1) {
+.rtc_active:nth-child(13n + 1) {
   left: 4px;
 }
-.rtc_active:nth-child(13n+11) {
+.rtc_active:nth-child(13n + 11) {
   left: -2px;
 }
-.rtc_active:nth-child(13n+12) {
+.rtc_active:nth-child(13n + 12) {
   left: calc(-100% - 4px);
 }
 .rtc_active:nth-child(13n) {
