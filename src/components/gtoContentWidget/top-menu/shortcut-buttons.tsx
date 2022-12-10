@@ -9,14 +9,14 @@ export type ShortcutButtons = {
 
 export const items: ShortcutButtons[] = [
   {
-    title: 'Shortcut',
+    title: 'Bookmark',
     icon: (
       <i className='mdi mdi-bookmark-outline leading-6 text-2xl w-6 h-6'></i>
     ),
     keyboard: 'J',
   },
   {
-    title: 'Reset history',
+    title: 'Reset spot',
     icon: <i className='mdi mdi-restart leading-6 text-2xl w-6 h-6'></i>,
     keyboard: 'G',
   },
@@ -108,24 +108,40 @@ const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (
           </>
         )}
       </Popover>
-      {/* <div className={`${collapseStatus ? 'hidden' : 'hidden lg:flex flex-col gap-1 h-full'}`}>
+      <div
+        className={`${
+          collapseStatus ? 'hidden' : 'hidden lg:flex flex-col gap-1 h-full'
+        }`}
+      >
         {items.map((item, i) => (
-          <div key={`${item.title}-${i}`} className="relative py-0 px-2 h-9 text-gray-100 bg-customBlack-200 hover:bg-primary rounded-[4px] cursor-pointer flex items-center group ">
+          <div
+            key={`${item.title}-${i}`}
+            className='relative py-0 px-2 h-9 text-gray-100 bg-customBlack-200 hover:bg-primary rounded-[4px] cursor-pointer flex items-center group '
+          >
             {item.icon}
-            <div className="z-0 opacity-0 hidden group-hover:z-3 group-hover:opacity-100 group-hover:block absolute translate-x-9 whitespace-nowrap rounded font-normal text-sm py-1 px-3 bg-customBlack-300">
+            <div className='z-0 opacity-0 hidden group-hover:z-3 group-hover:opacity-100 group-hover:block absolute translate-x-9 whitespace-nowrap rounded font-normal text-sm py-1 px-3 bg-customBlack-300'>
               {item.title}
-              {item.keyboard && <span className="bg-black/50 ml-1 py-[1px] px-[4px] uppercase font-bold text-[0.8em] rounded">{item.keyboard}</span>}
+              {item.keyboard && (
+                <span className='bg-black/50 ml-1 py-[1px] px-[4px] uppercase font-bold text-[0.8em] rounded'>
+                  {item.keyboard}
+                </span>
+              )}
             </div>
           </div>
         ))}
-        <div className="hidden lg:flex py-0 px-2 h-9 text-gray-100 bg-customBlack-200 hover:bg-primary rounded cursor-pointer items-center group relative" onClick={handleCollapse}>
-          <i className="mdi leading-6 text-2xl w-6 h-6 mdi-arrow-collapse-vertical"></i>
-          <div className="z-0 opacity-0 hidden group-hover:z-3 group-hover:opacity-100 group-hover:block absolute translate-x-9 whitespace-nowrap rounded font-normal text-sm py-1 px-3 bg-customBlack-300">
+        <div
+          className='hidden lg:flex py-0 px-2 h-9 text-gray-100 bg-customBlack-200 hover:bg-primary rounded cursor-pointer items-center group relative'
+          onClick={handleCollapse}
+        >
+          <i className='mdi leading-6 text-2xl w-6 h-6 mdi-arrow-collapse-vertical'></i>
+          <div className='z-0 opacity-0 hidden group-hover:z-3 group-hover:opacity-100 group-hover:block absolute translate-x-9 whitespace-nowrap rounded font-normal text-sm py-1 px-3 bg-customBlack-300'>
             Collapse
-            <span className="bg-black/50 ml-1 py-[1px] px-[4px] uppercase font-bold text-[0.8em] rounded">L</span>
+            <span className='bg-black/50 ml-1 py-[1px] px-[4px] uppercase font-bold text-[0.8em] rounded'>
+              L
+            </span>
           </div>
         </div>
-      </div> */}
+      </div>
     </>
   );
 };
