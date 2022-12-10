@@ -12,9 +12,49 @@ const Logo: React.FC = () => {
       <div className='logo truncate'>
         <Link href='/dashboard'>
           <a className='flex items-center justify-start'>
-            <img className='w-1/3' src='/static/images/logo.png' />
+            <svg width='35' height='35' viewBox='0 0 100 100'>
+              <defs>
+                <linearGradient id='gradient' x1='0' y1='0' x2='0' y2='1'>
+                  <stop offset='0%' stop-color='#2563EB' />
+                  <stop offset='100%' stop-color='#7c3aed' />
+                </linearGradient>
+              </defs>
+              <circle
+                cx='50'
+                cy='50'
+                r='40'
+                stroke='url(#gradient)'
+                stroke-width='12'
+                fill='none'
+              />
+              <line
+                x1='25'
+                y1='50'
+                x2='75'
+                y2='50'
+                stroke='url(#gradient)'
+                stroke-width='12'
+              />
 
-            <span className='ml-0 mt-5 font-bold lg:leading-normal leading-normal text-sm lg:text-sm mb-5'>
+              <line
+                x1='20'
+                y1='20'
+                x2='80'
+                y2='80'
+                stroke='url(#gradient)'
+                stroke-width='12'
+              />
+              <line
+                x1='20'
+                y1='80'
+                x2='80'
+                y2='20'
+                stroke='url(#gradient)'
+                stroke-width='12'
+              />
+            </svg>
+
+            <span className='ml-2 mt-5 font-bold lg:leading-normal leading-normal text-sm lg:text-sm mb-5'>
               RangeTrainer
             </span>
           </a>

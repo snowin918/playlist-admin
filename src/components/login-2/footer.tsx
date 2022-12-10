@@ -1,20 +1,20 @@
-import {useAppSelector} from "store";
-import Link from "next/link";
+import { useAppSelector } from 'store';
+import Link from 'next/link';
 
 const Footer: React.FC = () => {
   const config = useAppSelector((state) => state.config);
-  const {name} = config;
+  const { name } = config;
   return (
-    <div className="flex flex-row items-center justify-between w-full text-xs font-bold z-10">
-      <div>&copy; {name} 2023</div>
-      <div className="flex flex-row ml-auto space-x-2">
-        <Link href="/privacy-policy">
+    <div className='flex flex-row items-center justify-between w-full text-xs font-bold z-10'>
+      <div>&copy; RangeTrainerPro, LLC. 2023</div>
+      <div className='flex flex-row ml-auto space-x-2'>
+        <Link href='/privacy-policy'>
           <a>Privacy policy</a>
         </Link>
-        <Link href="/terms-of-service">
+        <Link href='/terms-of-service'>
           <a>Terms of service</a>
         </Link>
-        <Link href="/contact-us">
+        <Link href='/contact-us'>
           <a>Contact us</a>
         </Link>
       </div>

@@ -9,11 +9,48 @@ const Logo: React.FC = () => {
     <div className='text-base tracking-wider whitespace-nowrap'>
       <Link href='/'>
         <a className='logo flex items-center justify-start'>
-          <img src='/static/images/logo.png' />
+          <svg width='50' height='50' viewBox='0 0 100 100'>
+            <defs>
+              <linearGradient id='gradient' x1='0' y1='0' x2='0' y2='1'>
+                <stop offset='0%' stopColor='#2563eb' />
+                <stop offset='100%' stopColor='#7c3aed' />
+              </linearGradient>
+            </defs>
+            <circle
+              cx='50'
+              cy='50'
+              r='40'
+              stroke='url(#gradient)'
+              strokeWidth='12'
+              fill='none'
+            />
+            <line
+              x1='25'
+              y1='50'
+              x2='75'
+              y2='50'
+              stroke='url(#gradient)'
+              strokeWidth='12'
+            />
 
-          <span className='ml-0 mt-5 font-bold lg:leading-normal leading-normal text-3xl lg:text-4xl mb-5'>
-            RangeTrainer
-          </span>
+            <line
+              x1='20'
+              y1='20'
+              x2='80'
+              y2='80'
+              stroke='url(#gradient)'
+              strokeWidth='12'
+            />
+            <line
+              x1='20'
+              y1='80'
+              x2='80'
+              y2='20'
+              stroke='url(#gradient)'
+              strokeWidth='12'
+            />
+          </svg>
+          <span className='ml-2 mt-5 font-bold lg:leading-normal leading-normal text-slate-400 text-3xl lg:text-4xl mb-5 text-light text-light-embossing shadow-light'></span>
         </a>
       </Link>
     </div>

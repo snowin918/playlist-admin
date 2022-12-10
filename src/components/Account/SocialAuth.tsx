@@ -115,7 +115,7 @@ function SocialAuth() {
         <div className='social-auth lg:w-1/3 w-full flex'></div>
         <div className='w-1/2 flex'>
           <button onClick={() => login()} className='w-full z-10'>
-            <div className='googleButton'>
+            <div className='googleButton' style={{ float: 'left' }}>
               <svg
                 className='inline mdi mdi-google -z-10'
                 viewBox='0 0 90 92'

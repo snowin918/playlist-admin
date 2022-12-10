@@ -1,15 +1,20 @@
 import Logo from 'components/landing/logo';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import axios from 'axios';
 import { setConfig } from 'slices/config';
 import { setCookie, parseCookies } from 'nookies';
+import baseUrl from 'utils/baseUrl';
 import { useAppSelector, useAppDispatch } from 'store';
+import InferNextPropsType from 'infer-next-props-type';
 import feather from 'feather-icons';
 import Footer from 'components/landing/footer';
 
-export default function Index() {
+export default function Index({
+  user,
+  cookieProp,
+}: InferNextPropsType<typeof getServerSideProps>) {
   const dispatch = useAppDispatch();
-  //const [cookieState, setCookieState] = useState(false);
   const [navbar, setNavbar] = useState(false);
   const [showSidebar, setShowSidebar] = useState(false);
   const [cookieAccepted, setCookieAccepted] = useState(true);
@@ -17,7 +22,7 @@ export default function Index() {
   const { background } = config;
   const isServer = typeof window === 'undefined';
   const WOW = !isServer ? require('wow.js') : null;
-  // const tinySlider = !isServer ? require("tiny-slider") : null;
+  const tinySlider = !isServer ? require('tiny-slider') : null;
 
   useEffect(() => {
     //get the cookie for Cookie Accepted
@@ -50,28 +55,32 @@ export default function Index() {
   };
 
   useEffect(() => {
-    // const slider = tinySlider.tns({
-    //   container: ".my-slider",
-    //   items: 1,
-    //   slideBy: 1,
-    //   autoplay: true,
-    //   // mode: 'carousel',
-    //   // controls: true,
-    //   mouseDrag: true,
-    //   nav: false,
-    //   // navPosition: 'bottom',
-    //   autoplayButtonOutput: false,
-    //   controlsContainer: "#customize-controls",
-    //   // prevButton: '.previous',
-    //   // nextButton: '.next',
-    //   speed: 600,
-    //   loop: true,
-    //   responsive: {
-    //     768: {
-    //       items: 2,
-    //     },
-    //   },
-    // });
+    const slider = tinySlider.tns({
+      container: '.my-slider',
+      items: 1,
+      slideBy: 1,
+      autoplay: true,
+      // mode: 'carousel',
+      // controls: true,
+      mouseDrag: true,
+      nav: false,
+      // navPosition: 'bottom',
+      autoplayButtonOutput: false,
+      controlsContainer: '#customize-controls',
+      // prevButton: '.previous',
+      // nextButton: '.next',
+      speed: 600,
+      loop: true,
+      responsive: {
+        768: {
+          items: 2,
+        },
+      },
+    });
+
+    if (!cookieProp) {
+      setCookieAccepted(false);
+    }
 
     feather.replace();
 
@@ -172,7 +181,7 @@ export default function Index() {
         <div className='container z-2'>
           <div className='grid grid-cols-1 md:mt-44 mt-32 text-center'>
             <div className='animate__animated animate__fadeIn'>
-              <h4 className='font-bold lg:leading-normal leading-normal text-4xl lg:text-5xl mb-5'>
+              <h4 className='mb-4 font-extrabold text-transparent text-6xl lg:text-8xl bg-clip-text bg-gradient-to-r from-blue-600 to-pink-600'>
                 The most precise GTO solves in the industry.
               </h4>
               <p className='text-slate-400 text-lg max-w-xl mx-auto'>
@@ -209,11 +218,11 @@ export default function Index() {
             </div>
           </div>
 
-          <div className='bg-blue-600 w-8 h-16 z-2 absolute left-2 lg:bottom-28 md:bottom-36 sm:bottom-40 bottom-16'></div>
-          <div className='bg-blue-600/20 w-8 h-16 z-2 absolute left-12 lg:bottom-32 md:bottom-40 sm:bottom-44 bottom-20'></div>
+          <div className='bg-blue-600 w-8 h-12 z-2 absolute left-2 lg:bottom-28 md:bottom-36 sm:bottom-40 bottom-16'></div>
+          <div className='bg-blue-600/20 w-8 h-12 z-2 absolute left-12 lg:bottom-32 md:bottom-40 sm:bottom-44 bottom-20'></div>
 
-          <div className='bg-blue-600/20 w-8 h-16 z-2 absolute right-12 xl:bottom-[420px] lg:bottom-[315px] md:bottom-[285px] sm:bottom-80 bottom-32'></div>
-          <div className='bg-blue-600 w-8 h-16 z-2 absolute right-2 xl:bottom-[440px] lg:bottom-[335px] md:bottom-[305px] sm:bottom-[340px] bottom-36'></div>
+          <div className='bg-blue-600/20 w-8 h-12 z-2 absolute right-12 xl:bottom-[420px] lg:bottom-[315px] md:bottom-[285px] sm:bottom-80 bottom-32'></div>
+          <div className='bg-blue-600 w-8 h-12 z-2 absolute right-2 xl:bottom-[440px] lg:bottom-[335px] md:bottom-[305px] sm:bottom-[340px] bottom-36'></div>
         </div>
       </section>
 
@@ -1179,4 +1188,47 @@ export default function Index() {
       <Footer />
     </>
   );
+}
+
+export function getServerSideProps(ctx) {
+  try {
+    const user = {
+      name: 'Matt',
+      surname: 'McEgg',
+      email: 'mattmcegg@gmail.com',
+      age: 32,
+      residence: {
+        address: '1234 Main Street',
+        zipCode: '12345',
+        country: {
+          name: 'United States',
+          isoCode: 'US',
+        },
+      },
+    }; // retrieving data ...
+    // retrieving other data ...
+
+    const cookies = parseCookies(ctx);
+    console.log(cookies.CookieConsent);
+
+    if (cookies.CookieConsent === 'true') {
+      return {
+        props: {
+          user,
+          cookieProp: true,
+        },
+      };
+    } else {
+      return {
+        props: {
+          user,
+          cookieProp: false,
+        },
+      };
+    }
+  } catch (error) {
+    return {
+      notFound: true,
+    };
+  }
 }

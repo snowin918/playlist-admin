@@ -20,12 +20,13 @@ module.exports = (phase) => {
     MONGO_SRV: (() => {
       if (isDev)
         return 'mongodb+srv://mmdev:pirate29@cluster0.0xjlw.mongodb.net/test?retryWrites=true&w=majority';
-
       if (
         (isProd && process.env.VERCEL_GIT_COMMIT_REF === 'master') ||
-        (isProd && process.env.VERCEL_GIT_COMMIT_REF === 'test')
+        (isProd && process.env.VERCEL_GIT_COMMIT_REF === 'test') ||
+        (isProd && process.env.VERCEL_GIT_COMMIT_REF === 'master-br') ||
+        (isProd && process.env.VERCEL_GIT_COMMIT_REF === 'test-br')
       ) {
-        return process.env.MONGO_SRV_PROD;
+        return process.env.MONGO_URL;
       } else {
         return 'mongodb+srv://mmdev:pirate29@cluster0.0xjlw.mongodb.net/test?retryWrites=true&w=majority';
       }
@@ -37,28 +38,27 @@ module.exports = (phase) => {
       return 'GIT_BRANCH:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     STRIPE_SECRET_KEY: (() => {
-      if (isDev) return 'REMOVED_STRIPE_KEY8Q6ZDELYzRyx0ZRjXjD2';
-      if (isProd) return process.env.STRIPE_SECRET;
-      if (isStaging) return 'REMOVED_STRIPE_KEY8Q6ZDELYzRyx0ZRjXjD2';
+      if (isDev) return 'REMOVED_STRIPE_KEY9Pv2VYBi6CFrcGkfmcIxAFNs007sPM3XPD';
+      if (isProd) return process.env.STRIPE_PASS;
+      if (isStaging) return 'REMOVED_STRIPE_KEY9Pv2VYBi6CFrcGkfmcIxAFNs007sPM3XPD';
       return 'STRIPE_SECRET_KEY:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     STRIPE_PUBLIC_KEY: (() => {
-      if (isDev) return 'pk_test_b0tOqWZ4q3Qs45mtAxNZEcb5';
-      if (isProd)
-        return 'pk_live_42T7c2pHdfH0H9DKPZpdmDHebjdrzTuMW7LaPmxn2wWwxpnIB51DUOl2Ly9f3BpKYVVaIMywAF8Tigh6igdXqQqpT00gFVPk2Zd';
-      if (isStaging) return 'pk_test_b0tOqWZ4q3Qs45mtAxNZEcb5';
+      if (isDev) return 'pk_test_eC8rkmGsAu7UL09xlgcXE4rw00sL3xQEQO';
+      if (isProd) return 'xxxxx';
+      if (isStaging) return 'pk_test_eC8rkmGsAu7UL09xlgcXE4rw00sL3xQEQO';
       return 'STRIPE_PUBLIC_KEY:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     STRIPE_ACCOUNT: (() => {
-      if (isDev) return 'ca_CtU0LD2wmbdCdfKlGPrQiPrihRJjUMZs';
-      if (isProd) return 'ca_CtU0dPoxdbCwkMKQgsnFLl7ziGPETK8M';
-      if (isStaging) return 'ca_CtU0LD2wmbdCdfKlGPrQiPrihRJjUMZs';
+      if (isDev) return 'ca_JDCpzK4H0qKwx0p1w2yiInLFDYNKTkwy';
+      if (isProd) return 'xxxxx';
+      if (isStaging) return 'ca_JDCpzK4H0qKwx0p1w2yiInLFDYNKTkwy';
       return 'STRIPE_ACCOUNT:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     JWT_SECRET: (() => {
-      if (isDev) return 'helloworld';
-      if (isProd) return process.env.JWT_SECRET;
-      if (isStaging) return 'helloworld';
+      if (isDev) return 'dev-secret';
+      if (isProd) return process.env.JWT_SECRET_VERCEL;
+      if (isStaging) return 'dev-secret';
       return 'JWT_SECRET:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     EMAIL_ADDRESS: (() => {
@@ -73,18 +73,6 @@ module.exports = (phase) => {
       if (isStaging) return 'xxxxxxx';
       return 'EMAIL_PASSWORD:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
-    PAYPAL_SECRET: (() => {
-      if (isDev) return 'xxx';
-      if (isProd) return 'xxx';
-      if (isStaging) return 'xxx';
-      return 'PAYPAL_SECRET:not (isDev,isProd && !isStaging,isProd && isStaging)';
-    })(),
-    PAYPAL_ID: (() => {
-      if (isDev) return 'xxx';
-      if (isProd) return 'xxx';
-      if (isStaging) return 'xxx';
-      return 'PAYPAL_ID:not (isDev,isProd && !isStaging,isProd && isStaging)';
-    })(),
     GOOGLE_CLIENT_ID: (() => {
       if (isDev)
         return 'REMOVED_GOOGLE_ID';
@@ -95,27 +83,27 @@ module.exports = (phase) => {
       return 'GOOGLE_CLIENT_ID:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     GOOGLE_CLIENT_SECRET: (() => {
-      if (isDev) return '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';
-      if (isProd) return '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';
-      if (isStaging) return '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';
+      if (isDev) return 'xxx';
+      if (isProd) return 'xxx';
+      if (isStaging) return 'xxx';
       return 'GOOGLE_CLIENT_SECRET:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     FACEBOOK_CLIENT_ID: (() => {
-      if (isDev) return '795300655033749';
-      if (isProd) return '795300655033749';
-      if (isStaging) return '795300655033749';
+      if (isDev) return 'xxx';
+      if (isProd) return 'xxx';
+      if (isStaging) return 'xx';
       return 'FACEBOOK_APP_ID:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     FACEBOOK_CLIENT_SECRET: (() => {
-      if (isDev) return 'f3ddfdcd81d2dadfcc50e4b611e66d8d';
-      if (isProd) return 'f3ddfdcd81d2dadfcc50e4b611e66d8d';
-      if (isStaging) return 'f3ddfdcd81d2dadfcc50e4b611e66d8d';
+      if (isDev) return 'xx';
+      if (isProd) return process.env.FACEBOOK_PASS;
+      if (isStaging) return 'xxx';
       return 'FACEBOOK_CLIENT_SECRET:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     TWITTER_CONSUMER_KEY: (() => {
-      if (isDev) return 'xx';
-      if (isProd) return 'xx';
-      if (isStaging) return 'xx';
+      if (isDev) return 'WEyrBKohMBz8p3mvEw03BBoiE';
+      if (isProd) return 'WEyrBKohMBz8p3mvEw03BBoiE';
+      if (isStaging) return 'WEyrBKohMBz8p3mvEw03BBoiE';
       return 'TWITTER_CONSUMER_KEY:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     TWITTER_CONSUMER_SECRET: (() => {
@@ -128,7 +116,7 @@ module.exports = (phase) => {
       if (isDev) return 'xxx';
       if (isProd) return 'xxx';
       if (isStaging) return 'xxx';
-      return 'TAWKTO_ID:not (isDev,isProd && !isStaging,isProd && isStaging)';
+      return 'TWITTER_CONSUMER_SECRET:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
   };
 

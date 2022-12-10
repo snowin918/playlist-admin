@@ -25,18 +25,18 @@ class MyDocument extends Document {
 
           <meta
             name='description'
-            content='RangeTrainer.app - The best way to improve your mental math!'
+            content='RangeTrainer.app - The best way to improve your poker game!'
           />
 
           <meta property='og:url' content='https://rangetrainerpro.com' />
           <meta property='og:type' content='website' />
           <meta
             property='og:title'
-            content='RangeTrainer.app - The best way to improve your mental math!'
+            content='RangeTrainer.app - The best way to improve your poker game!'
           />
           <meta
             property='og:description'
-            content='RangeTrainer.app - The best way to improve your mental math!'
+            content='RangeTrainer.app - The best way to improve your poker game!'
           />
           <meta
             property='og:image'
@@ -46,15 +46,90 @@ class MyDocument extends Document {
           <meta name='twitter:card' content='summary_large_image' />
           <meta
             name='twitter:title'
-            content='RangeTrainer.app - The best way to improve your mental math!'
+            content='RangeTrainer.app - The best way to improve your poker game!'
           />
           <meta
             name='twitter:description'
-            content='RangeTrainer.app - The best way to improve your mental math!'
+            content='RangeTrainer.app - The best way to improve your poker game!'
           />
           <meta
             name='twitter:image'
             content='https://rangetrainer.app/static/images/mockup.png'
+          />
+          <link
+            rel='apple-touch-icon'
+            sizes='57x57'
+            href='/static/favicon/apple-icon-57x57.png'
+          />
+          <link
+            rel='apple-touch-icon'
+            sizes='60x60'
+            href='/static/favicon/apple-icon-60x60.png'
+          />
+          <link
+            rel='apple-touch-icon'
+            sizes='72x72'
+            href='/static/favicon/apple-icon-72x72.png'
+          />
+          <link
+            rel='apple-touch-icon'
+            sizes='76x76'
+            href='/static/favicon/apple-icon-76x76.png'
+          />
+          <link
+            rel='apple-touch-icon'
+            sizes='114x114'
+            href='/static/favicon/apple-icon-114x114.png'
+          />
+          <link
+            rel='apple-touch-icon'
+            sizes='120x120'
+            href='/static/favicon/apple-icon-120x120.png'
+          />
+          <link
+            rel='apple-touch-icon'
+            sizes='144x144'
+            href='/static/favicon/apple-icon-144x144.png'
+          />
+          <link
+            rel='apple-touch-icon'
+            sizes='152x152'
+            href='/static/favicon/apple-icon-152x152.png'
+          />
+          <link
+            rel='apple-touch-icon'
+            sizes='180x180'
+            href='/static/favicon/apple-icon-180x180.png'
+          />
+          <link
+            rel='icon'
+            type='image/png'
+            sizes='192x192'
+            href='/static/favicon/android-icon-192x192.png'
+          />
+          <link
+            rel='icon'
+            type='image/png'
+            sizes='32x32'
+            href='/static/favicon/favicon-32x32.png'
+          />
+          <link
+            rel='icon'
+            type='image/png'
+            sizes='96x96'
+            href='/static/favicon/favicon-96x96.png'
+          />
+          <link
+            rel='icon'
+            type='image/png'
+            sizes='16x16'
+            href='/static/favicon/favicon-16x16.png'
+          />
+          <link rel='manifest' href='/static/favicon/manifest.json' />
+
+          <meta
+            name='msapplication-TileImage'
+            content='/static/favicon/ms-icon-144x144.png'
           />
           {/* <Script src='https://js.stripe.com/v3/' /> */}
           <Script
@@ -90,6 +165,10 @@ class MyDocument extends Document {
           ></script>
           <meta name='msapplication-TileColor' content='#22a9fd' />
           <meta name='theme-color' content='#22a9fd' />
+          <link
+            rel='stylesheet'
+            href='https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.4/tiny-slider.css'
+          />
         </Head>
         <body className='text-base text-black bg-gray-50 dark:text-white dark:bg-slate-900'>
           <div id='portal' />

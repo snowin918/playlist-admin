@@ -17,7 +17,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 
 //import "css/main.css";
 import 'css/layouts/layout-1.css';
-import "css/layouts/layout-2.css";
+import 'css/layouts/layout-2.css';
 //import "css/layouts/e-commerce.css";
 import 'css/animate.css';
 import 'css/components/left-sidebar-1/styles-lg.css';
@@ -186,13 +186,18 @@ class MyApp extends App {
           <Layout>
             <Head>
               <title>
-                RangeTrainer.app - The best way to improve your mental math!
+                RangeTrainer.app - The best way to improve your poker game!
               </title>
               <meta
                 name='viewport'
                 content='width=device-width, initial-scale=1, shrink-to-fit=no'
               />
-              <link rel="stylesheet" href="assets/css/icons.css" />
+              {/* <link
+                href='assets/css/line.css'
+                type='text/css'
+                rel='stylesheet'
+              />
+              <link rel='stylesheet' href='assets/css/icons.css' /> */}
             </Head>
             <Component {...pageProps} />
           </Layout>
