@@ -1,0 +1,1205 @@
+[
+  {
+    "key": "aa",
+    "title": "AA",
+    "value": 8.19,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "aks",
+    "title": "AKs",
+    "value": 1.33,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "aqs",
+    "title": "AQs",
+    "value": 0.46,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "ajs",
+    "title": "AJs",
+    "value": 0.21,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "ats",
+    "title": "ATs",
+    "value": 0.13,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "a9s",
+    "title": "A9s",
+    "value": 0.06,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "a8s",
+    "title": "A8s",
+    "value": 0.04,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "a7s",
+    "title": "A7s",
+    "value": 0.03,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "a6s",
+    "title": "A6s",
+    "value": 0.02,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "a5s",
+    "title": "A5s",
+    "value": 0.05,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "a4s",
+    "title": "A4s",
+    "value": 0.03,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "a3s",
+    "title": "A3s",
+    "value": 0.01,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "a2s",
+    "title": "A2s",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+
+  {
+    "key": "ako",
+    "title": "AKo",
+    "value": 0.81,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "kk",
+    "title": "KK",
+    "value": 4,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "kqs",
+    "title": "KQs",
+    "value": 0.19,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "kjs",
+    "title": "KJs",
+    "value": 0.11,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "kts",
+    "title": "KTs",
+    "value": 0.09,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k9s",
+    "title": "K9s",
+    "value": 0.02,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k8s",
+    "title": "K8s",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k7s",
+    "title": "K7s",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [67, 100]
+  },
+  {
+    "key": "k6s",
+    "title": "K6s",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [52.4, 100]
+  },
+  {
+    "key": "k5s",
+    "title": "K5s",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [52, 100]
+  },
+  {
+    "key": "k4s",
+    "title": "K4s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k3s",
+    "title": "K3s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k2s",
+    "title": "K2s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  
+  {
+    "key": "aqo",
+    "title": "AQo",
+    "value": 0.13,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "kqo",
+    "title": "KQo",
+    "value": 0.05,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "qq",
+    "title": "QQ",
+    "value": 1.35,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "qjs",
+    "title": "QJs",
+    "value": 0.09,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "qts",
+    "title": "QTs",
+    "value": 0.08,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q9s",
+    "title": "q9s",
+    "value": 0.01,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q8s",
+    "title": "Q8s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [8.6, 100]
+  },
+  {
+    "key": "q7s",
+    "title": "Q7s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q6s",
+    "title": "Q6s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q5s",
+    "title": "Q5s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q4s",
+    "title": "Q4s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q3s",
+    "title": "Q3s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q2s",
+    "title": "Q2s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  
+  {
+    "key": "ajo",
+    "title": "AJo",
+    "value": 0.04,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "kjo",
+    "title": "KJo",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [84.4, 100]
+  },
+  {
+    "key": "qjo",
+    "title": "QJo",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [41.2, 100]
+  },
+  {
+    "key": "jj",
+    "title": "JJ",
+    "value": 0.52,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "jts",
+    "title": "JTs",
+    "value": 0.06,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j9s",
+    "title": "J9s",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [66, 100]
+  },
+  {
+    "key": "j8s",
+    "title": "J8s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j7s",
+    "title": "J7s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j6s",
+    "title": "J6s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j5s",
+    "title": "J5s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j4s",
+    "title": "J4s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j3s",
+    "title": "J3s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j2s",
+    "title": "J2s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  
+  {
+    "key": "ato",
+    "title": "ATo",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "kto",
+    "title": "KTo",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "qto",
+    "title": "QTo",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "jto",
+    "title": "JTo",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "tt",
+    "title": "TT",
+    "value": 0.28,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t9s",
+    "title": "T9s",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t8s",
+    "title": "T8s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t7s",
+    "title": "T7s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t6s",
+    "title": "T6s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t5s",
+    "title": "T5s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t4s",
+    "title": "T4s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t3s",
+    "title": "T3s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t2s",
+    "title": "T2s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+
+  
+  {
+    "key": "a9o",
+    "title": "A9o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k9o",
+    "title": "K9o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q9o",
+    "title": "Q9o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j9o",
+    "title": "J9o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t9o",
+    "title": "T9o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "99",
+    "title": "99",
+    "value": 0.16,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "98s",
+    "title": "98s",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [16.6, 100]
+  },
+  {
+    "key": "97s",
+    "title": "97s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "96s",
+    "title": "96s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "95s",
+    "title": "95s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "94s",
+    "title": "94s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "93s",
+    "title": "93s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "92s",
+    "title": "92s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+
+  
+  {
+    "key": "a8o",
+    "title": "A8o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k8o",
+    "title": "K8o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q8o",
+    "title": "Q8o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j8o",
+    "title": "J8o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t8o",
+    "title": "T8o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "98o",
+    "title": "98o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "88",
+    "title": "88",
+    "value": 0.1,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "87s",
+    "title": "87s",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [9.4, 100]
+  },
+  {
+    "key": "86s",
+    "title": "86s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "85s",
+    "title": "85s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "84s",
+    "title": "84s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "83s",
+    "title": "83s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "82s",
+    "title": "82s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+
+  
+  {
+    "key": "a7o",
+    "title": "A7o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k7o",
+    "title": "K7o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q7o",
+    "title": "Q7o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j7o",
+    "title": "J7o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t7o",
+    "title": "T7o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "97o",
+    "title": "97o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "87o",
+    "title": "87o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "77",
+    "title": "77",
+    "value": 0.05,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "76s",
+    "title": "76s",
+    "background": "red",
+    "value": 0,
+    "gradientPercent": [10, 100]
+  },
+  {
+    "key": "75s",
+    "title": "75s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "74s",
+    "title": "74s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "73s",
+    "title": "73s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "72s",
+    "title": "72s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+
+  
+  {
+    "key": "a6o",
+    "title": "A6o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k6o",
+    "title": "K6o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q6o",
+    "title": "Q6o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j6o",
+    "title": "J6o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t6o",
+    "title": "T6o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "96o",
+    "title": "96o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "86o",
+    "title": "86o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "76o",
+    "title": "76o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "66",
+    "title": "66",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "65s",
+    "title": "65s",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [12.6, 100]
+  },
+  {
+    "key": "64s",
+    "title": "64s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "63s",
+    "title": "63s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "62s",
+    "title": "62s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+
+  
+  {
+    "key": "a5o",
+    "title": "A5o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k5o",
+    "title": "K5o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q5o",
+    "title": "Q5o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j5o",
+    "title": "J5o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t5o",
+    "title": "T5o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "95o",
+    "title": "95o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "85o",
+    "title": "85o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "75o",
+    "title": "75o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "65o",
+    "title": "65o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "55",
+    "title": "55",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "54s",
+    "title": "54s",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [7, 100]
+  },
+  {
+    "key": "53s",
+    "title": "53s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "52s",
+    "title": "52s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+
+  
+  {
+    "key": "a4o",
+    "title": "A4o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k4o",
+    "title": "K4o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q4o",
+    "title": "Q4o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j4o",
+    "title": "J4o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t4o",
+    "title": "T4o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "94o",
+    "title": "94o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "84o",
+    "title": "84o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "74o",
+    "title": "74o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "64o",
+    "title": "64o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "54o",
+    "title": "54o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "44",
+    "title": "44",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [18.4, 100]
+  },
+  {
+    "key": "43s",
+    "title": "43s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "42s",
+    "title": "42s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+
+  
+  {
+    "key": "a3o",
+    "title": "A3o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k3o",
+    "title": "K3o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q3o",
+    "title": "Q3o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j3o",
+    "title": "J3o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t3o",
+    "title": "T3o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "93o",
+    "title": "93o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "83o",
+    "title": "83o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "73o",
+    "title": "73o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "63o",
+    "title": "63o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "53o",
+    "title": "53o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "43o",
+    "title": "43o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "33",
+    "title": "33",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [18.6, 100]
+  },
+  {
+    "key": "32s",
+    "title": "32s",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+
+  
+  {
+    "key": "a2o",
+    "title": "A2o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "k2o",
+    "title": "K2o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "q2o",
+    "title": "Q2o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "j2o",
+    "title": "J2o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "t2o",
+    "title": "T2o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "92o",
+    "title": "92o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "82o",
+    "title": "82o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "72o",
+    "title": "72o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "62o",
+    "title": "62o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "52o",
+    "title": "52o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "42o",
+    "title": "42o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "32o",
+    "title": "32o",
+    "value": 0,
+    "background": "blue",
+    "gradientPercent": [100]
+  },
+  {
+    "key": "22",
+    "title": "22",
+    "value": 0,
+    "background": "red",
+    "gradientPercent": [18, 100]
+  }
+]
