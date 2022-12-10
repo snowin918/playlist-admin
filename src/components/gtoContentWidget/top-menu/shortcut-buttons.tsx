@@ -1,5 +1,5 @@
-import { Fragment } from "react";
-import { Popover, Transition } from "@headlessui/react";
+import { Fragment } from 'react';
+import { Popover, Transition } from '@headlessui/react';
 
 export type ShortcutButtons = {
   title: string;
@@ -9,23 +9,27 @@ export type ShortcutButtons = {
 
 export const items: ShortcutButtons[] = [
   {
-    title: "Shortcut",
-    icon: <i className="mdi mdi-bookmark-outline leading-6 text-2xl w-6 h-6"></i>,
-    keyboard: "J",
+    title: 'Shortcut',
+    icon: (
+      <i className='mdi mdi-bookmark-outline leading-6 text-2xl w-6 h-6'></i>
+    ),
+    keyboard: 'J',
   },
   {
-    title: "Reset history",
-    icon: <i className="mdi mdi-restart leading-6 text-2xl w-6 h-6"></i>,
-    keyboard: "G",
+    title: 'Reset history',
+    icon: <i className='mdi mdi-restart leading-6 text-2xl w-6 h-6'></i>,
+    keyboard: 'G',
   },
   {
-    title: "Saved solutions",
-    icon: <i className="mdi mdi-content-save leading-6 text-2xl w-6 h-6"></i>,
-    keyboard: "M",
+    title: 'Saved solutions',
+    icon: <i className='mdi mdi-content-save leading-6 text-2xl w-6 h-6'></i>,
+    keyboard: 'M',
   },
   {
-    title: "Practice this spot",
-    icon: <i className="mdi mdi-google-controller leading-6 text-2xl w-6 h-6"></i>
+    title: 'Practice this spot',
+    icon: (
+      <i className='mdi mdi-google-controller leading-6 text-2xl w-6 h-6'></i>
+    ),
   },
 ];
 
@@ -34,46 +38,68 @@ interface ShortcutButtonComponentProps {
   handleCollapse: () => void;
 }
 
-const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (props: ShortcutButtonComponentProps) => {
+const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (
+  props: ShortcutButtonComponentProps
+) => {
   const { collapseStatus, handleCollapse } = props;
 
   return (
     <>
-      <Popover as="div">
+      <Popover as='div'>
         {({ close }) => (
           <>
-            <Popover.Button as="div" className={`${collapseStatus ? 'flex' : 'flex lg:hidden'} items-center justify-center rounded bg-customBlack-200 hover:cursor-pointer`}
+            <Popover.Button
+              as='div'
+              className={`${
+                collapseStatus ? 'flex' : 'flex lg:hidden'
+              } items-center justify-center rounded bg-customBlack-200 hover:cursor-pointer`}
             >
-              <i className="mdi mdi-dots-vertical relative flex items-center justify-center cursor-pointer shrink-0 leading-none text-2xl w-[1.7rem] h-[1.7rem] m-0.5 text-customBlack-900"></i>
+              <i className='mdi mdi-dots-vertical relative flex items-center justify-center cursor-pointer shrink-0 leading-none text-2xl w-[1.7rem] h-[1.7rem] m-0.5 text-customBlack-900'></i>
             </Popover.Button>
-            <div className="relative">
+            <div className='relative'>
               <Transition
                 as={Fragment}
-                enter="transition ease-out duration-200"
-                enterFrom="opacity-0 translate-y-1"
-                enterTo="opacity-100 translate-y-0"
-                leave="transition ease-in duration-150"
-                leaveFrom="opacity-100 translate-y-0"
-                leaveTo="opacity-0 translate-y-1"
+                enter='transition ease-out duration-200'
+                enterFrom='opacity-0 translate-y-1'
+                enterTo='opacity-100 translate-y-0'
+                leave='transition ease-in duration-150'
+                leaveFrom='opacity-100 translate-y-0'
+                leaveTo='opacity-0 translate-y-1'
               >
-                <Popover.Panel className="absolute left-0 z-3 rounded-lg py-2 px-0 bg-customBlack-100 shadow-menuShadow w-auto h-auto flex-col">
+                <Popover.Panel className='absolute left-0 z-3 rounded-lg py-2 px-0 bg-customBlack-100 shadow-menuShadow w-auto h-auto flex-col'>
                   {items.map((item, i) => (
-                    <div key={`${item.title}-${i}`} className="bg-transparent justify-left py-0 px-2 cursor-pointer relative h-9 flex items-center text-gray-100 rounded group hover:bg-customBlack-300">
+                    <div
+                      key={`${item.title}-${i}`}
+                      className='bg-transparent justify-left py-0 px-2 cursor-pointer relative h-9 flex items-center text-gray-100 rounded group hover:bg-customBlack-300'
+                    >
                       {item.icon}
-                      <div className="relative bg-transpanent h-auto font-normal flex items-center whitespace-nowrap max-w-auto rounded text-sm py-1 px-3">
+                      <div className='relative bg-transpanent h-auto font-normal flex items-center whitespace-nowrap max-w-auto rounded text-sm py-1 px-3'>
                         {item.title}
-                        {item.keyboard && <span className="bg-black/50 ml-1 py-[1px] px-[4px] uppercase font-bold text-[0.8em] rounded">{item.keyboard}</span>}
+                        {item.keyboard && (
+                          <span className='bg-black/50 ml-1 py-[1px] px-[4px] uppercase font-bold text-[0.8em] rounded'>
+                            {item.keyboard}
+                          </span>
+                        )}
                       </div>
                     </div>
                   ))}
-                  <div className="hidden lg:flex bg-transparent justify-left py-0 px-2 cursor-pointer relative h-9 items-center text-gray-100 rounded group hover:bg-customBlack-300" onClick={() => {
-                    handleCollapse();
-                    close();
-                  }}>
-                    {collapseStatus ? <i className="mdi leading-6 text-2xl w-6 h-6 mdi-arrow-expand-vertical"></i> : <i className="mdi leading-6 text-2xl w-6 h-6 mdi-arrow-collapse-vertical"></i>}
-                    <div className="relative bg-transpanent h-auto font-normal flex items-center whitespace-nowrap max-w-auto rounded text-sm py-1 px-3">
+                  <div
+                    className='hidden lg:flex bg-transparent justify-left py-0 px-2 cursor-pointer relative h-9 items-center text-gray-100 rounded group hover:bg-customBlack-300'
+                    onClick={() => {
+                      handleCollapse();
+                      close();
+                    }}
+                  >
+                    {collapseStatus ? (
+                      <i className='mdi leading-6 text-2xl w-6 h-6 mdi-arrow-expand-vertical'></i>
+                    ) : (
+                      <i className='mdi leading-6 text-2xl w-6 h-6 mdi-arrow-collapse-vertical'></i>
+                    )}
+                    <div className='relative bg-transpanent h-auto font-normal flex items-center whitespace-nowrap max-w-auto rounded text-sm py-1 px-3'>
                       {collapseStatus ? 'Expand' : 'Collapse'}
-                      <span className="bg-black/50 ml-1 py-[1px] px-[4px] uppercase font-bold text-[0.8em] rounded">L</span>
+                      <span className='bg-black/50 ml-1 py-[1px] px-[4px] uppercase font-bold text-[0.8em] rounded'>
+                        L
+                      </span>
                     </div>
                   </div>
                 </Popover.Panel>
@@ -82,7 +108,7 @@ const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (props: Shortcut
           </>
         )}
       </Popover>
-      <div className={`${collapseStatus ? 'hidden' : 'hidden lg:flex flex-col gap-1 h-full'}`}>
+      {/* <div className={`${collapseStatus ? 'hidden' : 'hidden lg:flex flex-col gap-1 h-full'}`}>
         {items.map((item, i) => (
           <div key={`${item.title}-${i}`} className="relative py-0 px-2 h-9 text-gray-100 bg-customBlack-200 hover:bg-primary rounded-[4px] cursor-pointer flex items-center group ">
             {item.icon}
@@ -99,10 +125,9 @@ const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (props: Shortcut
             <span className="bg-black/50 ml-1 py-[1px] px-[4px] uppercase font-bold text-[0.8em] rounded">L</span>
           </div>
         </div>
-      </div>
+      </div> */}
     </>
   );
 };
 
 export default ShortcutButtons;
-  

@@ -50,7 +50,7 @@ const Navbar: React.FC = () => {
 
         <Dropdown5 />
         <button
-          className='flex items-center justify-center w-8 h-16 mx-4'
+          className='flex items-center justify-center w-8 h-10 mx-4'
           onClick={() =>
             dispatch(
               setConfig({

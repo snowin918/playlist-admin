@@ -182,7 +182,7 @@
     "background": "blue",
     "gradientPercent": [100]
   },
-  
+
   {
     "key": "aqo",
     "title": "AQo",
@@ -220,7 +220,7 @@
   },
   {
     "key": "q9s",
-    "title": "q9s",
+    "title": "Q9s",
     "value": 0.01,
     "background": "red",
     "gradientPercent": [100]
@@ -274,7 +274,7 @@
     "background": "blue",
     "gradientPercent": [100]
   },
-  
+
   {
     "key": "ajo",
     "title": "AJo",
@@ -366,7 +366,7 @@
     "background": "blue",
     "gradientPercent": [100]
   },
-  
+
   {
     "key": "ato",
     "title": "ATo",
@@ -459,7 +459,6 @@
     "gradientPercent": [100]
   },
 
-  
   {
     "key": "a9o",
     "title": "A9o",
@@ -552,7 +551,6 @@
     "gradientPercent": [100]
   },
 
-  
   {
     "key": "a8o",
     "title": "A8o",
@@ -645,7 +643,6 @@
     "gradientPercent": [100]
   },
 
-  
   {
     "key": "a7o",
     "title": "A7o",
@@ -738,7 +735,6 @@
     "gradientPercent": [100]
   },
 
-  
   {
     "key": "a6o",
     "title": "A6o",
@@ -831,7 +827,6 @@
     "gradientPercent": [100]
   },
 
-  
   {
     "key": "a5o",
     "title": "A5o",
@@ -924,7 +919,6 @@
     "gradientPercent": [100]
   },
 
-  
   {
     "key": "a4o",
     "title": "A4o",
@@ -1017,7 +1011,6 @@
     "gradientPercent": [100]
   },
 
-  
   {
     "key": "a3o",
     "title": "A3o",
@@ -1110,7 +1103,6 @@
     "gradientPercent": [100]
   },
 
-  
   {
     "key": "a2o",
     "title": "A2o",
