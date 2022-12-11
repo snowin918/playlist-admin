@@ -1,8 +1,16 @@
 ### RangeTrainer.app
 
-RangeTrainer.app is an advanced, responsive admin template built with Typescript, React, Redux Toolkit, Next.js and Tailwind CSS.
+RangeTrainer.app is an advanced poker training application made with Typescript, React, Redux Toolkit, Next.js, MongoDB, and Tailwind CSS with some Headless-UI Tailwind Components. It is a fully responsive, mobile first, and SEO friendly application that is ready to be deployed to production.
 
-It includes 2 different layouts, 2 background color styles, 100+ components in every layout and lots of widgets and custom made reusable components to help you kickstart your next React project or application.
+- https://www.typescriptlang.org/
+- https://reactjs.org/
+- https://redux-toolkit.js.org/
+- https://nextjs.org/
+- https://www.mongodb.com/
+- https://tailwindcss.com/
+- https://headlessui.com/
+
+It includes 5 different layouts, 2 background color styles, 100+ components in every layout and lots of widgets and custom made reusable components to help you kickstart your next React project or application.
 
 To install, first make sure the correct `node` and `npm` are installed in your system.
 
@@ -38,7 +46,7 @@ All components and widgets are located in the `src/components` folder.
 
 All layouts and structural views are located in the `src/layouts` folder.
 
-CSS files are located in the `src/css` folder.
+CSS files are located in the `src/css` as well as SCSS files located in `src/scss` folder.
 
 ####Important folders in the template
 
