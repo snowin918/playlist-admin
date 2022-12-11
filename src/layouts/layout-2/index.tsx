@@ -31,8 +31,8 @@ const Layout2: React.FC<Layout2Props> = ({ children }) => {
             <Navbar1 />
             <div className='h-full w-full'>
               <div className='relative flex-auto flex flex-col h-full w-full leading-normal'>
-                <div className='flex flex-col flex-1 min-h-0 overflow-clip bg-customBlack-50 w-full z-2 h-screen'>
-                  <div className='flex flex-col flex-1  min-h-0 overflow-clip bg-customBlack-50 m-auto w-full'>
+                <div className='flex flex-col flex-1 min-h-0 overflow-clip dark:bg-customBlack-50 w-full z-2 h-screen'>
+                  <div className='flex flex-col flex-1  min-h-0 overflow-clip dark:bg-customBlack-50 m-auto w-full'>
                     <div className='flex flex-col flex-1 w-full min-h-0'>
                       {children}
                     </div>

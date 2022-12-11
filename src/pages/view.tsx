@@ -74,7 +74,7 @@ const Index: React.FC = () => {
   return (
     <>
       <TopMenu />
-      <div className="lg:hidden flex shrink-0 justify-center overflow-x-auto overflow-y-hidden bg-customBlack-100 rounded-b h-8 p-0 pointer-events-none">
+      <div className="lg:hidden flex shrink-0 justify-center overflow-x-auto overflow-y-hidden dark:bg-customBlack-100 rounded-b h-8 p-0 pointer-events-none">
         <div className="mx-2 my-0 flex flex-row items-center justify-center font-bold whitespace-nowrap">
           <div className="pr-2 text-base">1.5 BB</div>
           <div className="text-center text-sm text-customBlack-900 flex items-center justify-center">1.5 BB</div>

@@ -52,9 +52,9 @@ const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (
               as='div'
               className={`${
                 collapseStatus ? 'flex' : 'flex lg:hidden'
-              } items-center justify-center rounded bg-customBlack-200 hover:cursor-pointer`}
+              } items-center justify-center rounded bg-gray-400 dark:bg-customBlack-200 hover:cursor-pointer`}
             >
-              <i className='mdi mdi-dots-vertical relative flex items-center justify-center cursor-pointer shrink-0 leading-none text-2xl w-[1.7rem] h-[1.7rem] m-0.5 text-customBlack-900'></i>
+              <i className='mdi mdi-dots-vertical relative flex items-center justify-center cursor-pointer shrink-0 leading-none text-2xl w-[1.7rem] h-[1.7rem] m-0.5 dark:text-customBlack-900'></i>
             </Popover.Button>
             <div className='relative'>
               <Transition
@@ -116,7 +116,7 @@ const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (
         {items.map((item, i) => (
           <div
             key={`${item.title}-${i}`}
-            className='relative py-0 px-2 h-9 text-gray-100 bg-customBlack-200 hover:bg-primary rounded-[4px] cursor-pointer flex items-center group '
+            className='relative py-0 px-2 h-9 text-gray-100 bg-gray-500 dark:bg-customBlack-200 hover:bg-primary rounded-[4px] cursor-pointer flex items-center group '
           >
             {item.icon}
             <div className='z-0 opacity-0 hidden group-hover:z-3 group-hover:opacity-100 group-hover:block absolute translate-x-9 whitespace-nowrap rounded font-normal text-sm py-1 px-3 bg-customBlack-300'>
@@ -130,7 +130,7 @@ const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (
           </div>
         ))}
         <div
-          className='hidden lg:flex py-0 px-2 h-9 text-gray-100 bg-customBlack-200 hover:bg-primary rounded cursor-pointer items-center group relative'
+          className='hidden lg:flex py-0 px-2 h-9 text-gray-100 bg-gray-500 dark:bg-customBlack-200 hover:bg-primary rounded cursor-pointer items-center group relative'
           onClick={handleCollapse}
         >
           <i className='mdi leading-6 text-2xl w-6 h-6 mdi-arrow-collapse-vertical'></i>

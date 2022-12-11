@@ -31,19 +31,19 @@ const EventCards: React.FC<EventCardProps> = (props: EventCardProps) => {
           >
             <div
               className={`
-              ${item.active ? 'bg-gray-800' : 'bg-customBlack-100'}
+              ${item.active ? 'bg-white dark:bg-gray-800' : 'bg-white dark:bg-customBlack-100'}
               ${collapseStatus ? 'flex-row' : 'flex-row lg:flex-col'}
-              w-full h-full flex group-hover:bg-gray-800`}
+              w-full h-full flex dark:group-hover:bg-gray-800`}
             >
               <div
                 className={`
-                ${item.active ? 'text-primary' : 'text-customBlack-900'}
+                ${item.active ? 'text-primary' : 'dark:text-customBlack-900'}
                 ${
                   collapseStatus
                     ? 'px-[0.5em] py-0 h-full'
                     : 'px-[0.5em] py-0 h-full lg:h-auto lg:px-[0.8em] lg:pt-[0.25em] lg:pb-0'
                 }
-                flex items-center text-[1em] font-bold uppercase group-hover:text-primary`}
+                underline flex items-center text-[1em] font-bold uppercase group-hover:text-primary`}
               >
                 {' '}
                 {item.title}{' '}
@@ -51,7 +51,7 @@ const EventCards: React.FC<EventCardProps> = (props: EventCardProps) => {
               <div className='w-full'>
                 <div
                   className={`
-                  text-customBlack-900
+                  dark:text-customBlack-900
                   ${
                     collapseStatus
                       ? 'h-full flex items-center p-0 pr-[0.5em]'
@@ -66,12 +66,12 @@ const EventCards: React.FC<EventCardProps> = (props: EventCardProps) => {
                   item.actions.map((action, i) => (
                     <div
                       key={`${item.title}-${action.text}-${i}`}
-                      className='leading-[1.125em] h-[1.125em] hidden lg:flex items-center hover:bg-customBlack-300'
+                      className='leading-[1.125em] h-[1.125em] hidden lg:flex items-center hover:bg-gray-200 dark:hover:bg-customBlack-300'
                     >
                       <div
                         className={`
-                      ${item.active ? 'text-gray-100' : 'text-customBlack-900'}
-                      py-0 px-[0.8em] text-[1em] w-full flex items-center whitespace-nowrap uppercase group-hover:text-gray-100`}
+                      ${item.active ? 'text-black dark:text-gray-100' : 'text-black dark:text-customBlack-900'}
+                      py-0 px-[0.8em] text-[1em] w-full flex items-center whitespace-nowrap uppercase dark:group-hover:text-gray-100`}
                       >
                         {action.text} {action?.value}
                       </div>

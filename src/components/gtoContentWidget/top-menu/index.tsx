@@ -113,7 +113,7 @@ const TopMenu: React.FC = () => {
             <>
               <Popover.Button
                 as='div'
-                className={`max-h-[9.25rem] min-w-[7.625rem] bg-customBlack-100 hover:bg-customBlack-500 hover:cursor-pointer border-2 border-solid border-transparent px-3.5 pt-1 pb-2 text-customBlack-900 rounded bg-clip-padding relative group`}
+                className={`max-h-[9.25rem] min-w-[7.625rem] dark:bg-customBlack-100 dark:hover:bg-customBlack-500 hover:cursor-pointer border-2 border-solid border-transparent px-3.5 pt-1 pb-2 text-customBlack-900 rounded bg-clip-padding relative group`}
               >
                 {renderSelectedGroup()}
               </Popover.Button>
@@ -142,8 +142,8 @@ const TopMenu: React.FC = () => {
                                 'relative flex flex-1 items-center justify-center py-4 px-0 focus:outline-none',
                                 'text-base font-semibold uppercase whitespace-nowrap',
                                 selected
-                                  ? 'text-gray-100 border-b-2 border-solid border-primary bg-customBlack-200'
-                                  : 'text-gray-100 lg:text-customBlack-900 hover:bg-customBlack-200 hover:text-gray-100 border-b-2 border-solid border-customBlack-300 hover:border-primary'
+                                  ? 'dark:text-gray-100 border-b-2 border-solid border-primary bg-customBlack-200'
+                                  : 'dark:text-gray-100 dark:lg:text-customBlack-900 lg:text-black hover:bg-customBlack-200 hover:text-gray-100 border-b-2 border-solid border-customBlack-300 hover:border-primary'
                               )
                             }
                           >
