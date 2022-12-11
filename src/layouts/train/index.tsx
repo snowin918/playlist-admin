@@ -18,7 +18,7 @@ const TrainLayout: React.FC<Layout1Props> = ({ children }) => {
         data-layout={layout}
         data-collapsed={collapsed}
         data-background={background}
-        className={`h-full w-full font-sans font-bold antialiased text-sm disable-scrollbars ${
+        className={`h-full w-full font-sans antialiased text-sm disable-scrollbars ${
           background === 'dark' ? 'dark' : ''
         }`}
       >

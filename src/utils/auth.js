@@ -5,11 +5,11 @@ import { isValidPathCheck } from './whiltelist';
 export function handleLogin(token, redirect, isProductLinkCheck = false) {
   cookie.set('token', token);
   if (!redirect) {
-    redirect = '/train';
+    redirect = '/view';
   }
 
   if (!isValidPathCheck(redirect, isProductLinkCheck)) {
-    redirect = '/train';
+    redirect = '/view';
   }
 
   Router.push(redirect);
@@ -17,7 +17,7 @@ export function handleLogin(token, redirect, isProductLinkCheck = false) {
 
 export function handleSocialLogin(token) {
   cookie.set('token', token);
-  Router.push('/train');
+  Router.push('/view');
 }
 
 export function handleForgotPassword(token) {
