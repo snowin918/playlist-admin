@@ -13,11 +13,11 @@ function hero() {
           <div className=' grid grid-cols-1 md:mt-44 mt-32 text-center'>
             <div className='animate__animated animate__fadeIn'>
               <h4 className='font-bold lg:leading-normal leading-normal text-4xl lg:text-5xl mb-5'>
-                The best way to improve your mental math.
+                The best way to improve your poker game.
               </h4>
               <p className='text-slate-400 text-lg max-w-xl mx-auto'>
-                Learn and practice useful mental math exercises and improve your
-                day-to-day life. It's free and easy to use.
+                Learn and practice useful poker skills with our interactive
+                training tools.
               </p>
 
               <div className='mt-6'>
@@ -156,8 +156,7 @@ function hero() {
         </h3>
 
         <p className="text-slate-400 max-w-xl mx-auto">
-          Start working with Math Problems that can provide everything you
-          need to generate awareness, drive traffic, connect.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
         </p>
       </div>
 
@@ -324,8 +323,7 @@ function hero() {
         </h3>
 
         <p className="text-slate-400 max-w-xl mx-auto">
-          Start working with Math Problems that can provide everything you
-          need to generate awareness, drive traffic, connect.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
         </p>
       </div>
 
@@ -448,8 +446,7 @@ function hero() {
         </h3>
 
         <p className="text-slate-400 max-w-xl mx-auto">
-          Start working with Math Problems that can provide everything you
-          need to generate awareness, drive traffic, connect.
+          Lorem Ipsum is simply dummy text of the printing and typesetting
         </p>
       </div>
 
@@ -774,8 +771,7 @@ function hero() {
             </h3>
 
             <p className="text-slate-400 max-w-xl mx-auto">
-              Start working with Math Problems that can provide everything
-              you need to generate awareness, drive traffic, connect.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
             </p>
 
             <div className="mt-6">

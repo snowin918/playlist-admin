@@ -1,23 +1,23 @@
-import Stripe from "stripe";
-import uuidv4 from "uuid/v4";
-import jwt from "jsonwebtoken";
-import User from "../../models/User";
-import Cart from "../../models/Cart";
-import Order from "../../models/Order";
-import calculateCartTotal from "../../utils/calculateCartTotal";
-import connectDb from "../../utils/connectDb";
-import objectId from "../../utils/generateObject";
-import { verifyToken } from "../../utils/verify";
+import Stripe from 'stripe';
+import uuidv4 from 'uuid/v4';
+import jwt from 'jsonwebtoken';
+import User from '../../models/User';
+import Cart from '../../models/Cart';
+import Order from '../../models/Order';
+import calculateCartTotal from '../../utils/calculateCartTotal';
+import connectDb from '../../utils/connectDb';
+import objectId from '../../utils/generateObject';
+import { verifyToken } from '../../utils/verify';
 
-const FirstpromoterApiNode = require("firstpromoter-api-node");
+const FirstpromoterApiNode = require('firstpromoter-api-node');
 
 const firstpromoterApiNode = new FirstpromoterApiNode({
-  key: "",
-  wid: "",
+  key: '',
+  wid: '',
 });
 
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2019-11-05",
+  apiVersion: '2019-11-05',
 });
 
 export default async (req, res) => {
@@ -30,15 +30,15 @@ export default async (req, res) => {
     userId = user.id;
   } catch (error) {
     console.log(error);
-    return res.status(403).send("Invalid token");
+    return res.status(403).send('Invalid token');
     return;
   }
 
   try {
     // 2) Find cart based on user id, populate it
     const cart = await Cart.findOne({ user: userId }).populate({
-      path: "products.product",
-      model: "Product",
+      path: 'products.product',
+      model: 'Product',
     });
     // 3) Calculate cart totals again from cart products
     const { cartTotal, stripeTotal } = calculateCartTotal(cart.products);
@@ -60,7 +60,7 @@ export default async (req, res) => {
     // 6) Create charge with total, send receipt email
     const charge = await stripe.charges.create(
       {
-        currency: "usd",
+        currency: 'usd',
         amount: stripeTotal - stripeTotal * (discount * 0.01),
         receipt_email: paymentData.email,
         customer,
@@ -88,13 +88,13 @@ export default async (req, res) => {
     //console.log("number of produts", cart.products.length)
 
     for (var x = 0; x < cart.products.length; x++) {
-      if (cart.products[x].product._id == "60f5ee62908ae6000829d18b") {
+      if (cart.products[x].product._id == '60f5ee62908ae6000829d18b') {
         const addLifetime = await User.findOneAndUpdate(
           { _id: userId },
           {
             $push: {
               roles: {
-                $each: ["post", "ranges", "premium"],
+                $each: ['post', 'ranges', 'premium'],
               },
             },
           }
@@ -170,32 +170,32 @@ export default async (req, res) => {
     }) */
 
     if (
-      (coupon.startsWith("XYZ") || coupon.startsWith("123")) &&
+      (coupon.startsWith('XYZ') || coupon.startsWith('123')) &&
       _fprom_track
     ) {
-      const fpInit = await firstpromoterApiNode.post("track/sale", {
+      const fpInit = await firstpromoterApiNode.post('track/sale', {
         email: paymentData.email,
         event_id: orderId,
         tid: _fprom_track,
         amount: 100 * (cartTotal - cartTotal * (discount * 0.01)),
       });
-    } else if (coupon.startsWith("XYZ") || coupon.startsWith("123")) {
+    } else if (coupon.startsWith('XYZ') || coupon.startsWith('123')) {
       // used LPP coupon, but no cookie, use LPP code
-      const fpInit = await firstpromoterApiNode.post("track/sale", {
+      const fpInit = await firstpromoterApiNode.post('track/sale', {
         email: paymentData.email,
         event_id: orderId,
-        ref_id: "magic",
+        ref_id: 'LPP',
         amount: 100 * (cartTotal - cartTotal * (discount * 0.01)),
       });
     } else if (coupon) {
-      const fpInit = await firstpromoterApiNode.post("track/sale", {
+      const fpInit = await firstpromoterApiNode.post('track/sale', {
         email: paymentData.email,
         event_id: orderId,
         promo_code: coupon,
         amount: 100 * (cartTotal - cartTotal * (discount * 0.01)),
       });
     } else if (_fprom_track) {
-      const fpInit = await firstpromoterApiNode.post("track/sale", {
+      const fpInit = await firstpromoterApiNode.post('track/sale', {
         email: paymentData.email,
         event_id: orderId,
         tid: _fprom_track,
@@ -204,15 +204,15 @@ export default async (req, res) => {
     }
 
     // 9) Send back success (200) response
-    return res.status(200).send("Checkout successful");
+    return res.status(200).send('Checkout successful');
   } catch (error) {
     console.error(error);
-    return res.status(500).send("Error processing charge");
+    return res.status(500).send('Error processing charge');
   } finally {
     // 8) Clear products in cart
     const cart = await Cart.findOne({ user: userId }).populate({
-      path: "products.product",
-      model: "Product",
+      path: 'products.product',
+      model: 'Product',
     });
     await Cart.findOneAndUpdate({ _id: cart._id }, { $set: { products: [] } });
   }
