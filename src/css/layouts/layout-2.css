@@ -1,5 +1,8 @@
 html {
   font-size: 16px;
+}
+
+#layout-2-wrapper {
   overflow-y: hidden;
 }
 

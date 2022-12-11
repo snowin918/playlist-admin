@@ -17,13 +17,11 @@ const Layout2: React.FC<Layout2Props> = ({ children }) => {
         data-layout={layout}
         data-collapsed={collapsed}
         data-background={background}
-        className={`h-full w-full font-sans tracking-wide antialiased text-sm disable-scrollbars ${
+        id='layout-2-wrapper'
+        className={`h-full w-full font-sans tracking-wide antialiased text-sm disable-scrollbars layout-2-rtp ${
           background === 'dark' ? 'dark' : ''
         }`}
       >
-        <Head>
-          <title>RangeTrainerPro</title>
-        </Head>
         <RightSidebar1 />
         <div className='h-full wrapper'>
           <LeftSidebar1 />
