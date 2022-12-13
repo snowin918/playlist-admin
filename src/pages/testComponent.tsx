@@ -14,6 +14,9 @@ import { useAppSelector } from 'store';
 //5) the URL params (loaded in the getServerSideProps)
 // each method has its advantages and disadvantages
 
+//go to http://localhost:3000/testComponent?solvetype=MTT
+//customer ID will be added to URL param
+
 interface Props {
   username: string;
   email: string;
@@ -38,10 +41,31 @@ const TrainLogs: NextPage<Props> = (props) => {
       };
       const result = await axios.get(logUrl, payload);
       setCustomerData(result.data);
+
+      //conactenate the customerID to the url param called customer unless it already exists then update it
+      const url = new URL(window.location.href);
+      const customerID = result.data.customer[0]._id;
+      if (url.searchParams.get('customer')) {
+        url.searchParams.set('customer', customerID);
+      } else {
+        url.searchParams.append('customer', customerID);
+      }
+      window.history.replaceState({}, '', url);
     };
 
     fetchData();
   }, []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const background = config.background;
+    if (url.searchParams.get('background')) {
+      url.searchParams.set('background', background);
+    } else {
+      url.searchParams.append('background', background);
+    }
+    window.history.replaceState({}, '', url);
+  }, [config.background]);
 
   return (
     <>

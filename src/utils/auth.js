@@ -12,17 +12,24 @@ export function handleLogin(token, redirect, isProductLinkCheck = false) {
     redirect = '/view';
   }
 
-  Router.push(redirect);
+  //route push if window.document is not null
+  if (typeof window !== 'undefined') {
+    Router.push(redirect);
+  }
 }
 
 export function handleSocialLogin(token) {
-  cookie.set('token', token);
-  Router.push('/view');
+  if (typeof window !== 'undefined') {
+    cookie.set('token', token);
+    Router.push('/view');
+  }
 }
 
 export function handleForgotPassword(token) {
   //cookie.set("token", token) //set this if you want to log them out after
-  Router.push('/');
+  if (typeof window !== 'undefined') {
+    Router.push('/');
+  }
   //console.log('password reset email sent')
 }
 
@@ -31,12 +38,16 @@ export function redirectUser(ctx, location) {
     ctx.res.setHeader('Location', location);
     ctx.res.statusCode = 302;
   } else {
-    Router.push(location);
+    if (typeof window !== 'undefined') {
+      Router.push(location);
+    }
   }
 }
 
 export function handleLogout() {
-  cookie.remove('token');
-  window.localStorage.setItem('logout', Date.now());
-  Router.push('/');
+  if (typeof window !== 'undefined') {
+    cookie.remove('token');
+    window.localStorage.setItem('logout', Date.now());
+    Router.push('/');
+  }
 }
