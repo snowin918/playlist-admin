@@ -98,13 +98,24 @@ export const getServerSideProps = async (ctx) => {
   const { token } = parseCookies(ctx);
 
   if (!token) {
-    //redirect to login page
-    return {
-      redirect: {
-        destination: '/login?redirect=' + ctx.req.url,
-        permanent: false,
-      },
-    };
+    //get the current page and redirect to login page with the current page as a param icluding params on the params
+    const redirect = ctx.resolvedUrl;
+
+    if (redirect) {
+      return {
+        redirect: {
+          destination: '/login?redirect=' + redirect,
+          permanent: false,
+        },
+      };
+    } else {
+      return {
+        redirect: {
+          destination: '/login?redirect=testPage',
+          permanent: false,
+        },
+      };
+    }
   } else {
     const payload = { headers: { Authorization: token } };
     const url = `${baseUrl}/api/account`;
