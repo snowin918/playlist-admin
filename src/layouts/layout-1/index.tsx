@@ -18,7 +18,7 @@ const Layout1: React.FC<Layout1Props> = ({ children }) => {
         data-layout={layout}
         data-collapsed={collapsed}
         data-background={background}
-        className={`h-full w-full font-sans tracking-wide antialiased text-sm disable-scrollbars ${
+        className={`h-full w-full font-sans tracking-wide antialiased disable-scrollbars ${
           background === 'dark' ? 'dark' : ''
         }`}
       >

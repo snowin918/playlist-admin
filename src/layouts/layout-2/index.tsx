@@ -18,7 +18,7 @@ const Layout2: React.FC<Layout2Props> = ({ children }) => {
         data-collapsed={collapsed}
         data-background={background}
         id='layout-2-wrapper'
-        className={`h-full w-full font-sans tracking-wide antialiased text-sm disable-scrollbars layout-2-rtp ${
+        className={`h-full w-full font-sans tracking-wide antialiased disable-scrollbars layout-2-rtp ${
           background === 'dark' ? 'dark' : ''
         }`}
       >
