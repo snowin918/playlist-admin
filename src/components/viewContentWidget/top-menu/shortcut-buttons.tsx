@@ -52,9 +52,9 @@ const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (
               as='div'
               className={`${
                 collapseStatus ? 'flex' : 'flex lg:hidden'
-              } items-center justify-center rounded bg-gray-400 dark:bg-customBlack-200 hover:cursor-pointer`}
+              } py-0.5 items-center justify-center rounded bg-gray-400 dark:bg-customBlack-200 hover:cursor-pointer h-full`}
             >
-              <i className='mdi mdi-dots-vertical relative flex items-center justify-center cursor-pointer shrink-0 leading-none text-2xl w-[1.7rem] h-[1.7rem] m-0.5 dark:text-customBlack-900'></i>
+              <i className='h-full mdi mdi-dots-vertical relative flex items-center justify-center cursor-pointer shrink-0 leading-none text-2xl w-[1.7rem] h-[1.7rem] m-0.5 dark:text-customBlack-900'></i>
             </Popover.Button>
             <div className='relative'>
               <Transition
