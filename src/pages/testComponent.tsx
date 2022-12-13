@@ -1,0 +1,69 @@
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import baseUrl from 'utils/baseUrl';
+import { parseCookies } from 'nookies';
+import cookie from 'js-cookie';
+import { NextPage } from 'next';
+import { useAppSelector } from 'store';
+
+// this demo shows data coming from four sources:
+//1) the page props from the parent _app when the person first logs in (or refreshes the page)
+//2) the trainLogs data from the server before the page has loaded (in getServerSideProps)
+//3) the customer data from the server after the page has loaded (in the useEffect)
+//4) the redux state value for config background
+//5) the URL params (loaded in the getServerSideProps)
+// each method has its advantages and disadvantages
+
+interface Props {
+  username: string;
+  email: string;
+  user: any;
+  queries: any;
+  trainLogs: any;
+}
+
+const TrainLogs: NextPage<Props> = (props) => {
+  const [customerData, setCustomerData] = useState([]);
+
+  const config = useAppSelector((state) => state.config);
+  const { background } = config;
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const logUrl = `${baseUrl}/api/customer`;
+      const token = cookie.get('token');
+      console.log(token);
+      const payload = {
+        headers: { Authorization: token },
+      };
+      const result = await axios.get(logUrl, payload);
+      setCustomerData(result.data);
+    };
+
+    fetchData();
+  }, []);
+
+  return (
+    <>
+      <div>{props.user.email} -- from parent page Props</div>
+      <div>{background} -- from Redux state</div>
+      <div>{JSON.stringify(props.queries)} -- from URL params</div>
+      <div>{JSON.stringify(customerData)} -- from useEffect</div>
+      <div>{JSON.stringify(props.trainLogs)} -- from getServerSideProps</div>
+    </>
+  );
+};
+
+export const getServerSideProps = async (ctx) => {
+  const logUrl = `${baseUrl}/api/trainLogs`;
+  const { token } = parseCookies(ctx);
+
+  const payload = {
+    headers: { Authorization: token },
+  };
+  const result = await axios.get(logUrl, payload);
+
+  return { props: { trainLogs: result.data, queries: ctx.query } };
+};
+
+export default TrainLogs;
