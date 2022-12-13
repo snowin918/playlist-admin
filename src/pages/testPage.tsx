@@ -117,17 +117,29 @@ export const getServerSideProps = async (ctx) => {
       };
     }
   } else {
-    const payload = { headers: { Authorization: token } };
-    const url = `${baseUrl}/api/account`;
-    const responseUser = await axios.get(url, payload);
-    const user = responseUser.data;
-    const logUrl = `${baseUrl}/api/trainLogs`;
+    //TODO this doesnt work
+    if (token === 'expired') {
+      return {
+        redirect: {
+          destination: '/login?redirect=testPage',
+          permanent: false,
+        },
+      };
+    } else {
+      const payload = { headers: { Authorization: token } };
+      const url = `${baseUrl}/api/account`;
+      const responseUser = await axios.get(url, payload);
+      const user = responseUser.data;
+      const logUrl = `${baseUrl}/api/trainLogs`;
 
-    const result = await axios.get(logUrl, payload);
+      const result = await axios.get(logUrl, payload);
 
-    return {
-      props: { trainLogs: result.data, queries: ctx.query, user: user },
-    };
+      console.log(ctx.query)
+
+      return {
+        props: { trainLogs: result.data, queries: ctx.query, user: user },
+      };
+    }
   }
 };
 
