@@ -34,7 +34,7 @@ const initialState: NavigationState[] = [
     title: 'Applications',
     items: [
       {
-        url: '/train',
+        url: '/testPage',
         icon: <TbSwords size={20} />,
         title: 'Train',
         items: [],
