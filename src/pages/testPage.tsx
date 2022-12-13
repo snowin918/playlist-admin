@@ -104,7 +104,7 @@ export const getServerSideProps = async (ctx) => {
     if (redirect) {
       return {
         redirect: {
-          destination: '/login?redirect=' + redirect,
+          destination: '/login?redirect="' + redirect + '"',
           permanent: false,
         },
       };

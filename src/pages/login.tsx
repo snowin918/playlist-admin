@@ -9,6 +9,7 @@ import axios from 'axios';
 import { ErrorMessage } from 'components/react-hook-form/error-message';
 import catchErrors from 'utils/catchErrors';
 import baseUrl from 'utils/baseUrl';
+import { NextPage } from 'next';
 import { handleLogin } from 'utils/auth';
 import Text from 'components/login-2/text';
 import Logo from 'components/landing/logo';
@@ -26,7 +27,11 @@ const INITIAL_USER = {
   password: '',
 };
 
-const Index: React.FC = () => {
+interface Props {
+  url: string;
+}
+
+const Index: NextPage<Props> = (props) => {
   const config = useAppSelector((state) => state.config);
   const [user, setUser] = React.useState(INITIAL_USER);
   const [disabled, setDisabled] = React.useState(false);
@@ -35,9 +40,6 @@ const Index: React.FC = () => {
   const [signupWithEmail, setSignupWithEmail] = React.useState(false);
   const { name } = config;
 
-  //get the login param from the url path
-  const router = useRouter();
-  const { redirect } = router.query;
 
   const methods = useForm<FormProps>({
     defaultValues: {
@@ -59,6 +61,19 @@ const Index: React.FC = () => {
       const url = `${baseUrl}/api/login`;
       const payload = { ...data };
       const response = await axios.post(url, payload);
+      let redirect =  props.url;
+      //get everything after "/login?redirect="
+      redirect = redirect.substring(redirect.indexOf('=') + 1);
+      //remove double quotes
+      redirect = redirect.replace('"', '')
+      redirect = redirect.replace('%2F', '')
+      redirect = redirect.replace('%22', '')
+      redirect = redirect.replace('%3F', '?')
+      redirect = redirect.replace('%3D', '=')   
+      redirect = redirect.replace('%22', '')
+      
+      console.log(redirect)
+      
       handleLogin(response.data, redirect);
     } catch (error) {
       setLoading(false);
@@ -240,5 +255,13 @@ const Index: React.FC = () => {
     </>
   );
 };
+
+export const getServerSideProps = async (ctx) => {
+  const url = ctx.resolvedUrl;
+  return {
+    props: { url },
+  };
+}
+
 
 export default Index;
