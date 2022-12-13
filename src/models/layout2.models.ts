@@ -1,14 +1,13 @@
-
 interface EventAction {
   text: string;
   value?: number;
-};
+}
 
 export interface EventCardModel {
   title: string;
   actions: EventAction[];
   active: boolean;
-};
+}
 
 interface GameFormatTag {
   title: string;
@@ -43,19 +42,19 @@ export interface StrategyRange {
   value: number;
   background: string;
   gradientPercent: number[];
-};
+}
 
 export enum HeaderSize {
   Small = 0,
   Medium = 1,
-  Large = 2
+  Large = 2,
 }
 
 export enum CardSymbol {
   Diamond = 1,
   Club = 2,
   Heart = 3,
-  Spade = 4
+  Spade = 4,
 }
 
 interface CardModel {

@@ -11,31 +11,31 @@ export const items: ShortcutButtons[] = [
   {
     title: 'Bookmark',
     icon: (
-      <i className='mdi mdi-bookmark-outline leading-6 text-2xl w-6 h-6'></i>
+      <i className='mdi mdi-bookmark-outline leading-6 text-xl w-5 h-5'></i>
     ),
     keyboard: 'J',
   },
   {
     title: 'Reset spot',
-    icon: <i className='mdi mdi-restart leading-6 text-2xl w-6 h-6'></i>,
+    icon: <i className='mdi mdi-restart leading-6 text-xl w-5 h-5'></i>,
     keyboard: 'G',
   },
   {
     title: 'Saved solutions',
-    icon: <i className='mdi mdi-content-save leading-6 text-2xl w-6 h-6'></i>,
+    icon: <i className='mdi mdi-content-save leading-6 text-xl w-5 h-5'></i>,
     keyboard: 'M',
   },
   {
     title: 'Practice this spot',
     icon: (
-      <i className='mdi mdi-google-controller leading-6 text-2xl w-6 h-6'></i>
+      <i className='mdi mdi-google-controller leading-6 text-xl w-5 h-5'></i>
     ),
   },
 ];
 
 interface ShortcutButtonComponentProps {
   collapseStatus: boolean;
-  handleCollapse: () => void;
+  handleCollapse: (status: boolean) => void;
 }
 
 const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (
@@ -86,14 +86,14 @@ const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (
                   <div
                     className='hidden lg:flex bg-transparent justify-left py-0 px-2 cursor-pointer relative h-9 items-center text-gray-100 rounded group hover:bg-customBlack-300'
                     onClick={() => {
-                      handleCollapse();
+                      handleCollapse(!collapseStatus);
                       close();
                     }}
                   >
                     {collapseStatus ? (
-                      <i className='mdi leading-6 text-2xl w-6 h-6 mdi-arrow-expand-vertical'></i>
+                      <i className='mdi leading-6 text-xl w-5 h-5 mdi-arrow-expand-vertical'></i>
                     ) : (
-                      <i className='mdi leading-6 text-2xl w-6 h-6 mdi-arrow-collapse-vertical'></i>
+                      <i className='mdi leading-6 text-xl w-5 h-5 mdi-arrow-collapse-vertical'></i>
                     )}
                     <div className='relative bg-transpanent h-auto font-normal flex items-center whitespace-nowrap max-w-auto rounded text-sm py-1 px-3'>
                       {collapseStatus ? 'Expand' : 'Collapse'}
@@ -131,9 +131,9 @@ const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (
         ))}
         <div
           className='hidden lg:flex py-0 px-2 h-9 text-gray-100 bg-gray-500 dark:bg-customBlack-200 hover:bg-primary rounded cursor-pointer items-center group relative'
-          onClick={handleCollapse}
+          onClick={() => handleCollapse(true)}
         >
-          <i className='mdi leading-6 text-2xl w-6 h-6 mdi-arrow-collapse-vertical'></i>
+          <i className='mdi leading-6 text-xl w-5 h-5 mdi-arrow-collapse-vertical'></i>
           <div className='z-0 opacity-0 hidden group-hover:z-3 group-hover:opacity-100 group-hover:block absolute translate-x-9 whitespace-nowrap rounded font-normal text-sm py-1 px-3 bg-customBlack-300'>
             Collapse
             <span className='bg-black/50 ml-1 py-[1px] px-[4px] uppercase font-bold text-[0.8em] rounded'>
