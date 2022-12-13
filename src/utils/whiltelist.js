@@ -21,6 +21,7 @@ export function isValidPathCheck(path, isProductLinkCheck) {
     path === '/allProducts' ||
     path === '/trainHistoryAdmin' ||
     path === '/cart' ||
+    path === '/testPage' ||
     path === '/post' ||
     path === '/postFlop';
 
