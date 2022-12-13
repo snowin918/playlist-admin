@@ -40,7 +40,6 @@ const Index: NextPage<Props> = (props) => {
   const [signupWithEmail, setSignupWithEmail] = React.useState(false);
   const { name } = config;
 
-
   const methods = useForm<FormProps>({
     defaultValues: {
       email: '',
@@ -61,20 +60,11 @@ const Index: NextPage<Props> = (props) => {
       const url = `${baseUrl}/api/login`;
       const payload = { ...data };
       const response = await axios.post(url, payload);
-      let redirect =  props.url;
-      //get everything after "/login?redirect="
-      redirect = redirect.substring(redirect.indexOf('=') + 1);
-      //remove double quotes
-      redirect = redirect.replace('"', '')
-      redirect = redirect.replace('%2F', '')
-      redirect = redirect.replace('%22', '')
-      redirect = redirect.replace('%3F', '?')
-      redirect = redirect.replace('%3D', '=')   
-      redirect = redirect.replace('%22', '')
-      
-      console.log(redirect)
-      
-      handleLogin(response.data, redirect);
+      let redirect = props.url;
+      redirect = decodeURIComponent(redirect);
+      const outputString = redirect.match(/"([^"]*)"/);
+      const matchedString = outputString[0].slice(1, -1);
+      handleLogin(response.data, matchedString);
     } catch (error) {
       setLoading(false);
       setDisabled(false);
@@ -261,7 +251,6 @@ export const getServerSideProps = async (ctx) => {
   return {
     props: { url },
   };
-}
-
+};
 
 export default Index;
