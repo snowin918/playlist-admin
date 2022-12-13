@@ -14,6 +14,7 @@ import Text from 'components/login-2/text';
 import Logo from 'components/landing/logo';
 import Footer from 'components/login-2/footer';
 import SocialAuth from 'components/Account/SocialAuth';
+import { useRouter } from 'next/router';
 
 export type FormProps = {
   email: string;
@@ -25,7 +26,7 @@ const INITIAL_USER = {
   password: '',
 };
 
-const Index: React.FC = (redirect) => {
+const Index: React.FC = () => {
   const config = useAppSelector((state) => state.config);
   const [user, setUser] = React.useState(INITIAL_USER);
   const [disabled, setDisabled] = React.useState(false);
@@ -33,6 +34,10 @@ const Index: React.FC = (redirect) => {
   const [error, setError] = React.useState('');
   const [signupWithEmail, setSignupWithEmail] = React.useState(false);
   const { name } = config;
+
+  //get the login param from the url path
+  const router = useRouter();
+  const { redirect } = router.query;
 
   const methods = useForm<FormProps>({
     defaultValues: {
@@ -54,7 +59,7 @@ const Index: React.FC = (redirect) => {
       const url = `${baseUrl}/api/login`;
       const payload = { ...data };
       const response = await axios.post(url, payload);
-      handleLogin(response.data, true);
+      handleLogin(response.data, redirect);
     } catch (error) {
       setLoading(false);
       setDisabled(false);

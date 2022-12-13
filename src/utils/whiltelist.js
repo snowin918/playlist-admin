@@ -1,4 +1,4 @@
-export function isValidPathCheck(path, isProductLinkCheck) {
+export function isValidPathCheck(path) {
   let isProtectedRoute =
     path === '/account' ||
     path === '/create' ||
@@ -24,10 +24,6 @@ export function isValidPathCheck(path, isProductLinkCheck) {
     path === '/testPage' ||
     path === '/post' ||
     path === '/postFlop';
-
-  if (isProductLinkCheck && path.startsWith('/product')) {
-    isProtectedRoute = true;
-  }
 
   return isProtectedRoute;
 }
