@@ -118,6 +118,10 @@ class MyApp extends App {
           redirectUser(ctx, '/subscription');
         }
 
+        if (!user && ctx.pathname === '/testPage') {
+          redirectUser(ctx, '/login');
+        }
+
         const isNotPermitted3 =
           user.roles.length === 1 && ctx.pathname === '/subscription';
         if (isNotPermitted3) {
