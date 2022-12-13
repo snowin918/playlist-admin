@@ -104,7 +104,7 @@ export const getServerSideProps = async (ctx) => {
     if (redirect) {
       return {
         redirect: {
-          destination: '/login?redirect="' + redirect + '"',
+          destination: '/login?redirect=' + redirect,
           permanent: false,
         },
       };
@@ -134,7 +134,7 @@ export const getServerSideProps = async (ctx) => {
 
       const result = await axios.get(logUrl, payload);
 
-      console.log(ctx.query)
+      console.log(ctx.query);
 
       return {
         props: { trainLogs: result.data, queries: ctx.query, user: user },

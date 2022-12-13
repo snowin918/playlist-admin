@@ -61,10 +61,7 @@ const Index: NextPage<Props> = (props) => {
       const payload = { ...data };
       const response = await axios.post(url, payload);
       let redirect = props.url;
-      redirect = decodeURIComponent(redirect);
-      const outputString = redirect.match(/"([^"]*)"/);
-      const matchedString = outputString[0].slice(1, -1);
-      handleLogin(response.data, matchedString);
+      handleLogin(response.data, redirect);
     } catch (error) {
       setLoading(false);
       setDisabled(false);
@@ -247,7 +244,7 @@ const Index: NextPage<Props> = (props) => {
 };
 
 export const getServerSideProps = async (ctx) => {
-  const url = ctx.resolvedUrl;
+  const url = ctx.query;
   return {
     props: { url },
   };
