@@ -44,14 +44,17 @@ const TestPage: NextPage<Props> = (props) => {
 
       //conactenate the customerID to the url param called customer unless it already exists then update it
       const url = new URL(window.location.href);
-      const customerID = result.data.customer[0]._id;
 
-      if (url.searchParams.get('customer')) {
-        url.searchParams.set('customer', customerID);
-      } else {
-        url.searchParams.append('customer', customerID);
+      //if theres a result
+      if (result.data.customer.length > 0) {
+        const customerID = result.data.customer[0]._id;
+        if (url.searchParams.get('customer')) {
+          url.searchParams.set('customer', customerID);
+        } else {
+          url.searchParams.append('customer', customerID);
+        }
+        window.history.replaceState({}, '', url);
       }
-      window.history.replaceState({}, '', url);
     };
 
     fetchData();
@@ -68,6 +71,16 @@ const TestPage: NextPage<Props> = (props) => {
     window.history.replaceState({}, '', url);
   }, [config.background]);
 
+  useEffect(() => {
+    //get all the url params
+    const url = new URL(window.location.href);
+    const params = new URLSearchParams(url.search);
+    for (const param of params) {
+      //add them to the redux state
+      //dispatch(addQuery(param[0], param[1]));
+    }
+  }, []);
+
   return (
     <>
       <div>{props.user.email} -- from parent page Props</div>
@@ -80,15 +93,24 @@ const TestPage: NextPage<Props> = (props) => {
 };
 
 export const getServerSideProps = async (ctx) => {
-  const logUrl = `${baseUrl}/api/trainLogs`;
   const { token } = parseCookies(ctx);
+
+  if (!token) {
+    //redirect to login page
+    const { res } = ctx;
+    res.writeHead(302, { Location: '/login' });
+    res.end();
+
+    return { props: { trainLogs: [] } };
+  }
+  const logUrl = `${baseUrl}/api/trainLogs`;
 
   const payload = {
     headers: { Authorization: token },
   };
   const result = await axios.get(logUrl, payload);
 
-  return { props: { trainLogs: result.data, queries: ctx.query } };
+  return { props: { trainLogs: result.data } };
 };
 
 export default TestPage;
