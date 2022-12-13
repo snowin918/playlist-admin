@@ -25,7 +25,7 @@ interface Props {
   trainLogs: any;
 }
 
-const TrainLogs: NextPage<Props> = (props) => {
+const TestPage: NextPage<Props> = (props) => {
   const [customerData, setCustomerData] = useState([]);
 
   const config = useAppSelector((state) => state.config);
@@ -45,6 +45,7 @@ const TrainLogs: NextPage<Props> = (props) => {
       //conactenate the customerID to the url param called customer unless it already exists then update it
       const url = new URL(window.location.href);
       const customerID = result.data.customer[0]._id;
+
       if (url.searchParams.get('customer')) {
         url.searchParams.set('customer', customerID);
       } else {
@@ -90,4 +91,4 @@ export const getServerSideProps = async (ctx) => {
   return { props: { trainLogs: result.data, queries: ctx.query } };
 };
 
-export default TrainLogs;
+export default TestPage;
