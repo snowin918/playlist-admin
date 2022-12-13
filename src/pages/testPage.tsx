@@ -4,7 +4,8 @@ import baseUrl from 'utils/baseUrl';
 import { parseCookies } from 'nookies';
 import cookie from 'js-cookie';
 import { NextPage } from 'next';
-import { useAppSelector } from 'store';
+import { setConfig } from 'slices/config';
+import { useAppSelector, useAppDispatch } from 'store';
 
 // this demo shows data coming from four sources:
 //1) the page props from the parent _app when the person first logs in (or refreshes the page)
@@ -30,6 +31,7 @@ const TestPage: NextPage<Props> = (props) => {
 
   const config = useAppSelector((state) => state.config);
   const { background } = config;
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -58,6 +60,16 @@ const TestPage: NextPage<Props> = (props) => {
     };
 
     fetchData();
+    //update redux state to match the URL param for background
+    const url = new URL(window.location.href);
+    const background = url.searchParams.get('background');
+    if (background) {
+      dispatch(
+        setConfig({
+          background: background,
+        })
+      );
+    }
   }, []);
 
   useEffect(() => {
@@ -87,7 +99,9 @@ export const getServerSideProps = async (ctx) => {
 
   if (!token) {
     //redirect to login page
-    return { redirect: { destination: '/login?redirect=/testPage', permanent: false } }
+    return {
+      redirect: { destination: '/login?redirect=/testPage', permanent: false },
+    };
   }
   const logUrl = `${baseUrl}/api/trainLogs`;
 
