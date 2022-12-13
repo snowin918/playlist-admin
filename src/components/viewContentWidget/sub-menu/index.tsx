@@ -83,7 +83,7 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
                     leaveFrom='opacity-100 translate-y-0'
                     leaveTo='opacity-0 translate-y-1'
                   >
-                    <Popover.Panel className='fixed left-0 z-10 px-0 bg-customBlack-100 shadow-menuShadow w-auto h-auto flex flex-col min-w-[14rem] rounded'>
+                    <Popover.Panel className='fixed left-0 submenu-menu-position z-10 px-0 bg-customBlack-100 shadow-menuShadow w-auto h-auto flex flex-col min-w-[14rem] rounded'>
                       {gameTabMenu.map((item, i) => (
                         <div
                           key={`${item.key}-${i}`}
