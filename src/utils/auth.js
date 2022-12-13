@@ -9,13 +9,14 @@ export function handleLogin(token, redirect, isProductLinkCheck = false) {
   }
 
   if (!isValidPathCheck(redirect, isProductLinkCheck)) {
+    console.log('here')
     redirect = '/view';
   }
 
   //route push if window.document is not null
-  if (typeof window !== 'undefined') {
+ 
     Router.push(redirect);
-  }
+  
 }
 
 export function handleSocialLogin(token) {

@@ -71,16 +71,6 @@ const TestPage: NextPage<Props> = (props) => {
     window.history.replaceState({}, '', url);
   }, [config.background]);
 
-  useEffect(() => {
-    //get all the url params
-    const url = new URL(window.location.href);
-    const params = new URLSearchParams(url.search);
-    for (const param of params) {
-      //add them to the redux state
-      //dispatch(addQuery(param[0], param[1]));
-    }
-  }, []);
-
   return (
     <>
       <div>{props.user.email} -- from parent page Props</div>
@@ -97,11 +87,7 @@ export const getServerSideProps = async (ctx) => {
 
   if (!token) {
     //redirect to login page
-    const { res } = ctx;
-    res.writeHead(302, { Location: '/login' });
-    res.end();
-
-    return { props: { trainLogs: [] } };
+    return { redirect: { destination: '/login?redirect=/testPage', permanent: false } }
   }
   const logUrl = `${baseUrl}/api/trainLogs`;
 
@@ -110,7 +96,7 @@ export const getServerSideProps = async (ctx) => {
   };
   const result = await axios.get(logUrl, payload);
 
-  return { props: { trainLogs: result.data } };
+  return { props: { trainLogs: result.data, queries: ctx.query } };
 };
 
 export default TestPage;
