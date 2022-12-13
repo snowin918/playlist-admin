@@ -1,19 +1,22 @@
 import Logo from 'components/landing/logo';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import { setConfig } from 'slices/config';
 import { setCookie, parseCookies } from 'nookies';
-import baseUrl from 'utils/baseUrl';
+import { NextPage } from 'next';
 import { useAppSelector, useAppDispatch } from 'store';
-import InferNextPropsType from 'infer-next-props-type';
 import feather from 'feather-icons';
 import Footer from 'components/landing/footer';
 
-export default function Index({
-  user,
-  cookieProp,
-}: InferNextPropsType<typeof getServerSideProps>) {
+interface Props {
+  username: string;
+  email: string;
+  user: any;
+  queries: any;
+  trainLogs: any;
+}
+
+const Index: NextPage<Props> = (props) => {
   const dispatch = useAppDispatch();
   const [navbar, setNavbar] = useState(false);
   const [showSidebar, setShowSidebar] = useState(false);
@@ -78,7 +81,7 @@ export default function Index({
       },
     });
 
-    if (!cookieProp) {
+    if (!cookieAccepted) {
       setCookieAccepted(false);
     }
 
@@ -1188,47 +1191,6 @@ export default function Index({
       <Footer />
     </>
   );
-}
+};
 
-export function getServerSideProps(ctx) {
-  try {
-    const user = {
-      name: 'Matt',
-      surname: 'McEgg',
-      email: 'mattmcegg@gmail.com',
-      age: 32,
-      residence: {
-        address: '1234 Main Street',
-        zipCode: '12345',
-        country: {
-          name: 'United States',
-          isoCode: 'US',
-        },
-      },
-    }; // retrieving data ...
-    // retrieving other data ...
-
-    const cookies = parseCookies(ctx);
-    console.log(cookies.CookieConsent);
-
-    if (cookies.CookieConsent === 'true') {
-      return {
-        props: {
-          user,
-          cookieProp: true,
-        },
-      };
-    } else {
-      return {
-        props: {
-          user,
-          cookieProp: false,
-        },
-      };
-    }
-  } catch (error) {
-    return {
-      notFound: true,
-    };
-  }
-}
+export default Index;
