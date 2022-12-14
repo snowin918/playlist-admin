@@ -117,7 +117,7 @@ const Subscription: NextPage<Props> = (props) => {
   function handleChangeSubscription(event) {
     event.preventDefault();
     if (document.querySelector('[name="plan"]:checked')) {
-      const planId = document.querySelector('[name="plan"]:checked');
+      const planId = document.querySelector('[name="plan"]:checked').id;
       const newPlan = _.findWhere(plans, { planId });
       if (
         confirm(
