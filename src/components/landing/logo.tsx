@@ -50,9 +50,9 @@ const Logo: React.FC = () => {
               strokeWidth='12'
             />
           </svg>
-          <h4 className='mb-4 mt-4 ml-1 lg:leading-normal leading-normal font-extrabold text-transparent text-xl lg:text-4xl bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600'>
-            RangeTrainer
-          </h4>
+          <span className='rtpFont mb-4 mt-4 ml-1 lg:leading-normal leading-normal text-xl lg:text-4xl letter-spacing-1'>
+            RangeTrainer.app
+          </span>
         </a>
       </Link>
     </div>

@@ -129,7 +129,7 @@ const Index: NextPage<Props> = (props) => {
                 />
               </svg>
 
-              <span className='ml-2 mt-5 font-bold lg:leading-normal leading-normal text-3xl lg:text-4xl mb-5'>
+              <span className='mb-4 mt-4 ml-1 lg:leading-normal leading-normal font-extrabold text-transparent text-xl lg:text-4xl bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600'>
                 RangeTrainer.app
               </span>
             </a>

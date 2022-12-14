@@ -49,7 +49,7 @@ const ProjectStatus: React.FC = () => {
   return (
     <>
       <div className='text-gray-900 dark:text-white bg-white dark:bg-gray-800 w-full p-2 text-xs font-bold tracking-wider uppercase'>
-        RangeTrainer.app Modules
+        RangeTrainer Modules
       </div>
       <div className='flex flex-col'>
         {items.map((item, i) => (
