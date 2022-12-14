@@ -88,7 +88,7 @@ interface ConfigState {
 const initialState: ConfigState = {
   name: 'RangeTrainer.app',
   description: 'The best way to improve your poker game!',
-  url: 'https://rangetrainerpro.com',
+  url: 'https://rangetrainer.app',
   layout: 'layout-1',
   collapsed: true,
   rightSidebar: false,

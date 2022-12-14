@@ -18,7 +18,6 @@ interface Props {
 }
 
 const Train: NextPage<Props> = (props) => {
-  console.log('Train props: ', props);
   const isServer = typeof window === 'undefined';
   const WOW = !isServer ? require('wow.js') : null;
   const [padData, setPadData] = useState('');
