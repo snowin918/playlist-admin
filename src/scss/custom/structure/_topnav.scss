@@ -121,15 +121,15 @@
       }
       .searchform {
         @apply after:absolute after:right-[14px] after:top-[14px] after:text-xl after:leading-5 after:pointer-events-none;
-        input[type="text"] {
+        input[type='text'] {
           @apply shadow-none py-[10px] pr-[42px] pl-3 h-11 text-sm block outline-none  #{!important};
         }
-        input[type="submit"] {
+        input[type='submit'] {
           @apply hidden;
         }
         &:after {
-          content: "\f0349";
-          font-family: "Material Design Icons";
+          content: '\f0349';
+          font-family: 'Material Design Icons';
         }
       }
     }
@@ -276,7 +276,7 @@
 }
 
 .logo {
-  @apply font-bold text-[24px] mr-[15px] pt-0 px-[6px] pb-0 tracking-[1px] leading-[68px];
+  @apply font-bold text-[24px] mr-[15px] pt-0 px-[6px] pb-0 tracking-[0px] leading-[68px];
 }
 
 @media (min-width: 1025px) {
