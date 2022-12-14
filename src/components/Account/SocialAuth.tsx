@@ -106,7 +106,9 @@ const SocialAuth: NextPage<Props> = (props) => {
             className='text-bold opacity-100 w-1/2 top-1/2 my-0 mx-auto block relative z-10'
             style={{ top: '50%' }}
           >
-            Logging you in...
+            <div className='flex justify-center items-center'>
+              <div className='w-24 h-24 border-l-6 border-purple-500 rounded-full animate-spin'></div>
+            </div>
           </span>
         </div>
       )}
