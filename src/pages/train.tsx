@@ -1,20 +1,24 @@
 import { useState, useEffect } from 'react';
-// import CenteredForm from "layouts/centered-form";
-// import { Label } from "components/forms/label";
-// import { Input } from "components/forms/input";
-// import { Hint } from "components/forms/hint";
-// import { InputWrapper } from "components/forms/input-wrapper";
 import TouchPad from 'components/Train/touchpad';
 import clsx from 'clsx';
+import { parseCookies } from 'nookies';
+import { NextPage } from 'next';
 import axios from 'axios';
 import Router from 'next/router';
 import cookie from 'js-cookie';
 import baseUrl from 'utils/baseUrl';
 import Dropdown from 'components/dropdowns/train';
-// import { IonButton } from '@ionic/react';
-// import { IonBadge } from '@ionic/react';
 
-function Train({ user }) {
+interface Props {
+  username: string;
+  email: string;
+  user: any;
+  queries: any;
+  trainLogs: any;
+}
+
+const Train: NextPage<Props> = (props) => {
+  console.log('Train props: ', props);
   const isServer = typeof window === 'undefined';
   const WOW = !isServer ? require('wow.js') : null;
   const [padData, setPadData] = useState('');
@@ -39,7 +43,7 @@ function Train({ user }) {
   const [timeSpent, setTimeSpent] = useState(0);
   const [sessionId, setSessionId] = useState('');
   const [enter, setEnter] = useState(false);
-  const [touchConcat, setTouchConcat] = useState('');
+  const [touchConcat, setTouchConcat] = useState(0);
   const [gated, setGated] = useState(false);
   const [unfinishedSession, setUnfinishedSession] = useState(false);
   const [wasWanrned, setWasWarned] = useState(false);
@@ -72,18 +76,7 @@ function Train({ user }) {
   }, [unfinishedSession]);
 
   //use next router to get the url query string
-  //if window is not defined, then we are on the server
-
-  useEffect(() => {
-    if (!isServer) {
-      const router = Router;
-      const { query } = router;
-      if (query?.module) {
-        //if query string is ?module='something', set module to something
-        setModule(query.module);
-      }
-    }
-  }, []);
+  //if window is not defined,
 
   async function getGated() {
     const url = `${baseUrl}/api/gateCheck`;
@@ -108,8 +101,8 @@ function Train({ user }) {
   }, [time]);
 
   useEffect(() => {
-    if (user) {
-      if (user.roles.length === 1) {
+    if (props.user) {
+      if (props.user.roles.length === 1) {
         getGated();
       } else {
         console.log('has a role');
@@ -159,7 +152,7 @@ function Train({ user }) {
     setProblem('');
     setAnswer(0);
     getProblem();
-    setTouchConcat('');
+    setTouchConcat(0);
     setSessionId(Math.random().toString(36).substring(2, 15));
   }
 
@@ -174,7 +167,7 @@ function Train({ user }) {
     setDisabled(true);
     setProblem('');
     setAnswer(0);
-    setTouchConcat('');
+    setTouchConcat(0);
   }
 
   function getProblem() {
@@ -291,7 +284,7 @@ function Train({ user }) {
       const logUrl = `${baseUrl}/api/trainLogs`;
       const token = cookie.get('token');
       let logCorrect;
-      if (answer == touchConcat) {
+      if (correct) {
         logCorrect = true;
       } else {
         logCorrect = false;
@@ -310,7 +303,7 @@ function Train({ user }) {
 
       const payload = {
         params: {
-          user: user._id,
+          user: props.user._id,
           problem: problem,
           answer: answer,
           yourAnswer: touchConcat,
@@ -337,7 +330,7 @@ function Train({ user }) {
     //let dbUser = user?._id ? user._id : 'demo';
     const payload = {
       params: {
-        user: user._id,
+        user: props.user._id,
         module: module,
         difficulty: difficulty,
         correct: correctCount,
@@ -361,20 +354,20 @@ function Train({ user }) {
       getProblem();
       setPadData(null);
       setEnter(true);
-      setTouchConcat(parseInt(touchConcat));
-      let answerInt = parseInt(touchConcat);
+      setTouchConcat(touchConcat);
+      let answerInt = touchConcat;
       console.log('answer', typeof answer);
       console.log('touchconcat', typeof answerInt);
       if (answer == answerInt) {
         console.log('correct');
         setCorrect(true);
-        setTouchConcat('');
+        setTouchConcat(0);
         setPadData(null);
         setCorrectCount(correctCount + 1);
       } else if (answer != answerInt) {
         console.log('wrong');
         setCorrect(false);
-        setTouchConcat('');
+        setTouchConcat(0);
         setPadData(null);
         setWrongCount(wrongCount + 1);
       }
@@ -384,15 +377,15 @@ function Train({ user }) {
         setDisabled(false);
         setCorrect(null);
         setEnter(false);
-        setTouchConcat('');
+        setTouchConcat(0);
       }, 250);
     } else if (disabled === false && padData === 'clear' && started) {
-      setTouchConcat(touchConcat.slice(0, -1));
+      //setTouchConcat(touchConcat.slice(0, -1));
     } else {
       if (disabled === false && started && enter === false) {
         console.log('dont');
         //set padData to concatnated with previous padData
-        setTouchConcat(touchConcat + padData);
+        // setTouchConcat(touchConcat + padData);
       } else {
         console.log('Slow down there partner!');
       }
@@ -442,7 +435,7 @@ function Train({ user }) {
             {!started && (
               <button
                 className='p-2 text-lg font-bold text-blue-600 uppercase bg-transparent border border-blue-600 rounded-lg hover:text-blue-800 hover:border-blue-800'
-                onClick={() => startTraining(true)}
+                onClick={() => startTraining()}
                 disabled={started}
               >
                 Start
@@ -477,6 +470,50 @@ function Train({ user }) {
       />
     </div>
   );
-}
+};
+
+export const getServerSideProps = async (ctx) => {
+  const { token } = parseCookies(ctx);
+
+  if (!token) {
+    //get the current page and redirect to login page with the current page as a param icluding params on the params
+    const redirect = ctx.resolvedUrl;
+
+    if (redirect) {
+      return {
+        redirect: {
+          destination: '/login?redirect=' + redirect,
+          permanent: false,
+        },
+      };
+    } else {
+      return {
+        redirect: {
+          destination: '/login?redirect=train',
+          permanent: false,
+        },
+      };
+    }
+  } else {
+    //TODO this doesnt work
+    if (token === 'expired') {
+      return {
+        redirect: {
+          destination: '/login?redirect=train',
+          permanent: false,
+        },
+      };
+    } else {
+      const payload = { headers: { Authorization: token } };
+      const url = `${baseUrl}/api/account`;
+      const responseUser = await axios.get(url, payload);
+      const user = responseUser.data;
+      console.log('user', user);
+      return {
+        props: { queries: ctx.query, user: user },
+      };
+    }
+  }
+};
 
 export default Train;

@@ -5,9 +5,8 @@ import { ChevronDownIcon } from '@heroicons/react/solid';
 import { Dispatch, SetStateAction, FunctionComponent } from 'react';
 
 export type DropdownProps = {
-  buttonText: string;
-  items: React.ReactNode[];
-  passModuleData: Dispatch<SetStateAction<boolean>>;
+  passModuleData: Dispatch<SetStateAction<string>>;
+  module: string;
   //set module to type react prop
 };
 
