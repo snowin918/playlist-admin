@@ -19,15 +19,6 @@ const SocialAuth: NextPage<Props> = (props) => {
   const [success, setSuccess] = React.useState(false);
   const [loginState, setLoginState] = React.useState(false);
 
-  function onFailure(error) {
-    //console.log(error);
-    this.setState({
-      loading: false,
-      success: false,
-      error: JSON.stringify(error.details),
-    });
-  }
-
   const callGoogle = useGoogleLogin({
     //set loading and disabled to true and hide the button
     onSuccess: async (response) => {

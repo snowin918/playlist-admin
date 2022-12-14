@@ -120,7 +120,8 @@ module.exports = function () {
           }
         } else {
           //console.log({ user });
-          return done(null, user);
+
+          done(null, user);
         }
       }
     )
@@ -171,13 +172,13 @@ module.exports = function () {
           });
 
           if (user.error) {
-            return done(user.message, null);
+            done(user.message, null);
           } else {
-            return done(null, user);
+            done(null, user);
           }
         } else {
           // if (login == "true") {
-          return done(null, user);
+          done(null, user);
 
           // } else {
           //   return done("User already exists with this account.", null);
