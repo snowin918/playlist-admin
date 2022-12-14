@@ -32,20 +32,32 @@ export function handleLogin(token, redirect) {
 }
 
 export function handleSocialLogin(token, redirect) {
-  if (typeof window !== 'undefined') {
-    //if redirect is null then set it to view
-    if (
-      !redirect ||
-      redirect === undefined ||
-      redirect === null ||
-      redirect === ''
-    ) {
-      redirect = '/view';
-    }
-    //validate the redirect path
+  cookie.set('token', token);
+  if (
+    !redirect ||
+    redirect === undefined ||
+    redirect === null ||
+    redirect === ''
+  ) {
+    Router.push('/view');
+  } else {
+    let input = redirect;
+    var redirectValue = input['redirect'];
+    var queryString = '';
 
-    cookie.set('token', token);
-    Router.push(redirect);
+    for (var key in input) {
+      if (key !== 'redirect') {
+        queryString += '&' + key + '=' + input[key];
+      }
+    }
+
+    console.log(redirectValue + queryString);
+    let final = redirectValue + queryString;
+    if (final == 'undefined') {
+      final = '/view';
+    }
+    console.log(final);
+    Router.push(final);
   }
 }
 

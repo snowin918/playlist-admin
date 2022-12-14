@@ -135,7 +135,9 @@ const Index: NextPage<Props> = (props) => {
             </a>
           </div>
 
-          <div className='w-full'>{disabled != true && <SocialAuth />}</div>
+          <div className='w-full'>
+            {disabled != true && <SocialAuth url={props.url} />}
+          </div>
 
           <div className='relative mt-6'>
             <div

@@ -52,14 +52,7 @@ const SocialAuth: NextPage<Props> = (props) => {
       const url = `${baseUrl}/api/auth/google`;
       const payload = { access_token: response.access_token };
       const result = await axios.post(url, payload);
-
-      //get the current URL query params
-      const query = new URLSearchParams(window.location.search);
-      //get the redirect URL
-      let redirect = query.get('redirect');
-      //if the user is logging in, redirect to the redirect URL
-
-      console.log(redirect);
+      let redirect = props.url;
 
       if (redirect == '') {
         redirect = '/view';
@@ -166,13 +159,6 @@ const SocialAuth: NextPage<Props> = (props) => {
       {error && <div>{error}</div>}
     </div>
   );
-};
-
-export const getServerSideProps = async (ctx) => {
-  const url = ctx.query;
-  return {
-    props: { url },
-  };
 };
 
 export default SocialAuth;
