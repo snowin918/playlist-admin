@@ -51,7 +51,7 @@ const Logo: React.FC = () => {
             />
           </svg>
           <span className='rtpFont mb-4 mt-4 ml-1 lg:leading-normal leading-normal text-xl lg:text-4xl letter-spacing-1'>
-            RangeTrainer.app
+            rangetrainer
           </span>
         </a>
       </Link>

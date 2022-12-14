@@ -89,8 +89,8 @@ const Index: NextPage<Props> = (props) => {
             <a className='logo flex items-center justify-start'>
               <svg width='50' height='50' viewBox='0 0 100 100'>
                 <defs>
-                  <linearGradient id='gradient' x1='0' y1='0' x2='0' y2='1'>
-                    <stop offset='0%' stopColor='#2563EB' />
+                  <linearGradient id='gradient' x1='0' y1='0' x2='1' y2='0'>
+                    <stop offset='0%' stopColor='#2563eb' />
                     <stop offset='100%' stopColor='#7c3aed' />
                   </linearGradient>
                 </defs>
@@ -128,9 +128,8 @@ const Index: NextPage<Props> = (props) => {
                   strokeWidth='12'
                 />
               </svg>
-
-              <span className='mb-4 mt-4 ml-1 lg:leading-normal leading-normal font-extrabold text-transparent text-xl lg:text-4xl bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600'>
-                RangeTrainer.app
+              <span className='rtpFont mb-4 mt-4 ml-1 lg:leading-normal leading-normal text-xl lg:text-4xl letter-spacing-1'>
+                rangetrainer
               </span>
             </a>
           </div>

@@ -1,0 +1,70 @@
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+
+// Define a type for the slice state
+interface PokerState {
+  game: string;
+  stackDepth: number;
+  seatCount: number;
+  actionSeat: number;
+  previousAction: string;
+  flop: string;
+  turn: string;
+  river: string;
+  filters: {
+    suitsFilter: string;
+    ranksFilter: string;
+    rangesFilter: string;
+    handTypeFilter: string;
+  };
+  gridViews: {
+    rangeView: string;
+    boardView: string;
+  };
+  layoutViews: {
+    collapsedTimeline: boolean;
+  };
+  node: string;
+}
+
+// Define the initial state using that type
+const initialState: PokerState = {
+  game: 'MTT',
+  stackDepth: 30,
+  seatCount: 8,
+  actionSeat: 0,
+  previousAction: '0',
+  flop: '',
+  turn: '',
+  river: '',
+  filters: {
+    suitsFilter: 'off',
+    ranksFilter: 'off',
+    rangesFilter: 'off',
+    handTypeFilter: 'off',
+  },
+  gridViews: {
+    rangeView: 'off',
+    boardView: 'off',
+  },
+  layoutViews: {
+    collapsedTimeline: false,
+  },
+  node: 'preflop',
+};
+
+export const pokerSlice = createSlice({
+  name: 'poker',
+  initialState,
+  reducers: {
+    setPoker: (state, action: PayloadAction<Partial<PokerState>>) => {
+      return {
+        ...state,
+        ...action.payload,
+      };
+    },
+  },
+});
+
+export const { setPoker } = pokerSlice.actions;
+
+export default pokerSlice.reducer;
