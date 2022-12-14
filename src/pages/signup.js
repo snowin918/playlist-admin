@@ -21,7 +21,7 @@ class Signup extends React.Component {
             <a className='logo flex items-center justify-start'>
               <svg width='50' height='50' viewBox='0 0 100 100'>
                 <defs>
-                  <linearGradient id='gradient' x1='0' y1='0' x2='0' y2='1'>
+                  <linearGradient id='gradient' x1='0' y1='0' x2='1' y2='0'>
                     <stop offset='0%' stopColor='#2563EB' />
                     <stop offset='100%' stopColor='#7c3aed' />
                   </linearGradient>
@@ -61,7 +61,7 @@ class Signup extends React.Component {
                 />
               </svg>
 
-              <span className='ml-2 mt-5 font-bold lg:leading-normal leading-normal text-3xl lg:text-4xl mb-5'>
+              <span className='rtpFont ml-2 mt-5 font-bold lg:leading-normal leading-normal text-3xl lg:text-4xl mb-5'>
                 RangeTrainer.app
               </span>
             </a>
