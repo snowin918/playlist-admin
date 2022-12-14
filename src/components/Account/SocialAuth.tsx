@@ -2,12 +2,17 @@ import React from 'react';
 import baseUrl from '../../utils/baseUrl';
 import axios from 'axios';
 import catchErrors from 'utils/catchErrors';
+import { NextPage } from 'next';
 import { useGoogleLogin } from '@react-oauth/google';
 import { handleSocialLogin, handleLogin } from '../../utils/auth';
 
 import uuidv4 from 'uuid/v4';
 
-function SocialAuth() {
+interface Props {
+  url: string;
+}
+
+const SocialAuth: NextPage<Props> = (props) => {
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState('');
   const [disabled, setDisabled] = React.useState(false);
@@ -29,7 +34,7 @@ function SocialAuth() {
       //console.log(response);
 
       setError('');
-      googleResponse(response);
+      googleResponse(response, props.url);
     },
   });
 
@@ -39,7 +44,7 @@ function SocialAuth() {
     callGoogle();
   }
 
-  async function googleResponse(response) {
+  async function googleResponse(response, url) {
     try {
       setLoading(true);
       setDisabled(true);
@@ -47,10 +52,22 @@ function SocialAuth() {
       const url = `${baseUrl}/api/auth/google`;
       const payload = { access_token: response.access_token };
       const result = await axios.post(url, payload);
+
+      //get the current URL query params
+      const query = new URLSearchParams(window.location.search);
+      //get the redirect URL
+      let redirect = query.get('redirect');
+      //if the user is logging in, redirect to the redirect URL
+
+      console.log(redirect);
+
+      if (redirect == '') {
+        redirect = '/view';
+      }
       if (loginState) {
-        handleLogin(result.data);
+        handleLogin(result.data, redirect);
       } else {
-        handleSocialLogin(result.data);
+        handleSocialLogin(result.data, redirect);
       }
     } catch (error) {
       setLoading(false);
@@ -149,6 +166,13 @@ function SocialAuth() {
       {error && <div>{error}</div>}
     </div>
   );
-}
+};
+
+export const getServerSideProps = async (ctx) => {
+  const url = ctx.query;
+  return {
+    props: { url },
+  };
+};
 
 export default SocialAuth;

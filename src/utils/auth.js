@@ -31,10 +31,21 @@ export function handleLogin(token, redirect) {
   }
 }
 
-export function handleSocialLogin(token) {
+export function handleSocialLogin(token, redirect) {
   if (typeof window !== 'undefined') {
+    //if redirect is null then set it to view
+    if (
+      !redirect ||
+      redirect === undefined ||
+      redirect === null ||
+      redirect === ''
+    ) {
+      redirect = '/view';
+    }
+    //validate the redirect path
+
     cookie.set('token', token);
-    Router.push('/view');
+    Router.push(redirect);
   }
 }
 
