@@ -221,24 +221,24 @@ const Index: NextPage<Props> = (props) => {
                     Submit
                   </button>
                 </div>
+                <div className='w-full'>
+                  <span>
+                    <Link href='/forgotPassword'>
+                      <a className='text-blue-500'>Forgot password?</a>
+                    </Link>
+                  </span>
+                </div>
               </form>
             </FormProvider>
           )}
-          <div className='flex flex-row w-full mt-8'>
+          {/* <div className='flex flex-row w-full mt-8'>
             <span className='mr-1 text-secondary'>New user?</span>
             <span>
               <Link href='/signup'>
                 <a className='text-blue-500'>Create account here</a>
               </Link>
             </span>
-          </div>
-          <div className='w-full'>
-            <span>
-              <Link href='/forgotPassword'>
-                <a className='text-blue-500'>Forgot password?</a>
-              </Link>
-            </span>
-          </div>
+          </div> */}
         </div>
       </div>
     </>
