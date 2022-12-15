@@ -126,6 +126,7 @@ export const getServerSideProps = async (ctx) => {
         },
       };
     } else {
+      console.log('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$');
       const payload = { headers: { Authorization: token } };
       const url = `${baseUrl}/api/account`;
       const responseUser = await axios.get(url, payload);

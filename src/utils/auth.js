@@ -1,6 +1,5 @@
 import cookie from 'js-cookie';
 import Router from 'next/router';
-import { isValidPathCheck } from './whiltelist';
 
 export function handleLogin(token, redirect) {
   cookie.set('token', token);
@@ -33,6 +32,7 @@ export function handleLogin(token, redirect) {
 
 export function handleSocialLogin(token, redirect) {
   cookie.set('token', token);
+  console.log('REDIRECT', redirect.redirect);
   if (
     !redirect ||
     redirect === undefined ||

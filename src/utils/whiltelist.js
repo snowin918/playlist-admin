@@ -1,3 +1,4 @@
+//NOT USED
 export function isValidPathCheck(path) {
   let isProtectedRoute =
     path === '/account' ||

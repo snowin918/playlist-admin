@@ -19,11 +19,11 @@ export async function verifyToken(req) {
 
   const isAdmin = user.roles.includes('admin');
 
-  console.log('USER', user);
+  //console.log('USER', user);
 
-  console.log(iat);
-  console.log(Math.floor(user.lastLoggedIn / 1000) - 1);
-  console.log(iat >= Math.floor(user.lastLoggedIn / 1000) - 1);
+  //console.log(iat);
+  //console.log(Math.floor(user.lastLoggedIn / 1000) - 1);
+  //console.log(iat >= Math.floor(user.lastLoggedIn / 1000) - 1);
 
   // Within 1 offset Range
   //if (user && iat >= Math.floor(user.lastLoggedIn / 1000) - 1) { //add back in for Prod

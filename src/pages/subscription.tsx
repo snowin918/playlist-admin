@@ -421,7 +421,7 @@ export const getServerSideProps = async (ctx) => {
     } else {
       return {
         redirect: {
-          destination: '/login?redirect=train',
+          destination: '/login?redirect=subscription',
           permanent: false,
         },
       };
@@ -431,11 +431,12 @@ export const getServerSideProps = async (ctx) => {
     if (token === 'expired') {
       return {
         redirect: {
-          destination: '/login?redirect=train',
+          destination: '/login?redirect=subscription',
           permanent: false,
         },
       };
     } else {
+      console.log('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$');
       const payload = { headers: { Authorization: token } };
       const url = `${baseUrl}/api/account`;
       const responseUser = await axios.get(url, payload);
