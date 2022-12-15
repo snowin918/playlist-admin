@@ -5,7 +5,13 @@ import ReportsContentWidget from 'components/viewContentWidget/reportsContentWid
 import BreakdownContentWidget from 'components/viewContentWidget/breakdownContentWidget';
 import RangeContentWidget from 'components/viewContentWidget/rangeContentWidget';
 import AllStudyRangeContentWidget from 'components/viewContentWidget/allStudyRangeContentWidget';
-import { CardSymbol, FilterCardsModel } from 'models/layout2.models';
+import {
+  CardSymbol,
+  Direction,
+  FilterCardsModel,
+  HandComboHeight,
+  HandComboModel,
+} from 'models/layout2.models';
 
 export interface GameTabMenuModel {
   name: string;
@@ -19,6 +25,7 @@ interface ViewPageState {
   isOpenHelp: boolean;
   filterCards: FilterCardsModel;
   isInclude: boolean;
+  handComboStyles: HandComboModel;
 }
 
 const Index: React.FC = () => {
@@ -41,6 +48,11 @@ const Index: React.FC = () => {
       seconaryCard: null,
     },
     isInclude: true,
+    handComboStyles: {
+      height: HandComboHeight.RangeHeight,
+      direction: Direction.Vertical,
+      showLine: false,
+    },
   } as ViewPageState);
 
   const handleTabClick = (tabIndex: number) => {
@@ -91,6 +103,13 @@ const Index: React.FC = () => {
     }));
   };
 
+  const handleChangeHandComboStyle = (field: string, value: any) => {
+    state.handComboStyles[field] = value;
+    setState((state) => ({
+      ...state,
+    }));
+  };
+
   const renderContent = () => {
     switch (state.selectedTabIndex) {
       case 0:
@@ -127,12 +146,14 @@ const Index: React.FC = () => {
         tabIndex={state.selectedTabIndex}
         filterCards={state.filterCards}
         isInclude={state.isInclude}
+        handComboStyles={state.handComboStyles}
         handleClick={handleTabClick}
         handleSelectContent={handleGameContentClick}
         openHelpModal={handleOpenHelp}
         toggleCardInclude={handleToggleCardInclude}
         selectFilterCard={handleSelectFilterCard}
         allClearFilterCard={handleClearFilterCard}
+        onChangeStyle={handleChangeHandComboStyle}
       />
       {renderContent()}
     </>

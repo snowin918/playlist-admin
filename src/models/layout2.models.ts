@@ -91,3 +91,20 @@ export interface FilterCardsModel {
   primaryCard: CardSymbol;
   seconaryCard: CardSymbol;
 }
+
+export enum Direction {
+  Vertical = 0,
+  Horizontal = 1,
+}
+
+export enum HandComboHeight {
+  RangeHeight = 0,
+  FullHeight = 1,
+  Normalized = 2,
+}
+
+export interface HandComboModel {
+  height: HandComboHeight;
+  direction: Direction;
+  showLine: boolean;
+}
