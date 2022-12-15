@@ -8,6 +8,7 @@ import Script from 'next/script';
 import Plans from '../components/Plan/Plans';
 import Card from '../components/Plan/Card';
 import { epochToHuman } from '../utils/dates';
+import expiredJwtCheck from 'utils/decode';
 import Invoices from '../components/Plan/Invoices';
 import _ from 'underscore';
 import Router from 'next/router';
@@ -428,7 +429,8 @@ export const getServerSideProps = async (ctx) => {
     }
   } else {
     //TODO this doesnt work
-    if (token === 'expired') {
+    if (expiredJwtCheck(token)) {
+      cookie.remove('token');
       return {
         redirect: {
           destination: '/login?redirect=subscription',

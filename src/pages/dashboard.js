@@ -7,6 +7,7 @@ import { InputWrapper } from 'components/forms/input-wrapper';
 import { parseCookies } from 'nookies';
 import { Select } from 'components/forms/select';
 import cookie from 'js-cookie';
+import expiredJwtCheck from 'utils/decode';
 import axios from 'axios';
 import baseUrl from '../utils/baseUrl';
 import { FiActivity, FiUsers, FiExternalLink, FiClock } from 'react-icons/fi';
@@ -267,7 +268,8 @@ export const getServerSideProps = async (ctx) => {
     }
   } else {
     //TODO this doesnt work
-    if (token === 'expired') {
+    if (expiredJwtCheck(token)) {
+      cookie.remove('token');
       return {
         redirect: {
           destination: '/login?redirect=dashboard',

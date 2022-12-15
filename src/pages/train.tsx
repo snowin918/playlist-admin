@@ -7,6 +7,7 @@ import axios from 'axios';
 import Router from 'next/router';
 import cookie from 'js-cookie';
 import baseUrl from 'utils/baseUrl';
+import expiredJwtCheck from 'utils/decode';
 import Dropdown from 'components/dropdowns/train';
 
 interface Props {
@@ -495,7 +496,8 @@ export const getServerSideProps = async (ctx) => {
     }
   } else {
     //TODO this doesnt work
-    if (token === 'expired') {
+    if (expiredJwtCheck(token)) {
+      cookie.remove('token');
       return {
         redirect: {
           destination: '/login?redirect=train',

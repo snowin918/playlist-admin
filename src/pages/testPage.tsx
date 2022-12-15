@@ -6,6 +6,8 @@ import cookie from 'js-cookie';
 import { NextPage } from 'next';
 import { setConfig } from 'slices/config';
 import { setPoker } from 'slices/poker';
+import expiredJwtCheck from 'utils/decode';
+import Head from 'next/head';
 import { useAppSelector, useAppDispatch } from 'store';
 
 // this demo shows data coming from four sources:
@@ -85,12 +87,19 @@ const TestPage: NextPage<Props> = (props) => {
     window.history.replaceState({}, '', url);
   }, [config.background]);
 
-  //handleClick even that updates the redux state
-
   return (
     <>
+      <Head>
+        <title>
+          RangeTrainer.app - {game} - The best way to improve your poker game!
+        </title>
+        <meta
+          name='viewport'
+          content='width=device-width, initial-scale=1, shrink-to-fit=no'
+        />
+      </Head>
       <button
-        className='w-10 h-10 rounded-full bg-white hover:bg-gray-200 hover:text-white'
+        className='w-10 h-10 rounded-full bg-black dark:bg-white hover:bg-gray-200 hover:text-white'
         onClick={() => {
           dispatch(
             setPoker({
@@ -132,8 +141,9 @@ export const getServerSideProps = async (ctx) => {
       };
     }
   } else {
-    //TODO this doesnt work
-    if (token === 'expired') {
+    if (expiredJwtCheck(token)) {
+      cookie.remove('token');
+      console.log('destroyed token');
       return {
         redirect: {
           destination: '/login?redirect=testPage',
@@ -141,16 +151,12 @@ export const getServerSideProps = async (ctx) => {
         },
       };
     } else {
-      console.log('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$');
       const payload = { headers: { Authorization: token } };
       const url = `${baseUrl}/api/account`;
       const responseUser = await axios.get(url, payload);
       const user = responseUser.data;
       const logUrl = `${baseUrl}/api/trainLogs`;
-
       const result = await axios.get(logUrl, payload);
-
-      console.log(ctx.query);
 
       return {
         props: { trainLogs: result.data, queries: ctx.query, user: user },
