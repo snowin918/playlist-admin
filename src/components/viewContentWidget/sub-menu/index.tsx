@@ -97,20 +97,20 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
   };
 
   return (
-    <div className='before:absolute before:bottom-0 before:left-0 before:h-[2px] before:w-screen before:bg-customBlack-200 before:z-1 relative flex shrink-0 h-8 max-w-screen z-2'>
-      <div className='before:absolute before:bottom-0 before:left-0 before:h-[2px] before:w-full before:bg-customBlack-200 before:z-2 relative flex gap-1 overflow-x-auto overflow-y-hidden'>
+    <div className='before:absolute before:bottom-0 before:left-0 before:h-[3px] before:w-screen before:bg-customBlack-200 before:z-1 relative flex shrink-0 h-8 max-w-screen z-2'>
+      <div className='before:absolute before:bottom-0 before:left-0 before:h-[3px] before:w-full before:bg-customBlack-200 before:z-2 relative flex gap-1 overflow-x-auto overflow-y-hidden'>
         <div
           className={classNames(
             tabIndex === 0
               ? 'before:bg-primary bg-customBlack-500'
               : 'before:bg-customBlack-200',
-            `before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-[2px] before:w-full before:z-3 hover:before:bg-primary`,
+            `before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-[3px] before:w-full before:z-3 hover:before:bg-primary`,
             'hover:bg-customBlack-500 relative min-w-[14rem]',
             'text-base text-gray-100 uppercase h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-[4px]'
           )}
         >
           <div
-            className='w-full text-center px-4 lg:px-8 py-0'
+            className='w-full text-center px-4 lg:px-8 py-0 rtpFont'
             onClick={() => handleSelectContent(getNextKey())}
           >
             {gameTabMenu.find((menu) => menu.key === selectedGameTabMenu).name}
@@ -141,7 +141,7 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
                     leaveFrom='opacity-100 translate-y-0'
                     leaveTo='opacity-0 translate-y-1'
                   >
-                    <Popover.Panel className='fixed left-0 submenu-menu-position z-10 px-0 bg-customBlack-100 shadow-menuShadow w-auto h-auto flex flex-col min-w-[14rem] rounded'>
+                    <Popover.Panel className='rtpFont fixed left-0 submenu-menu-position z-10 px-0 bg-customBlack-100 shadow-menuShadow w-auto h-auto flex flex-col min-w-[14rem] rounded'>
                       {gameTabMenu.map((item, i) => (
                         <div
                           key={`${item.key}-${i}`}
@@ -179,9 +179,9 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
             tabIndex === 1
               ? 'before:bg-primary bg-customBlack-500'
               : 'before:bg-customBlack-200',
-            `before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-[2px] before:w-full before:z-3 hover:before:bg-primary`,
+            `before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-[3px] before:w-full before:z-3 hover:before:bg-primary`,
             'hover:bg-customBlack-500 relative',
-            'text-base text-gray-100 uppercase px-4 lg:px-8 py-0 h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-[4px]'
+            'rtpFont text-base text-gray-100 uppercase px-4 lg:px-8 py-0 h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-[4px]'
           )}
           onClick={() => handleClick(1)}
         >
@@ -192,9 +192,9 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
             tabIndex === 2
               ? 'before:bg-primary bg-customBlack-500'
               : 'before:bg-customBlack-200',
-            `before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-[2px] before:w-full before:z-3 hover:before:bg-primary`,
-            'hover:bg-customBlack-500 relative',
-            'text-base text-gray-100 uppercase px-4 lg:px-8 py-0 h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-[4px]'
+            `before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-[3px] before:w-full before:z-3 hover:before:bg-primary`,
+            'rtpFont hover:bg-customBlack-500 relative',
+            'rtpFont text-base text-gray-100 uppercase px-4 lg:px-8 py-0 h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-[4px]'
           )}
           onClick={() => handleClick(2)}
         >
@@ -205,9 +205,9 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
             tabIndex === 3
               ? 'before:bg-primary bg-customBlack-500'
               : 'before:bg-customBlack-200',
-            `before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-[2px] before:w-full before:z-3 hover:before:bg-primary`,
+            `before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-[3px] before:w-full before:z-3 hover:before:bg-primary`,
             'hover:bg-customBlack-500 relative',
-            'text-base text-gray-100 uppercase px-4 lg:px-8 py-0 h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-[4px]'
+            'rtpFont text-base text-gray-100 uppercase px-4 lg:px-8 py-0 h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-[4px]'
           )}
           onClick={() => handleClick(3)}
         >
@@ -500,7 +500,7 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
                   </div>
                 </>
               ) : (
-                <div className="before:content-[''] before:absolute before:h-[2px] before:w-[1rem] before:z-[4] before:-top-[1px] before:bottom-auto before:-right-[1px] before:left-auto relative flex min-w-0 my-0 mr-[2px] ml-auto">
+                <div className="before:content-[''] before:absolute before:h-[3px] before:w-[1rem] before:z-[4] before:-top-[1px] before:bottom-auto before:-right-[1px] before:left-auto relative flex min-w-0 my-0 mr-[2px] ml-auto">
                   <div className='overflow-x-auto relative max-w-full w-auto flex items-center gap-[2px] h-full py-0 px-2'></div>
                 </div>
               )}

@@ -4,6 +4,7 @@ import Widget1 from 'components/dashboard/widget-1';
 import { Label } from 'components/forms/label';
 import { Hint } from 'components/forms/hint';
 import { InputWrapper } from 'components/forms/input-wrapper';
+import { parseCookies } from 'nookies';
 import { Select } from 'components/forms/select';
 import cookie from 'js-cookie';
 import axios from 'axios';
@@ -241,5 +242,55 @@ function dashboard() {
     </>
   );
 }
+
+export const getServerSideProps = async (ctx) => {
+  const { token } = parseCookies(ctx);
+
+  if (!token) {
+    //get the current page and redirect to login page with the current page as a param icluding params on the params
+    const redirect = ctx.resolvedUrl;
+
+    if (redirect) {
+      return {
+        redirect: {
+          destination: '/login?redirect=' + redirect,
+          permanent: false,
+        },
+      };
+    } else {
+      return {
+        redirect: {
+          destination: '/login?redirect=dashboard',
+          permanent: false,
+        },
+      };
+    }
+  } else {
+    //TODO this doesnt work
+    if (token === 'expired') {
+      return {
+        redirect: {
+          destination: '/login?redirect=dashboard',
+          permanent: false,
+        },
+      };
+    } else {
+      console.log('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$');
+      const payload = { headers: { Authorization: token } };
+      const url = `${baseUrl}/api/account`;
+      const responseUser = await axios.get(url, payload);
+      const user = responseUser.data;
+      const logUrl = `${baseUrl}/api/trainLogs`;
+
+      const result = await axios.get(logUrl, payload);
+
+      console.log(ctx.query);
+
+      return {
+        props: { trainLogs: result.data, queries: ctx.query, user: user },
+      };
+    }
+  }
+};
 
 export default dashboard;

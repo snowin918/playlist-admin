@@ -1,4 +1,4 @@
-import {createSlice, PayloadAction} from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 // Define a type for the slice state
 interface LeftSidebarState {
@@ -25,7 +25,7 @@ const initialState: LeftSidebarState = {
 };
 
 export const leftSidebarSlice = createSlice({
-  name: "leftSidebar",
+  name: 'leftSidebar',
   // `createSlice` will infer the state type from the `initialState` argument
   initialState,
   reducers: {
@@ -41,6 +41,6 @@ export const leftSidebarSlice = createSlice({
   },
 });
 
-export const {setLeftSidebar} = leftSidebarSlice.actions;
+export const { setLeftSidebar } = leftSidebarSlice.actions;
 
 export default leftSidebarSlice.reducer;

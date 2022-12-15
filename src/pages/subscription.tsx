@@ -1,10 +1,9 @@
-import React from 'react';
-import { Button, Message } from 'semantic-ui-react';
 import baseUrl from '../utils/baseUrl';
 import { parseCookies } from 'nookies';
 import cookie from 'js-cookie';
 import axios from 'axios';
 import PlansDom from '../components/Plan/PlansLoad';
+import { NextPage } from 'next';
 import Script from 'next/script';
 import Plans from '../components/Plan/Plans';
 import Card from '../components/Plan/Card';
@@ -14,58 +13,63 @@ import _ from 'underscore';
 import Router from 'next/router';
 import Section from 'components/dashboard/section';
 import swal from 'sweetalert';
+import { useState, useEffect } from 'react';
 
-class Subscription extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      invoices: [],
-      changingPlan: false,
-      updatingPayment: false,
-      error: '',
-      disabled: true,
-      plans: [],
-      invoices: [],
-      customers: {
-        subscription: {
-          status: '',
-          plan: '',
-          current_period_end: '',
-        },
-        card: {
-          brand: '',
-          last4: '',
-        },
-      },
+import { Message, Button } from 'semantic-ui-react';
+
+interface Props {
+  username: string;
+  email: string;
+  user: any;
+  queries: any;
+  trainLogs: any;
+}
+
+declare global {
+  interface Window {
+    stripe: {
+      createToken: (card: any) => Promise<any>;
     };
 
-    this.handleChangeSubscription = this.handleChangeSubscription.bind(this);
-    this.handleCancelSubscription = this.handleCancelSubscription.bind(this);
-    this.handleUpdatePayment = this.handleUpdatePayment.bind(this);
-    this.getSubscription = this.getSubscription.bind(this);
-    this.renderSubscriptionStatus = this.renderSubscriptionStatus.bind(this);
-    this.renderChangePlan = this.renderChangePlan.bind(this);
-    this.renderUpdatePayment = this.renderUpdatePayment.bind(this);
+    card: string;
   }
+}
 
-  async componentDidMount() {
+const Subscription: NextPage<Props> = (props) => {
+  const [invoices, setInvoices] = useState([]);
+  const [changingPlan, setChangingPlan] = useState(false);
+  const [updatingPayment, setUpdatingPayment] = useState(false);
+  const [error, setError] = useState('');
+  const [disabled, setDisabled] = useState(true);
+  const [plans, setPlans] = useState([]);
+  const [customers, setCustomers] = useState({
+    subscription: {
+      status: '',
+      plan: '',
+      current_period_end: '',
+    },
+    card: {
+      brand: '',
+      last4: '',
+    },
+  });
+
+  useEffect(() => {
     const { token } = parseCookies();
     if (!token) {
-      return { customers: [] };
+      //redirect to login
+      Router.push('/login');
     }
     const payload = { headers: { Authorization: token } };
     const url = `${baseUrl}/api/subscription`;
-    const response = await axios.get(url, payload);
-    console.log('response', response.data);
-
-    this.setState({
-      customers: response.data.customers,
-      plans: response.data.plans,
-      invoices: response.data.invoices,
+    axios.get(url, payload).then((response) => {
+      setCustomers(response.data.customers);
+      setPlans(response.data.plans);
+      setInvoices(response.data.invoices);
     });
-  }
+  }, []);
 
-  async changeSubscription(customer) {
+  async function changeSubscription(customer) {
     try {
       const url = `${baseUrl}/api/changePremiumPlan`;
       const token = cookie.get('token');
@@ -73,20 +77,19 @@ class Subscription extends React.Component {
       const headers = { headers: { Authorization: token } };
       await axios.post(url, payload, headers);
     } catch (error) {
-      this.setState({ changingPlan: false });
+      setChangingPlan(false);
       console.error(error);
     } finally {
-      this.setState({ changingPlan: false });
-
+      setChangingPlan(false);
       Router.reload();
     }
   }
 
-  async cancelSubscription() {
+  async function cancelSubscription() {
     try {
       const url = `${baseUrl}/api/cancelPremium`;
       const token = cookie.get('token');
-      const userId = this.props.user._id;
+      const userId = props.user._id;
       const payload = { userId };
       const headers = { headers: { Authorization: token } };
       await axios.post(url, payload, headers);
@@ -97,7 +100,7 @@ class Subscription extends React.Component {
     }
   }
 
-  async updatePayment(stripeToken) {
+  async function updatePayment(stripeToken) {
     try {
       const url = `${baseUrl}/api/updatePayment`;
       const token = cookie.get('token');
@@ -107,30 +110,30 @@ class Subscription extends React.Component {
 
       Router.reload();
     } catch (error) {
-      this.setState({ error: error.response.data });
+      setError(error.response.data);
     }
   }
 
-  handleChangeSubscription(event) {
+  function handleChangeSubscription(event) {
     event.preventDefault();
     if (document.querySelector('[name="plan"]:checked')) {
-      const planId = document.querySelector('[name="plan"]:checked').value;
-      const newPlan = _.findWhere(this.state.plans, { planId });
+      const planId = document.querySelector('[name="plan"]:checked').id;
+      const newPlan = _.findWhere(plans, { planId });
       if (
         confirm(
           `Are you sure? This will change your plan to the ${newPlan.label}. If you're upgrading, your card will be charged any difference in price immediately.`
         )
       ) {
-        this.changeSubscription(planId);
+        changeSubscription(planId);
       }
     } else {
       swal('Sorry!', 'Please select a plan.', 'error');
     }
   }
 
-  handleCancelSubscription(event) {
+  function handleCancelSubscription(event) {
     event.preventDefault();
-    const subscription = this.getSubscription();
+    const subscription = getSubscription();
 
     console.log(subscription);
     if (
@@ -142,7 +145,7 @@ class Subscription extends React.Component {
     ) {
       swal('Wait!', 'Are you really a GTO master?', 'warning', {
         buttons: {
-          cancel: 'No, cancel now.',
+          cancel: false,
           upgrade: {
             text: 'Upgrade my trial!',
             value: 'upgrade',
@@ -157,34 +160,34 @@ class Subscription extends React.Component {
               // monthly
               subscription.plan.planId == 'price_1HPUrtHMILE3W5qoPu07zv1p'
             ) {
-              this.changeSubscription('price_1JZLPcHMILE3W5qo4FexS5b7');
+              changeSubscription('price_1JZLPcHMILE3W5qo4FexS5b7');
             }
             if (
               // SB monthly Pre
               subscription.plan.planId == 'price_1HMd2PHMILE3W5qo21XZTRXC'
             ) {
-              this.changeSubscription('price_1HMd0xHMILE3W5qoLfRmK9cn');
+              changeSubscription('price_1HMd0xHMILE3W5qoLfRmK9cn');
             }
 
             if (
               // yearly sandbox
               subscription.plan.planId == 'price_1HMd2lHMILE3W5qo9eZLC15U'
             ) {
-              this.changeSubscription('price_1HMd0xHMILE3W5qoQSAy6g09');
+              changeSubscription('price_1HMd0xHMILE3W5qoQSAy6g09');
             }
 
             if (
               // yearly
               subscription.plan.planId == 'price_1HPUrtHMILE3W5qoEFJEmh6Z'
             ) {
-              this.changeSubscription('price_1JZLPcHMILE3W5qoYk9x9mJm');
+              changeSubscription('price_1JZLPcHMILE3W5qoYk9x9mJm');
             }
 
             break;
 
           default:
             swal('Shoot! Alright. Thanks for trying RangeTrainer.app!');
-            this.cancelSubscription();
+            cancelSubscription();
         }
       });
     } else {
@@ -193,26 +196,25 @@ class Subscription extends React.Component {
           `Are you sure? You\'ll have access to RangeTrainer.app until ${subscription.current_period_end}`
         )
       ) {
-        this.cancelSubscription();
+        cancelSubscription();
       }
     }
   }
 
-  handleUpdatePayment(event) {
+  function handleUpdatePayment(event) {
     event.preventDefault();
     window.stripe
       .createToken(window.card)
       .then(({ token }) => {
-        this.updatePayment(token.id);
+        updatePayment(token.id);
       })
       .catch((error) => {
         //Bert.alert(error.reason, 'danger');
       });
   }
 
-  getSubscription() {
-    const { customers, plans } = this.state;
-    //console.log(this.props.customers);
+  function getSubscription() {
+    //console.log(props.customers);
     return {
       status: customers?.subscription?.status,
       plan: _.findWhere(plans, {
@@ -224,8 +226,8 @@ class Subscription extends React.Component {
     };
   }
 
-  renderSubscriptionStatus() {
-    const subscription = this.getSubscription();
+  function renderSubscriptionStatus() {
+    const subscription = getSubscription();
     const message = {
       active: {
         style: 'success',
@@ -236,7 +238,7 @@ class Subscription extends React.Component {
             <a
               className='cancel-link'
               href='#'
-              onClick={this.handleCancelSubscription}
+              onClick={handleCancelSubscription}
             >
               Cancel Subscription
             </a>
@@ -260,15 +262,7 @@ class Subscription extends React.Component {
       },
       none: {
         style: 'info',
-        text: (
-          <p>
-            You don't have a plan. Dang!{' '}
-            <a href='/#/addPremium' onClick={this.handleSubscribe}>
-              Subscribe now
-            </a>
-            .
-          </p>
-        ),
+        text: <p>You don't have a plan. Dang!</p>,
       },
       trialing: {
         style: 'success',
@@ -278,7 +272,7 @@ class Subscription extends React.Component {
             <a
               className='cancel-link'
               href='#'
-              onClick={this.handleCancelSubscription}
+              onClick={handleCancelSubscription}
             >
               Cancel Subscription
             </a>
@@ -304,17 +298,16 @@ class Subscription extends React.Component {
     return <Message>{message?.text}</Message>;
   }
 
-  renderUpdatePayment() {
-    const { customers } = this.props;
-    const card = this.state.customers.card;
+  function renderUpdatePayment() {
+    const card = customers.card;
     return (
       <div className='UpdatePayment'>
         <div className='mt-6'>
-          <Card ref={(cardForm) => (this.cardForm = cardForm)} />
+          <Card ref={(cardForm) => (cardForm = cardForm)} />
         </div>
         <Button
           className='mt-2 inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
-          onClick={this.handleUpdatePayment}
+          onClick={handleUpdatePayment}
         >
           Update Payment
         </Button>
@@ -322,17 +315,15 @@ class Subscription extends React.Component {
     );
   }
 
-  renderChangePlan() {
-    const { customers, plans } = this.state;
-
+  function renderChangePlan() {
     return (
       <div className='ChangePlan'>
         <Plans currentPlan={customers.subscription.plan} plans={plans} />
         <Button
-          onClick={this.handleChangeSubscription}
+          onClick={handleChangeSubscription}
           className='mt-4 mb-4 inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
         >
-          {this.state.customers?.subscription?.status === 'cancelling'
+          {customers?.subscription?.status === 'cancelling'
             ? 'Resubscribe'
             : 'Change Plan'}
         </Button>
@@ -340,78 +331,122 @@ class Subscription extends React.Component {
     );
   }
 
-  render() {
-    const subscription = this.getSubscription();
-    const { customer } = this.state;
-    const isCancelling =
-      subscription.status === 'cancelling'
-        ? `until ${subscription.current_period_end}`
-        : '';
-    return (
-      <div className='Subscription'>
-        <Script src='https://js.stripe.com/v3/' />
-        <PlansDom />
-        <div className='mb-4'>{this.renderSubscriptionStatus()}</div>
+  const subscription = getSubscription();
 
-        {this.state.error && (
-          <Message error header='Oops!' content={this.state.error} />
-        )}
-        <div className='w-full mb-2 mt-4 lg:space-x-2 space-y-2 lg:space-y-0 lg:mb-4'>
-          <Section description={<span className='text-lg'>Your Plan</span>}>
-            <p>
-              You're subscribed to the{' '}
-              <strong>{subscription.plan.label}</strong> plan {isCancelling}
-            </p>
+  const isCancelling =
+    subscription.status === 'cancelling'
+      ? `until ${subscription.current_period_end}`
+      : '';
 
-            {this.state.customers?.subscription?.status !== 'comped' ? (
-              <Button
-                className='mt-4 inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
-                onClick={() => {
-                  this.setState({ changingPlan: !this.state.changingPlan });
-                }}
-              >
-                {this.state.changingPlan ? 'Cancel' : 'Change Plan'}
-              </Button>
-            ) : (
-              true
-            )}
-          </Section>
-        </div>
-        {/* <p>
+  return (
+    <div className='Subscription'>
+      <Script src='https://js.stripe.com/v3/' />
+      <PlansDom />
+      <div className='mb-4'>{renderSubscriptionStatus()}</div>
+
+      {error && <Message error header='Oops!' content={error} />}
+      <div className='w-full mb-2 mt-4 lg:space-x-2 space-y-2 lg:space-y-0 lg:mb-4'>
+        <Section
+          title='Your Plan'
+          description={<span className='text-lg'>Your Plan</span>}
+        >
+          <p>
+            You're subscribed to the <strong>{subscription.plan.label}</strong>{' '}
+            plan {isCancelling}
+          </p>
+
+          {customers?.subscription?.status !== 'comped' ? (
+            <Button
+              className='mt-4 inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
+              onClick={() => {
+                setChangingPlan(!changingPlan);
+              }}
+            >
+              {changingPlan ? 'Cancel' : 'Change Plan'}
+            </Button>
+          ) : (
+            true
+          )}
+        </Section>
+      </div>
+      {/* <p>
           NOTE: If you signed up with a discount/coupon code, your discount is
           not shown here, but will still be applied to your payments if you
           change your subscription plan.
         </p> */}
-        {this.state.changingPlan ? this.renderChangePlan() : ''}
-        <div className='w-full mb-2 mt-2 lg:space-x-2 space-y-2 lg:space-y-0 lg:mb-4 subscriptionPayment'>
-          <Section
-            description={<span className='text-lg'>Payment Method</span>}
-          >
-            <p>
-              <strong>{this.state.customers.card.brand}</strong> ending in{' '}
-              <strong>{this.state.customers.card.last4}</strong>
-            </p>
-            {this.state.customers.subscription.status !== 'comped' ? (
-              <Button
-                className='mt-4 inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
-                onClick={() => {
-                  this.setState({
-                    updatingPayment: !this.state.updatingPayment,
-                  });
-                }}
-              >
-                {this.state.updatingPayment ? 'Cancel' : 'Update Payment'}
-              </Button>
-            ) : (
-              true
-            )}
-            {this.state.updatingPayment ? this.renderUpdatePayment() : ''}
-          </Section>
-        </div>
-        <Invoices invoices={this.state.invoices} />
+      {changingPlan ? renderChangePlan() : ''}
+      <div className='w-full mb-2 mt-2 lg:space-x-2 space-y-2 lg:space-y-0 lg:mb-4 subscriptionPayment'>
+        <Section
+          title='Payment Method'
+          description={<span className='text-lg'>Payment Method</span>}
+        >
+          <p>
+            <strong>{customers.card.brand}</strong> ending in{' '}
+            <strong>{customers.card.last4}</strong>
+          </p>
+          {customers.subscription.status !== 'comped' ? (
+            <Button
+              className='mt-4 inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
+              onClick={() => {
+                setUpdatingPayment(!updatingPayment);
+              }}
+            >
+              {updatingPayment ? 'Cancel' : 'Update Payment'}
+            </Button>
+          ) : (
+            true
+          )}
+          {updatingPayment ? renderUpdatePayment() : ''}
+        </Section>
       </div>
-    );
+      <Invoices invoices={invoices} />
+    </div>
+  );
+};
+
+export const getServerSideProps = async (ctx) => {
+  const { token } = parseCookies(ctx);
+
+  if (!token) {
+    //get the current page and redirect to login page with the current page as a param icluding params on the params
+    const redirect = ctx.resolvedUrl;
+
+    if (redirect) {
+      return {
+        redirect: {
+          destination: '/login?redirect=' + redirect,
+          permanent: false,
+        },
+      };
+    } else {
+      return {
+        redirect: {
+          destination: '/login?redirect=subscription',
+          permanent: false,
+        },
+      };
+    }
+  } else {
+    //TODO this doesnt work
+    if (token === 'expired') {
+      return {
+        redirect: {
+          destination: '/login?redirect=subscription',
+          permanent: false,
+        },
+      };
+    } else {
+      console.log('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$');
+      const payload = { headers: { Authorization: token } };
+      const url = `${baseUrl}/api/account`;
+      const responseUser = await axios.get(url, payload);
+      const user = responseUser.data;
+      console.log('user', user);
+      return {
+        props: { queries: ctx.query, user: user },
+      };
+    }
   }
-}
+};
 
 export default Subscription;

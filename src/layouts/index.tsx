@@ -72,9 +72,9 @@ const Layouts: React.FC<LayoutProps> = ({ children }) => {
       return <>{children}</>;
     case '/e-commerce':
       return <ECommerce>{children}</ECommerce>;
+
+    case '/view':
     case '/train':
-      return <TrainLayout>{children}</TrainLayout>;
-    case "/view":
       return <Layout2>{children}</Layout2>;
     default:
       return <Layout1>{children}</Layout1>;

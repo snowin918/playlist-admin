@@ -11,7 +11,7 @@ const Logo: React.FC = () => {
         <a className='logo flex items-center justify-start'>
           <svg width='50' height='50' viewBox='0 0 100 100'>
             <defs>
-              <linearGradient id='gradient' x1='0' y1='0' x2='0' y2='1'>
+              <linearGradient id='gradient' x1='0' y1='0' x2='1' y2='0'>
                 <stop offset='0%' stopColor='#2563eb' />
                 <stop offset='100%' stopColor='#7c3aed' />
               </linearGradient>
@@ -50,7 +50,9 @@ const Logo: React.FC = () => {
               strokeWidth='12'
             />
           </svg>
-          <span className='ml-2 mt-5 font-bold lg:leading-normal leading-normal text-slate-400 text-3xl lg:text-4xl mb-5 text-light text-light-embossing shadow-light'></span>
+          <span className='rtpFont mb-4 mt-4 ml-1 lg:leading-normal leading-normal text-xl lg:text-4xl letter-spacing-1'>
+            rangetrainer
+          </span>
         </a>
       </Link>
     </div>

@@ -23,6 +23,7 @@ function GoogleButton() {
       const url = `${baseUrl}/api/auth/google`;
       const payload = { access_token: response.access_token };
       const result = await axios.post(url, payload);
+
       if (loginState) {
         handleLogin(result.data);
       } else {
@@ -64,7 +65,7 @@ function GoogleButton() {
               fill='#E54335'
             ></path>
           </svg>
-          <div>Google</div>
+          <div>Googls</div>
         </div>
       </button>
     </div>

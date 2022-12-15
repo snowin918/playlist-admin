@@ -98,19 +98,50 @@ export const getServerSideProps = async (ctx) => {
   const { token } = parseCookies(ctx);
 
   if (!token) {
-    //redirect to login page
-    return {
-      redirect: { destination: '/login?redirect=/testPage', permanent: false },
-    };
+    //get the current page and redirect to login page with the current page as a param icluding params on the params
+    const redirect = ctx.resolvedUrl;
+
+    if (redirect) {
+      return {
+        redirect: {
+          destination: '/login?redirect=' + redirect,
+          permanent: false,
+        },
+      };
+    } else {
+      return {
+        redirect: {
+          destination: '/login?redirect=testPage',
+          permanent: false,
+        },
+      };
+    }
+  } else {
+    //TODO this doesnt work
+    if (token === 'expired') {
+      return {
+        redirect: {
+          destination: '/login?redirect=testPage',
+          permanent: false,
+        },
+      };
+    } else {
+      console.log('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$');
+      const payload = { headers: { Authorization: token } };
+      const url = `${baseUrl}/api/account`;
+      const responseUser = await axios.get(url, payload);
+      const user = responseUser.data;
+      const logUrl = `${baseUrl}/api/trainLogs`;
+
+      const result = await axios.get(logUrl, payload);
+
+      console.log(ctx.query);
+
+      return {
+        props: { trainLogs: result.data, queries: ctx.query, user: user },
+      };
+    }
   }
-  const logUrl = `${baseUrl}/api/trainLogs`;
-
-  const payload = {
-    headers: { Authorization: token },
-  };
-  const result = await axios.get(logUrl, payload);
-
-  return { props: { trainLogs: result.data, queries: ctx.query } };
 };
 
 export default TestPage;

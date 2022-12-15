@@ -1,28 +1,63 @@
 import cookie from 'js-cookie';
 import Router from 'next/router';
-import { isValidPathCheck } from './whiltelist';
 
-export function handleLogin(token, redirect, isProductLinkCheck = false) {
+export function handleLogin(token, redirect) {
   cookie.set('token', token);
-  if (!redirect) {
-    redirect = '/view';
-  }
+  if (
+    !redirect ||
+    redirect === undefined ||
+    redirect === null ||
+    redirect === ''
+  ) {
+    Router.push('/view');
+  } else {
+    let input = redirect;
+    var redirectValue = input['redirect'];
+    var queryString = '';
 
-  if (!isValidPathCheck(redirect, isProductLinkCheck)) {
-    console.log('here')
-    redirect = '/view';
-  }
+    for (var key in input) {
+      if (key !== 'redirect') {
+        queryString += '&' + key + '=' + input[key];
+      }
+    }
 
-  //route push if window.document is not null
- 
-    Router.push(redirect);
-  
+    console.log(redirectValue + queryString);
+    let final = redirectValue + queryString;
+    if (final == 'undefined') {
+      final = '/view';
+    }
+    Router.push(final);
+  }
 }
 
-export function handleSocialLogin(token) {
-  if (typeof window !== 'undefined') {
-    cookie.set('token', token);
+export function handleSocialLogin(token, redirect) {
+  cookie.set('token', token);
+  console.log('REDIRECT', redirect.redirect);
+  if (
+    !redirect ||
+    redirect === undefined ||
+    redirect === null ||
+    redirect === ''
+  ) {
     Router.push('/view');
+  } else {
+    let input = redirect;
+    var redirectValue = input['redirect'];
+    var queryString = '';
+
+    for (var key in input) {
+      if (key !== 'redirect') {
+        queryString += '&' + key + '=' + input[key];
+      }
+    }
+
+    console.log(redirectValue + queryString);
+    let final = redirectValue + queryString;
+    if (final == 'undefined') {
+      final = '/view';
+    }
+    console.log(final);
+    Router.push(final);
   }
 }
 

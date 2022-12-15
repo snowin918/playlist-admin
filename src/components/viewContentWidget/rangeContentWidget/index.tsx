@@ -221,7 +221,7 @@ const RangeContentWidget: React.FC = () => {
                     </div>
                   ))}
                   <div className='bg-customBlack-100 p-2 mt-2 rounded self-start flex flex-col text-center text-sm'>
-                    <div className='text-center font-medium text-customBlack-900'>
+                    <div className='rtpFont text-center font-medium text-customBlack-900'>
                       Select a post-flop spot to see ranges comparison.
                     </div>
                     <button className="mt-2 relative z-1 w-auto h-[2em] py-0 px-[0.5em] rounded text-gray-100 text-sm font-medium uppercase bg-customBlack-500 before:content-[''] before:absolute before:bottom-0 before:left-0 before:top-0 before:right-0 before:opacity-0 hover:before:opacity-10 before:bg-white before:rounded">
@@ -239,7 +239,7 @@ const RangeContentWidget: React.FC = () => {
           <div className='relative hidden lg:flex flex-1 p-4 pt-6 z-1 lg:max-h-56 custom2xl:max-h-full'>
             <div className='backdrop-blur-[6px] absolute min-h-full left-0 top-0 h-auto w-auto bg-[rgba(0,0,0,0.525)] min-w-full z-[6] overflow-auto flex justify-center'>
               <div className='mt-2 lg:mt-8 mx-2 lg:mx-4 text-center bg-customBlack-50 p-8 rounded-lg self-start flex flex-col items-center shadow-[0_0_4px_#121212]'>
-                <div className='max-w-[45rem] mb-1 font-bold text-[1.25rem] text-gray-100'>
+                <div className='rtpFont max-w-[45rem] mb-1 font-bold text-[1.25rem] text-gray-100'>
                   Select a post-flop spot to see more info.
                 </div>
                 {/* <div className='mt-4 mx-auto'>

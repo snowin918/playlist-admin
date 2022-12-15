@@ -9,11 +9,13 @@ import axios from 'axios';
 import { ErrorMessage } from 'components/react-hook-form/error-message';
 import catchErrors from 'utils/catchErrors';
 import baseUrl from 'utils/baseUrl';
+import { NextPage } from 'next';
 import { handleLogin } from 'utils/auth';
 import Text from 'components/login-2/text';
 import Logo from 'components/landing/logo';
 import Footer from 'components/login-2/footer';
 import SocialAuth from 'components/Account/SocialAuth';
+import { useRouter } from 'next/router';
 
 export type FormProps = {
   email: string;
@@ -25,7 +27,11 @@ const INITIAL_USER = {
   password: '',
 };
 
-const Index: React.FC = (redirect) => {
+interface Props {
+  url: string;
+}
+
+const Index: NextPage<Props> = (props) => {
   const config = useAppSelector((state) => state.config);
   const [user, setUser] = React.useState(INITIAL_USER);
   const [disabled, setDisabled] = React.useState(false);
@@ -54,7 +60,8 @@ const Index: React.FC = (redirect) => {
       const url = `${baseUrl}/api/login`;
       const payload = { ...data };
       const response = await axios.post(url, payload);
-      handleLogin(response.data, true);
+      let redirect = props.url;
+      handleLogin(response.data, redirect);
     } catch (error) {
       setLoading(false);
       setDisabled(false);
@@ -82,8 +89,8 @@ const Index: React.FC = (redirect) => {
             <a className='logo flex items-center justify-start'>
               <svg width='50' height='50' viewBox='0 0 100 100'>
                 <defs>
-                  <linearGradient id='gradient' x1='0' y1='0' x2='0' y2='1'>
-                    <stop offset='0%' stopColor='#2563EB' />
+                  <linearGradient id='gradient' x1='0' y1='0' x2='1' y2='0'>
+                    <stop offset='0%' stopColor='#2563eb' />
                     <stop offset='100%' stopColor='#7c3aed' />
                   </linearGradient>
                 </defs>
@@ -121,14 +128,15 @@ const Index: React.FC = (redirect) => {
                   strokeWidth='12'
                 />
               </svg>
-
-              <span className='ml-2 mt-5 font-bold lg:leading-normal leading-normal text-3xl lg:text-4xl mb-5'>
-                RangeTrainer.app
+              <span className='rtpFont mb-4 mt-4 ml-1 lg:leading-normal leading-normal text-xl lg:text-4xl letter-spacing-1'>
+                rangetrainer
               </span>
             </a>
           </div>
 
-          <div className='w-full'>{disabled != true && <SocialAuth />}</div>
+          <div className='w-full'>
+            {disabled != true && <SocialAuth url={props.url} />}
+          </div>
 
           <div className='relative mt-6'>
             <div
@@ -212,28 +220,35 @@ const Index: React.FC = (redirect) => {
                     Submit
                   </button>
                 </div>
+                <div className='w-full'>
+                  <span>
+                    <Link href='/forgotPassword'>
+                      <a className='text-blue-500'>Forgot password?</a>
+                    </Link>
+                  </span>
+                </div>
               </form>
             </FormProvider>
           )}
-          <div className='flex flex-row w-full mt-8'>
+          {/* <div className='flex flex-row w-full mt-8'>
             <span className='mr-1 text-secondary'>New user?</span>
             <span>
               <Link href='/signup'>
                 <a className='text-blue-500'>Create account here</a>
               </Link>
             </span>
-          </div>
-          <div className='w-full'>
-            <span>
-              <Link href='/forgotPassword'>
-                <a className='text-blue-500'>Forgot password?</a>
-              </Link>
-            </span>
-          </div>
+          </div> */}
         </div>
       </div>
     </>
   );
+};
+
+export const getServerSideProps = async (ctx) => {
+  const url = ctx.query;
+  return {
+    props: { url },
+  };
 };
 
 export default Index;

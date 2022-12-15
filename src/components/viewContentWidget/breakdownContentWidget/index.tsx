@@ -52,7 +52,7 @@ const BreakdownContentWidget: React.FC = () => {
     <div className='relative min-h-0 flex flex-1 z-1'>
       <div className='backdrop-blur-[6px] absolute min-h-full left-0 top-0 h-auto w-auto bg-[rgba(0,0,0,.525)] min-w-full z-[6] overflow-auto flex justify-center'>
         <div className='mt-2 lg:mt-16 mx-2 lg:mx-4 text-center bg-customBlack-50 p-8 rounded-lg self-start flex flex-col items-center shadow-[0_0_4px_#121212]'>
-          <div className='max-w-[45rem] mb-1 text-[1.75rem] font-bold text-gray-100'>
+          <div className='rtpFont max-w-[45rem] mb-1 text-[1.75rem] font-bold text-gray-100'>
             Select a post-flop spot to see Breakdown.
           </div>
           {/* <div className='mt-4 mx-auto'>

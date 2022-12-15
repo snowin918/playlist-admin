@@ -2,26 +2,22 @@ import React from 'react';
 import baseUrl from '../../utils/baseUrl';
 import axios from 'axios';
 import catchErrors from 'utils/catchErrors';
+import { NextPage } from 'next';
 import { useGoogleLogin } from '@react-oauth/google';
 import { handleSocialLogin, handleLogin } from '../../utils/auth';
 
 import uuidv4 from 'uuid/v4';
 
-function SocialAuth() {
+interface Props {
+  url: string;
+}
+
+const SocialAuth: NextPage<Props> = (props) => {
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState('');
   const [disabled, setDisabled] = React.useState(false);
   const [success, setSuccess] = React.useState(false);
   const [loginState, setLoginState] = React.useState(false);
-
-  function onFailure(error) {
-    //console.log(error);
-    this.setState({
-      loading: false,
-      success: false,
-      error: JSON.stringify(error.details),
-    });
-  }
 
   const callGoogle = useGoogleLogin({
     //set loading and disabled to true and hide the button
@@ -29,7 +25,7 @@ function SocialAuth() {
       //console.log(response);
 
       setError('');
-      googleResponse(response);
+      googleResponse(response, props.url);
     },
   });
 
@@ -39,7 +35,7 @@ function SocialAuth() {
     callGoogle();
   }
 
-  async function googleResponse(response) {
+  async function googleResponse(response, url) {
     try {
       setLoading(true);
       setDisabled(true);
@@ -47,10 +43,15 @@ function SocialAuth() {
       const url = `${baseUrl}/api/auth/google`;
       const payload = { access_token: response.access_token };
       const result = await axios.post(url, payload);
+      let redirect = props.url;
+
+      if (redirect == '') {
+        redirect = '/view';
+      }
       if (loginState) {
-        handleLogin(result.data);
+        handleLogin(result.data, redirect);
       } else {
-        handleSocialLogin(result.data);
+        handleSocialLogin(result.data, redirect);
       }
     } catch (error) {
       setLoading(false);
@@ -105,7 +106,9 @@ function SocialAuth() {
             className='text-bold opacity-100 w-1/2 top-1/2 my-0 mx-auto block relative z-10'
             style={{ top: '50%' }}
           >
-            Logging you in...
+            <div className='flex justify-center items-center'>
+              <div className='w-24 h-24 border-l-4 border-purple-500 rounded-full animate-spin'></div>
+            </div>
           </span>
         </div>
       )}
@@ -149,6 +152,6 @@ function SocialAuth() {
       {error && <div>{error}</div>}
     </div>
   );
-}
+};
 
 export default SocialAuth;
