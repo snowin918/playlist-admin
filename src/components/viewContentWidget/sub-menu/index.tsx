@@ -2,7 +2,13 @@ import { Fragment } from 'react';
 import { GameTabMenuModel } from 'pages/view';
 import { Popover, Transition } from '@headlessui/react';
 import { ImDiamonds, ImClubs, ImHeart, ImSpades } from 'react-icons/im';
-import { CardSymbol, FilterCardsModel } from 'models/layout2.models';
+import {
+  CardSymbol,
+  Direction,
+  FilterCardsModel,
+  HandComboHeight,
+  HandComboModel,
+} from 'models/layout2.models';
 import clsx from 'clsx';
 
 function classNames(...classes) {
@@ -15,12 +21,14 @@ interface SubMenuComponentProps {
   tabIndex: number;
   filterCards: FilterCardsModel;
   isInclude: boolean;
+  handComboStyles: HandComboModel;
   handleClick: (tabIndex: number) => void;
   handleSelectContent: (key: string) => void;
   openHelpModal: () => void;
   toggleCardInclude: () => void;
-  selectFilterCard: (field: string, value: CardSymbol | null) => void;
+  selectFilterCard: (field: string, value: CardSymbol) => void;
   allClearFilterCard: () => void;
+  onChangeStyle: (field: string, value: any) => void;
 }
 
 const SubMenu: React.FC<SubMenuComponentProps> = (
@@ -32,12 +40,14 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
     tabIndex,
     filterCards,
     isInclude,
+    handComboStyles,
     handleClick,
     handleSelectContent,
     openHelpModal,
     toggleCardInclude,
     selectFilterCard,
     allClearFilterCard,
+    onChangeStyle,
   } = props;
 
   const renderCardSymbol = (symbol: CardSymbol, active: boolean) => {
@@ -407,7 +417,18 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
               <div className='relative flex items-center justify-center rounded overflow-hidden cursor-pointer'>
                 <div className="relative bg-customBlack-200 flex items-center justify-center py-0 px-0.5 text-gray-100 min-h-[unset] h-5 w-full overflow-hidden after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
                   <div className='justify-center w-full min-w-[1.5rem] max-w-[1.5rem] leading-none tracking-[0.5px] p-0 flex items-center relative z-2'>
-                    <div className='m-0 rounded-[2px] border border-solid w-[0.825rem] h-[0.825rem] relative flex items-center justify-center before:bg-current before:h-1/2 before:w-full before:absolute before:bottom-0'></div>
+                    <div
+                      className={clsx(
+                        handComboStyles.height ===
+                          HandComboHeight.RangeHeight &&
+                          'before:h-1/2 before:w-full before:absolute before:bottom-0',
+                        handComboStyles.height === HandComboHeight.FullHeight &&
+                          'before:h-full before:w-full',
+                        handComboStyles.height === HandComboHeight.Normalized &&
+                          'before:h-full before:w-[300%] before:rotate-45 before:-ml-[150%] before:flex before:items-center before:justify-center',
+                        'm-0 rounded-[2px] border border-solid w-[0.825rem] h-[0.825rem] overflow-hidden relative flex items-center justify-center before:bg-current'
+                      )}
+                    ></div>
                   </div>
                 </div>
                 <div className="bg-customBlack-200 border border-solid border-[#ffffff20] min-h-[unset] h-5 relative flex items-center justify-center after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
@@ -415,25 +436,114 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
                 </div>
               </div>
 
-              <div className='z-0 opacity-0 invisible group-hover/combo:visible group-hover/combo:z-10 group-hover/combo:opacity-0 hover:opacity-0 absolute bg-[#242424] rounded-[4px] shadow-menuShadow h-auto max-h-[32rem] min-w-full top-auto right-0 left-auto bottom-auto uppercase font-medium text-[0.8rem] py-2'>
-                <div></div>
-                <div className="relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
+              <div className='z-0 opacity-0 invisible group-hover/combo:visible group-hover/combo:z-10 group-hover/combo:opacity-100 hover:opacity-100 absolute bg-[#242424] rounded-[4px] shadow-menuShadow h-auto max-h-[32rem] min-w-full top-auto right-0 left-auto bottom-auto uppercase font-medium text-[0.8rem] py-2'>
+                <div
+                  className={clsx(
+                    handComboStyles.height === HandComboHeight.RangeHeight &&
+                      'bg-customBlack-300 text-primary',
+                    'relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 cursor-pointer'
+                  )}
+                  onClick={() =>
+                    onChangeStyle('height', HandComboHeight.RangeHeight)
+                  }
+                >
                   <div className='relative w-full min-w-[1.5rem] px-4 leading-none tracking-[0.5px] flex items-center'>
-                    <div></div>
-                    <div className=''>Help</div>
+                    <div className='mr-2 rounded-[2px] border border-solid border-current w-[0.825rem] h-[0.825rem] relative flex items-center justify-center before:bg-current before:h-1/2 before:w-full before:absolute before:bottom-0'></div>
+                    Range height
                   </div>
-                  <div className='relative mr-[8px] text-[0.8rem] uppercase font-medium group/line'>
-                    <div className='h-5'></div>
+                </div>
+                <div
+                  className={clsx(
+                    handComboStyles.height === HandComboHeight.FullHeight &&
+                      'bg-customBlack-300 text-primary',
+                    'relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 cursor-pointer'
+                  )}
+                  onClick={() =>
+                    onChangeStyle('height', HandComboHeight.FullHeight)
+                  }
+                >
+                  <div className='relative w-full min-w-[1.5rem] px-4 leading-none tracking-[0.5px] flex items-center'>
+                    <div className='mr-2 rounded-[2px] border border-solid border-current w-[0.825rem] h-[0.825rem] relative flex items-center justify-center before:bg-current before:h-full before:w-full'></div>
+                    Full height
+                  </div>
+                </div>
+                <div
+                  className={clsx(
+                    handComboStyles.height === HandComboHeight.Normalized &&
+                      'bg-customBlack-300 text-primary',
+                    'relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 cursor-pointer'
+                  )}
+                  onClick={() =>
+                    onChangeStyle('height', HandComboHeight.Normalized)
+                  }
+                >
+                  <div className='relative w-full min-w-[1.5rem] px-4 leading-none tracking-[0.5px] flex items-center'>
+                    <div className='mr-2 rounded-[2px] border border-solid border-current w-[0.825rem] h-[0.825rem] overflow-hidden relative flex items-center justify-center before:bg-current before:h-full before:w-[300%] before:rotate-45 before:-ml-[150%] before:flex before:items-center before:justify-center'></div>
+                    Normalized
+                  </div>
+                </div>
+                <div
+                  className={clsx(
+                    handComboStyles.direction === Direction.Vertical &&
+                      'bg-customBlack-300 text-primary',
+                    'relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 cursor-pointer border-t border-solid border-customBlack-200'
+                  )}
+                  onClick={() => onChangeStyle('direction', Direction.Vertical)}
+                >
+                  <div className='relative w-full min-w-[1.5rem] px-4 leading-none tracking-[0.5px] flex items-center'>
+                    <div className='mr-2 rounded-[2px] border border-solid border-current w-[0.825rem] h-[0.825rem] relative flex items-center justify-center before:bg-current before:h-full before:w-1/2 before:absolute before:bottom-0 before:left-0'></div>
+                    Vertical
+                  </div>
+                </div>
+                <div
+                  className={clsx(
+                    handComboStyles.direction === Direction.Horizontal &&
+                      'bg-customBlack-300 text-primary',
+                    'relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 cursor-pointer'
+                  )}
+                  onClick={() =>
+                    onChangeStyle('direction', Direction.Horizontal)
+                  }
+                >
+                  <div className='relative w-full min-w-[1.5rem] px-4 leading-none tracking-[0.5px] flex items-center'>
+                    <i className='mdi mdi-poll mr-2 text-[calc(1.25rem*0.875)]'></i>
+                    Horizontal
+                  </div>
+                  <div className='relative mr-2 text-[0.8rem] uppercase font-medium group/line'>
+                    <div className='min-h-[unset] h-5 relative flex items-center justify-center rounded-[4px] overflow-hidden uppercase font-medium text-[0.8rem]'>
+                      <div className="px-0.5 flex items-center justify-center text-gray-100 min-h-[unset] h-5 w-full relative bg-customBlack-300 after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
+                        <div className='relative w-full min-w-[1.5rem] p-0 leading-none tracking-[0.5px] flex items-center justify-center z-2'>
+                          <i className='mdi mdi-square m-0 text-[calc(1.25rem*0.875)] w-[0.825rem] h-[0.825rem] relative flex items-center justify-center'></i>
+                        </div>
+                      </div>
+                      <div className="bg-customBlack-300 border-l border-solid border-[#ffffff20] min-h-[unset] h-5 relative flex items-center justify-center after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
+                        <i className='mdi mdi-menu-down group-hover/combo:rotate-180 text-2xl z-2 text-customBlack-900'></i>
+                      </div>
+                    </div>
                     <div className='z-0 opacity-0 invisible group-hover/line:visible group-hover/line:z-[11] group-hover/line:opacity-100 hover:opacity-100 fixed bg-[#242424] rounded-[4px] shadow-menuShadow h-auto max-h-[32rem] min-w-[4rem] top-auto right-auto left-auto bottom-auto -translate-x-1/2 uppercase font-medium text-[0.8rem] py-2'>
-                      <div className="relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 border-t border-solid border-customBlack-200 after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
+                      <div
+                        className={clsx(
+                          handComboStyles.showLine &&
+                            'bg-customBlack-300 text-primary',
+                          'relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 cursor-pointer'
+                        )}
+                        onClick={() => onChangeStyle('showLine', true)}
+                      >
                         <div className='relative w-full min-w-[1.5rem] px-4 leading-none tracking-[0.5px] flex items-center'>
                           <i className='mdi mdi-view-column mr-2 text-[calc(1.25rem*0.875)]'></i>
                           Show lines
                         </div>
                       </div>
-                      <div className="relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 border-t border-solid border-customBlack-200 after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
+                      <div
+                        className={clsx(
+                          !handComboStyles.showLine &&
+                            'bg-customBlack-300 text-primary',
+                          'relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 cursor-pointer'
+                        )}
+                        onClick={() => onChangeStyle('showLine', false)}
+                      >
                         <div className='relative w-full min-w-[1.5rem] px-4 leading-none tracking-[0.5px] flex items-center'>
-                          <i className='mdi mdi-view-column mr-2 text-[calc(1.25rem*0.875)]'></i>
+                          <i className='mdi mdi-square mr-2 text-[calc(1.25rem*0.875)]'></i>
                           Don't show lines
                         </div>
                       </div>
@@ -441,7 +551,7 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
                   </div>
                 </div>
                 <div
-                  className="relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 border-t border-solid border-customBlack-200 after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]"
+                  className='relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 border-t border-solid border-customBlack-200 cursor-pointer'
                   onClick={() => openHelpModal()}
                 >
                   <div className='relative w-full min-w-[1.5rem] px-4 leading-none tracking-[0.5px] flex items-center'>
