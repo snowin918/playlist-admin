@@ -1,9 +1,10 @@
-import {configureStore} from "@reduxjs/toolkit";
-import {TypedUseSelectorHook, useSelector, useDispatch} from "react-redux";
-import colorsReducer from "slices/colors";
-import configReducer from "slices/config";
-import leftSidebarReducer from "slices/left-sidebar";
-import navigationReducer from "slices/navigation";
+import { configureStore } from '@reduxjs/toolkit';
+import { TypedUseSelectorHook, useSelector, useDispatch } from 'react-redux';
+import colorsReducer from 'slices/colors';
+import configReducer from 'slices/config';
+import leftSidebarReducer from 'slices/left-sidebar';
+import navigationReducer from 'slices/navigation';
+import pokerReducer from 'slices/poker';
 
 const store = configureStore({
   reducer: {
@@ -11,6 +12,7 @@ const store = configureStore({
     config: configReducer,
     leftSidebar: leftSidebarReducer,
     navigation: navigationReducer,
+    poker: pokerReducer,
   },
 });
 

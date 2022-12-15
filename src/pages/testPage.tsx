@@ -5,13 +5,14 @@ import { parseCookies } from 'nookies';
 import cookie from 'js-cookie';
 import { NextPage } from 'next';
 import { setConfig } from 'slices/config';
+import { setPoker } from 'slices/poker';
 import { useAppSelector, useAppDispatch } from 'store';
 
 // this demo shows data coming from four sources:
 //1) the page props from the parent _app when the person first logs in (or refreshes the page)
 //2) the trainLogs data from the server before the page has loaded (in getServerSideProps)
 //3) the customer data from the server after the page has loaded (in the useEffect)
-//4) the redux state value for config background
+//4) the redux state value for config backgroundP
 //5) the URL params (loaded in the getServerSideProps)
 // each method has its advantages and disadvantages
 
@@ -28,8 +29,9 @@ interface Props {
 
 const TestPage: NextPage<Props> = (props) => {
   const [customerData, setCustomerData] = useState([]);
-
   const config = useAppSelector((state) => state.config);
+  const poker = useAppSelector((state) => state.poker);
+  const { game } = poker;
   const { background } = config;
   const dispatch = useAppDispatch();
 
@@ -83,10 +85,23 @@ const TestPage: NextPage<Props> = (props) => {
     window.history.replaceState({}, '', url);
   }, [config.background]);
 
+  //handleClick even that updates the redux state
+
   return (
     <>
+      <button
+        className='w-10 h-10 rounded-full bg-white hover:bg-gray-200 hover:text-white'
+        onClick={() => {
+          dispatch(
+            setPoker({
+              game: 'Cash',
+            })
+          );
+        }}
+      ></button>
       <div>{props.user.email} -- from parent page Props</div>
       <div>{background} -- from Redux state</div>
+      <div>{game} -- from Redux state</div>
       <div>{JSON.stringify(props.queries)} -- from URL params</div>
       <div>{JSON.stringify(customerData)} -- from useEffect</div>
       <div>{JSON.stringify(props.trainLogs)} -- from getServerSideProps</div>
