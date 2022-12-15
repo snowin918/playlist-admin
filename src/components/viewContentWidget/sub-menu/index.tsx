@@ -1,6 +1,9 @@
-import { Fragment, useState } from 'react';
+import { Fragment } from 'react';
 import { GameTabMenuModel } from 'pages/view';
 import { Popover, Transition } from '@headlessui/react';
+import { ImDiamonds, ImClubs, ImHeart, ImSpades } from 'react-icons/im';
+import { CardSymbol, FilterCardsModel } from 'models/layout2.models';
+import clsx from 'clsx';
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(' ');
@@ -10,9 +13,14 @@ interface SubMenuComponentProps {
   gameTabMenu: GameTabMenuModel[];
   selectedGameTabMenu: string;
   tabIndex: number;
+  filterCards: FilterCardsModel;
+  isInclude: boolean;
   handleClick: (tabIndex: number) => void;
   handleSelectContent: (key: string) => void;
   openHelpModal: () => void;
+  toggleCardInclude: () => void;
+  selectFilterCard: (field: string, value: CardSymbol | null) => void;
+  allClearFilterCard: () => void;
 }
 
 const SubMenu: React.FC<SubMenuComponentProps> = (
@@ -22,10 +30,60 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
     gameTabMenu,
     selectedGameTabMenu,
     tabIndex,
+    filterCards,
+    isInclude,
     handleClick,
     handleSelectContent,
     openHelpModal,
+    toggleCardInclude,
+    selectFilterCard,
+    allClearFilterCard,
   } = props;
+
+  const renderCardSymbol = (symbol: CardSymbol, active: boolean) => {
+    switch (symbol) {
+      case CardSymbol.Diamond:
+        return (
+          <ImDiamonds
+            className={clsx(
+              active && 'text-diamondColor',
+              !active && 'text-current',
+              'absolute inset-0 m-auto w-[85%] h-[85%]'
+            )}
+          />
+        );
+      case CardSymbol.Club:
+        return (
+          <ImClubs
+            className={clsx(
+              active && 'text-clubColor',
+              !active && 'text-current',
+              'absolute inset-0 m-auto w-[85%] h-[85%]'
+            )}
+          />
+        );
+      case CardSymbol.Heart:
+        return (
+          <ImHeart
+            className={clsx(
+              active && 'text-heartColor',
+              !active && 'text-current',
+              'absolute inset-0 m-auto w-[85%] h-[85%]'
+            )}
+          />
+        );
+      case CardSymbol.Spade:
+        return (
+          <ImSpades
+            className={clsx(
+              active && 'text-spadeColor',
+              !active && 'text-current',
+              'absolute inset-0 m-auto w-[85%] h-[85%]'
+            )}
+          />
+        );
+    }
+  };
 
   const getNextKey = () => {
     const index = gameTabMenu.findIndex(
@@ -159,36 +217,293 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
       {tabIndex < 2 && (
         <div className='hidden lg:flex flex-1 justify-end pl-2'>
           <div className='flex justify-end order-1'>
-            <div className='relative z-[4] uppercase font-medium text-[0.8rem] m-auto mr-0'>
+            <div className='relative z-[4] uppercase font-medium text-[0.8rem] m-auto mr-0 group/filterCard'>
               <div className='relative flex items-center justify-center rounded overflow-hidden cursor-pointer'>
-                <div className='relative bg-customBlack-200 flex items-center justify-center py-0 px-0.5 text-gray-100 min-h-[unset] h-5 w-full overflow-hidden'>
+                <div className="relative bg-customBlack-200 flex items-center justify-center py-0 px-0.5 text-gray-100 min-h-[unset] h-5 w-full overflow-hidden after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
+                  <div className='justify-center w-full min-w-[1.5rem] max-w-[1.5rem] leading-none tracking-[0.5px] p-0 flex items-center relative z-2'>
+                    <i
+                      className={clsx(
+                        !isInclude && 'mdi-heart-outline',
+                        isInclude && 'mdi-heart',
+                        'mdi m-0 text-[1.09rem] w-[0.825rem] h-[0.825rem] relative flex items-center justify-center'
+                      )}
+                    ></i>
+                  </div>
+                </div>
+                <div className="bg-customBlack-200 border border-solid border-[#ffffff20] min-h-[unset] h-5 relative flex items-center justify-center after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
+                  <i className='mdi mdi-menu-down group-hover/filterCard:rotate-180 text-2xl z-2 text-customBlack-900'></i>
+                </div>
+              </div>
+              <div className='z-0 opacity-0 invisible group-hover/filterCard:visible group-hover/filterCard:z-10 group-hover/filterCard:opacity-100 hover:opacity-100 absolute bg-[#242424] rounded-[4px] shadow-menuShadow h-auto max-h-[32rem] min-w-full top-auto right-0 left-auto bottom-auto uppercase font-medium text-[0.8rem]'>
+                <div className='flex flex-col items-center justify-center'>
+                  <div className='my-2'>
+                    <div className='flex m-0 mb-[2px]'>
+                      <div
+                        className={clsx(
+                          filterCards.primaryCard === CardSymbol.Spade &&
+                            'after:opacity-100 after:bg-[hsla(0,0%,100%,0.125)]',
+                          `rounded-full w-8 h-8 relative flex items-center justify-center cursor-pointer shrink-0 after:content-[''] after:absolute after:h-full after:w-full after:rounded-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]`
+                        )}
+                        onClick={() =>
+                          selectFilterCard('primaryCard', CardSymbol.Spade)
+                        }
+                      >
+                        <div className='w-7 h-7 relative'>
+                          {renderCardSymbol(
+                            CardSymbol.Spade,
+                            filterCards.primaryCard === CardSymbol.Spade
+                          )}
+                        </div>
+                      </div>
+                      <div
+                        className={clsx(
+                          filterCards.primaryCard === CardSymbol.Heart &&
+                            'after:opacity-100 after:bg-[hsla(0,0%,100%,0.125)]',
+                          `rounded-full w-8 h-8 relative flex items-center justify-center cursor-pointer shrink-0 after:content-[''] after:absolute after:h-full after:w-full after:rounded-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]`
+                        )}
+                        onClick={() =>
+                          selectFilterCard('primaryCard', CardSymbol.Heart)
+                        }
+                      >
+                        <div className='w-7 h-7 relative'>
+                          {renderCardSymbol(
+                            CardSymbol.Heart,
+                            filterCards.primaryCard === CardSymbol.Heart
+                          )}
+                        </div>
+                      </div>
+                      <div
+                        className={clsx(
+                          filterCards.primaryCard === CardSymbol.Club &&
+                            'after:opacity-100 after:bg-[hsla(0,0%,100%,0.125)]',
+                          `rounded-full w-8 h-8 relative flex items-center justify-center cursor-pointer shrink-0 after:content-[''] after:absolute after:h-full after:w-full after:rounded-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]`
+                        )}
+                        onClick={() =>
+                          selectFilterCard('primaryCard', CardSymbol.Club)
+                        }
+                      >
+                        <div className='w-7 h-7 relative'>
+                          {renderCardSymbol(
+                            CardSymbol.Club,
+                            filterCards.primaryCard === CardSymbol.Club
+                          )}
+                        </div>
+                      </div>
+                      <div
+                        className={clsx(
+                          filterCards.primaryCard === CardSymbol.Diamond &&
+                            'after:opacity-100 after:bg-[hsla(0,0%,100%,0.125)]',
+                          `rounded-full w-8 h-8 relative flex items-center justify-center cursor-pointer shrink-0 after:content-[''] after:absolute after:h-full after:w-full after:rounded-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]`
+                        )}
+                        onClick={() =>
+                          selectFilterCard('primaryCard', CardSymbol.Diamond)
+                        }
+                      >
+                        <div className='w-7 h-7 relative'>
+                          {renderCardSymbol(
+                            CardSymbol.Diamond,
+                            filterCards.primaryCard === CardSymbol.Diamond
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    <div className='flex m-0 mb-[2px]'>
+                      <div
+                        className={clsx(
+                          filterCards.seconaryCard === CardSymbol.Spade &&
+                            'after:opacity-100 after:opacity-100 after:bg-[hsla(0,0%,100%,0.125)]',
+                          `rounded-full w-8 h-8 relative flex items-center justify-center cursor-pointer shrink-0 after:content-[''] after:absolute after:h-full after:w-full after:rounded-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]`
+                        )}
+                        onClick={() =>
+                          selectFilterCard('seconaryCard', CardSymbol.Spade)
+                        }
+                      >
+                        <div className='w-7 h-7 relative'>
+                          {renderCardSymbol(
+                            CardSymbol.Spade,
+                            filterCards.seconaryCard === CardSymbol.Spade
+                          )}
+                        </div>
+                      </div>
+                      <div
+                        className={clsx(
+                          filterCards.seconaryCard === CardSymbol.Heart &&
+                            'after:opacity-100 after:bg-[hsla(0,0%,100%,0.125)]',
+                          `rounded-full w-8 h-8 relative flex items-center justify-center cursor-pointer shrink-0 after:content-[''] after:absolute after:h-full after:w-full after:rounded-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]`
+                        )}
+                        onClick={() =>
+                          selectFilterCard('seconaryCard', CardSymbol.Heart)
+                        }
+                      >
+                        <div className='w-7 h-7 relative'>
+                          {renderCardSymbol(
+                            CardSymbol.Heart,
+                            filterCards.seconaryCard === CardSymbol.Heart
+                          )}
+                        </div>
+                      </div>
+                      <div
+                        className={clsx(
+                          filterCards.seconaryCard === CardSymbol.Club &&
+                            'after:opacity-100 after:bg-[hsla(0,0%,100%,0.125)]',
+                          `rounded-full w-8 h-8 relative flex items-center justify-center cursor-pointer shrink-0 after:content-[''] after:absolute after:h-full after:w-full after:rounded-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]`
+                        )}
+                        onClick={() =>
+                          selectFilterCard('seconaryCard', CardSymbol.Club)
+                        }
+                      >
+                        <div className='w-7 h-7 relative'>
+                          {renderCardSymbol(
+                            CardSymbol.Club,
+                            filterCards.seconaryCard === CardSymbol.Club
+                          )}
+                        </div>
+                      </div>
+                      <div
+                        className={clsx(
+                          filterCards.seconaryCard === CardSymbol.Diamond &&
+                            'after:opacity-100 after:bg-[hsla(0,0%,100%,0.125)]',
+                          `rounded-full w-8 h-8 relative flex items-center justify-center cursor-pointer shrink-0 after:content-[''] after:absolute after:h-full after:w-full after:rounded-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]`
+                        )}
+                        onClick={() =>
+                          selectFilterCard('seconaryCard', CardSymbol.Diamond)
+                        }
+                      >
+                        <div className='w-7 h-7 relative'>
+                          {renderCardSymbol(
+                            CardSymbol.Diamond,
+                            filterCards.seconaryCard === CardSymbol.Diamond
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className='flex w-full'>
+                    <div
+                      className={clsx(
+                        isInclude &&
+                          'border-primary bg-customBlack-300 text-primary',
+                        'p-0 px-2 h-8 min-w-[24px] flex flex-1 shrink-0 items-center justify-center text-[0.8rem] font-medium whitespace-nowrap uppercase cursor-pointer bg-customBlack-500 border-t border-solid border-customBlack-200 hover:bg-customBlack-300'
+                      )}
+                      onClick={toggleCardInclude}
+                    >
+                      Include
+                    </div>
+                    <div
+                      className={clsx(
+                        !isInclude &&
+                          'border-primary bg-customBlack-300 text-primary',
+                        'p-0 px-2 h-8 min-w-[24px] flex flex-1 shrink-0 items-center justify-center text-[0.8rem] font-medium whitespace-nowrap uppercase cursor-pointer bg-customBlack-500 border-t border-solid border-customBlack-200 hover:bg-customBlack-300'
+                      )}
+                      onClick={toggleCardInclude}
+                    >
+                      Exclude
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className='relative z-[4] uppercase font-medium text-[0.8rem] m-auto ml-1 p-0 group/combo'>
+              <div className='relative flex items-center justify-center rounded overflow-hidden cursor-pointer'>
+                <div className="relative bg-customBlack-200 flex items-center justify-center py-0 px-0.5 text-gray-100 min-h-[unset] h-5 w-full overflow-hidden after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
                   <div className='justify-center w-full min-w-[1.5rem] max-w-[1.5rem] leading-none tracking-[0.5px] p-0 flex items-center relative z-2'>
                     <div className='m-0 rounded-[2px] border border-solid w-[0.825rem] h-[0.825rem] relative flex items-center justify-center before:bg-current before:h-1/2 before:w-full before:absolute before:bottom-0'></div>
                   </div>
                 </div>
-                <div className='bg-customBlack-200 border border-solid border-[#ffffff20] min-h-[unset] h-5 relative flex items-center justify-center'>
-                  <i className='mdi mdi-menu-down text-2xl z-2 text-customBlack-900'></i>
+                <div className="bg-customBlack-200 border border-solid border-[#ffffff20] min-h-[unset] h-5 relative flex items-center justify-center after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
+                  <i className='mdi mdi-menu-down group-hover/combo:rotate-180 text-2xl z-2 text-customBlack-900'></i>
                 </div>
               </div>
-            </div>
-            <div className='relative z-[4] uppercase font-medium text-[0.8rem] m-auto ml-1 p-0'>
-              <div className='relative flex items-center justify-center rounded overflow-hidden cursor-pointer'>
-                <div className='relative bg-customBlack-200 flex items-center justify-center py-0 px-0.5 text-gray-100 min-h-[unset] h-5 w-full overflow-hidden'>
-                  <div className='justify-center w-full min-w-[1.5rem] max-w-[1.5rem] leading-none tracking-[0.5px] p-0 flex items-center relative z-2'>
-                    <i className='mdi mdi-heart m-0 text-[1.09rem] w-[0.825rem] h-[0.825rem] relative flex items-center justify-center'></i>
+
+              <div className='z-0 opacity-0 invisible group-hover/combo:visible group-hover/combo:z-10 group-hover/combo:opacity-0 hover:opacity-0 absolute bg-[#242424] rounded-[4px] shadow-menuShadow h-auto max-h-[32rem] min-w-full top-auto right-0 left-auto bottom-auto uppercase font-medium text-[0.8rem] py-2'>
+                <div></div>
+                <div className="relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
+                  <div className='relative w-full min-w-[1.5rem] px-4 leading-none tracking-[0.5px] flex items-center'>
+                    <div></div>
+                    <div className=''>Help</div>
+                  </div>
+                  <div className='relative mr-[8px] text-[0.8rem] uppercase font-medium group/line'>
+                    <div className='h-5'></div>
+                    <div className='z-0 opacity-0 invisible group-hover/line:visible group-hover/line:z-[11] group-hover/line:opacity-100 hover:opacity-100 fixed bg-[#242424] rounded-[4px] shadow-menuShadow h-auto max-h-[32rem] min-w-[4rem] top-auto right-auto left-auto bottom-auto -translate-x-1/2 uppercase font-medium text-[0.8rem] py-2'>
+                      <div className="relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 border-t border-solid border-customBlack-200 after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
+                        <div className='relative w-full min-w-[1.5rem] px-4 leading-none tracking-[0.5px] flex items-center'>
+                          <i className='mdi mdi-view-column mr-2 text-[calc(1.25rem*0.875)]'></i>
+                          Show lines
+                        </div>
+                      </div>
+                      <div className="relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 border-t border-solid border-customBlack-200 after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
+                        <div className='relative w-full min-w-[1.5rem] px-4 leading-none tracking-[0.5px] flex items-center'>
+                          <i className='mdi mdi-view-column mr-2 text-[calc(1.25rem*0.875)]'></i>
+                          Don't show lines
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div className='bg-customBlack-200 border border-solid border-[#ffffff20] min-h-[unset] h-5 relative flex items-center justify-center'>
-                  <i className='mdi mdi-menu-down text-2xl z-2 text-customBlack-900'></i>
+                <div
+                  className="relative flex items-center uppercase min-h-[24px] h-9 w-full text-gray-100 text-[0.8rem] font-medium bg-transparent hover:bg-customBlack-300 border-t border-solid border-customBlack-200 after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]"
+                  onClick={() => openHelpModal()}
+                >
+                  <div className='relative w-full min-w-[1.5rem] px-4 leading-none tracking-[0.5px] flex items-center'>
+                    <i className='mdi mdi-help-circle-outline mr-2 text-sm'></i>
+                    Help
+                  </div>
                 </div>
               </div>
             </div>
           </div>
           <div className='max-w-[48vw] w-full min-w-0 px-1 order-2'>
             <div className='h-6 relative flex-1 flex items-center ml-auto mt-[4px]'>
-              <div className="before:content-[''] before:absolute before:h-[3px] before:w-[1rem] before:z-[4] before:-top-[1px] before:bottom-auto before:-right-[1px] before:left-auto relative flex min-w-0 my-0 mr-[2px] ml-auto">
-                <div className='overflow-x-auto relative max-w-full w-auto flex items-center gap-[2px] h-full py-0 px-2'></div>
-              </div>
+              {!!filterCards.primaryCard || !!filterCards.seconaryCard ? (
+                <>
+                  <div className='relative flex min-w-0 my-0 mr-[2px] ml-auto'>
+                    <div className='relative max-w-full w-auto flex items-center gap-[2px] h-full py-0 px-2'>
+                      {filterCards.primaryCard && (
+                        <div
+                          className="relative text-[0.8rem] leading-[1px] uppercase whitespace-nowrap z-2 bg-customBlack-200 font-medium flex shrink-0 items-center justify-center cursor-pointer rounded-[99px] py-0 px-[0.75em] h-[2em] w-auto text-gray-100 before:content-[''] before:absolute before:top-0 before:left-0 before:rounded-[99px] before:h-full before:w-full before:-z-1 before:opacity-0 hover:before:opacity-100 hover:before:bg-[rgba(255,255,255,0.125)]"
+                          onClick={() =>
+                            selectFilterCard(
+                              'primaryCard',
+                              filterCards.primaryCard
+                            )
+                          }
+                        >
+                          <div className='w-6 h-6 relative'>
+                            {renderCardSymbol(filterCards.primaryCard, true)}
+                          </div>
+                          <i className="mdi mdi-close p-[4px] ml-[4px] text-base leading-none lin relative flex items-center justify-center shrink-0 after:content-[''] after:absolute after:h-full after:w-full after:rounded-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]"></i>
+                        </div>
+                      )}
+                      {filterCards.seconaryCard && (
+                        <div
+                          className="relative text-[0.8rem] leading-[1px] uppercase whitespace-nowrap z-2 bg-customBlack-200 font-medium flex shrink-0 items-center justify-center cursor-pointer rounded-[99px] py-0 px-[0.75em] h-[2em] w-auto text-gray-100 before:content-[''] before:absolute before:top-0 before:left-0 before:rounded-[99px] before:h-full before:w-full before:-z-1 before:opacity-0 hover:before:opacity-100 hover:before:bg-[rgba(255,255,255,0.125)]"
+                          onClick={() =>
+                            selectFilterCard(
+                              'seconaryCard',
+                              filterCards.seconaryCard
+                            )
+                          }
+                        >
+                          <div className='w-6 h-6 relative'>
+                            {renderCardSymbol(filterCards.seconaryCard, true)}
+                          </div>
+                          <i className="mdi mdi-close p-[4px] ml-[4px] text-base leading-none lin relative flex items-center justify-center shrink-0 after:content-[''] after:absolute after:h-full after:w-full after:rounded-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]"></i>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div
+                    className="relative text-[0.8rem] leading-[1px] tracking-[0.08em] uppercase whitespace-nowrap z-2 bg-customBlack-100 font-medium flex shrink-0 items-center justify-center cursor-pointer border border-solid border-[rgba(255,255,255,0.25)] rounded-[99px] py-0 px-[0.75em] h-[2em] w-auto text-gray-100 before:content-[''] before:absolute before:top-0 before:left-0 before:rounded-[99px] before:h-full before:w-full before:-z-1 before:opacity-0 hover:before:opacity-100 hover:before:bg-[rgba(255,255,255,0.125)]"
+                    onClick={allClearFilterCard}
+                  >
+                    Clear
+                  </div>
+                </>
+              ) : (
+                <div className="before:content-[''] before:absolute before:h-[3px] before:w-[1rem] before:z-[4] before:-top-[1px] before:bottom-auto before:-right-[1px] before:left-auto relative flex min-w-0 my-0 mr-[2px] ml-auto">
+                  <div className='overflow-x-auto relative max-w-full w-auto flex items-center gap-[2px] h-full py-0 px-2'></div>
+                </div>
+              )}
             </div>
           </div>
         </div>

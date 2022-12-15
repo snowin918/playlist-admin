@@ -86,3 +86,8 @@ export interface RangeModel {
   win: PercentageModel;
   lose: PercentageModel;
 }
+
+export interface FilterCardsModel {
+  primaryCard: CardSymbol;
+  seconaryCard: CardSymbol;
+}

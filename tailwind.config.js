@@ -72,6 +72,7 @@ module.exports = {
         diamondColor: '#448aff',
         clubColor: '#66bb6a',
         heartColor: '#ef5350',
+        spadeColor: '#bdbdbd',
         checkColor: '#5ab966',
         bet1Color: '#f03c3c',
         bet2Color: '#ca3232',

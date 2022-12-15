@@ -89,8 +89,7 @@ const RangeContentWidget: React.FC = () => {
                               {item.win.value !== null ? item.win.value : 'N/A'}
                             </div>
                             <div className='relative flex items-center justify-center z-1 text-xs font-bold text-customBlack-900 w-full max-w-[10rem] uppercase'>
-                              {' '}
-                              {item.key}{' '}
+                              {item.key}
                             </div>
                             <div
                               className={classNames(
@@ -191,8 +190,7 @@ const RangeContentWidget: React.FC = () => {
                             {item.win.value !== null ? item.win.value : 'N/A'}
                           </div>
                           <div className='relative flex items-center justify-center z-1 text-xs font-bold text-customBlack-900 w-full max-w-[10rem] uppercase'>
-                            {' '}
-                            {item.key}{' '}
+                            {item.key}
                           </div>
                           <div
                             className={classNames(

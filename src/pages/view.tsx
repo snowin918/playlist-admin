@@ -5,6 +5,7 @@ import ReportsContentWidget from 'components/viewContentWidget/reportsContentWid
 import BreakdownContentWidget from 'components/viewContentWidget/breakdownContentWidget';
 import RangeContentWidget from 'components/viewContentWidget/rangeContentWidget';
 import AllStudyRangeContentWidget from 'components/viewContentWidget/allStudyRangeContentWidget';
+import { CardSymbol, FilterCardsModel } from 'models/layout2.models';
 
 export interface GameTabMenuModel {
   name: string;
@@ -16,6 +17,8 @@ interface ViewPageState {
   selectedTabIndex: number;
   selectedGameTabMenu: string;
   isOpenHelp: boolean;
+  filterCards: FilterCardsModel;
+  isInclude: boolean;
 }
 
 const Index: React.FC = () => {
@@ -33,6 +36,11 @@ const Index: React.FC = () => {
     selectedTabIndex: 0,
     selectedGameTabMenu: 'strategy_ev',
     isOpenHelp: false,
+    filterCards: {
+      primaryCard: null,
+      seconaryCard: null,
+    },
+    isInclude: true,
   } as ViewPageState);
 
   const handleTabClick = (tabIndex: number) => {
@@ -55,6 +63,31 @@ const Index: React.FC = () => {
     setState((state) => ({
       ...state,
       isOpenHelp: true,
+    }));
+  };
+
+  const handleToggleCardInclude = () => {
+    setState((state) => ({
+      ...state,
+      isInclude: !state.isInclude,
+    }));
+  };
+
+  const handleSelectFilterCard = (field: string, value: CardSymbol) => {
+    state.filterCards[field] =
+      state.filterCards[field] !== value ? value : null;
+    setState((state) => ({
+      ...state,
+    }));
+  };
+
+  const handleClearFilterCard = () => {
+    setState((state) => ({
+      ...state,
+      filterCards: {
+        primaryCard: null,
+        seconaryCard: null,
+      },
     }));
   };
 
@@ -92,9 +125,14 @@ const Index: React.FC = () => {
         gameTabMenu={state.gameTabMenu}
         selectedGameTabMenu={state.selectedGameTabMenu}
         tabIndex={state.selectedTabIndex}
+        filterCards={state.filterCards}
+        isInclude={state.isInclude}
         handleClick={handleTabClick}
         handleSelectContent={handleGameContentClick}
         openHelpModal={handleOpenHelp}
+        toggleCardInclude={handleToggleCardInclude}
+        selectFilterCard={handleSelectFilterCard}
+        allClearFilterCard={handleClearFilterCard}
       />
       {renderContent()}
     </>
