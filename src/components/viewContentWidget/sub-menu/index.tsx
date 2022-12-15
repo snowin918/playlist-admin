@@ -513,7 +513,13 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
                     <div className='min-h-[unset] h-5 relative flex items-center justify-center rounded-[4px] overflow-hidden uppercase font-medium text-[0.8rem]'>
                       <div className="px-0.5 flex items-center justify-center text-gray-100 min-h-[unset] h-5 w-full relative bg-customBlack-300 after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
                         <div className='relative w-full min-w-[1.5rem] p-0 leading-none tracking-[0.5px] flex items-center justify-center z-2'>
-                          <i className='mdi mdi-square m-0 text-[calc(1.25rem*0.875)] w-[0.825rem] h-[0.825rem] relative flex items-center justify-center'></i>
+                          <i
+                            className={clsx(
+                              handComboStyles.showLine && 'mdi-view-column',
+                              !handComboStyles.showLine && 'mdi-square',
+                              'mdi m-0 text-[calc(1.25rem*0.875)] w-[0.825rem] h-[0.825rem] relative flex items-center justify-center'
+                            )}
+                          ></i>
                         </div>
                       </div>
                       <div className="bg-customBlack-300 border-l border-solid border-[#ffffff20] min-h-[unset] h-5 relative flex items-center justify-center after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
