@@ -151,16 +151,28 @@ export const getServerSideProps = async (ctx) => {
         },
       };
     } else {
-      const payload = { headers: { Authorization: token } };
-      const url = `${baseUrl}/api/account`;
-      const responseUser = await axios.get(url, payload);
-      const user = responseUser.data;
-      const logUrl = `${baseUrl}/api/trainLogs`;
-      const result = await axios.get(logUrl, payload);
+      try {
+        const payload = { headers: { Authorization: token } };
+        const url = `${baseUrl}/api/account`;
+        const responseUser = await axios.get(url, payload);
+        const user = responseUser.data;
+        const logUrl = `${baseUrl}/api/trainLogs`;
+        const result = await axios.get(logUrl, payload);
 
-      return {
-        props: { trainLogs: result.data, queries: ctx.query, user: user },
-      };
+        return {
+          props: { trainLogs: result.data, queries: ctx.query, user: user },
+        };
+      } catch {
+        cookie.remove('token');
+        console.log('destroyed token');
+
+        return {
+          redirect: {
+            destination: '/login?redirect=testPage',
+            permanent: false,
+          },
+        };
+      }
     }
   }
 };
