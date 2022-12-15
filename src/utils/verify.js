@@ -26,8 +26,9 @@ export async function verifyToken(req) {
   //console.log(iat >= Math.floor(user.lastLoggedIn / 1000) - 1);
 
   // Within 1 offset Range
-  //if (user && iat >= Math.floor(user.lastLoggedIn / 1000) - 1) { //add back in for Prod
-  if (user) {
+  if (user && iat >= Math.floor(user.lastLoggedIn / 1000) - 1) {
+    //add back in for Prod
+    //if (user) {
     return user;
   } else if (isAdmin) {
     return user;
