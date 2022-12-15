@@ -392,7 +392,7 @@ const Train: NextPage<Props> = (props) => {
   }, [touchId]);
 
   return (
-    <div className='h-full w-full lg:w-1/3 lg:mx-auto wow animate__animated animate__fadeIn flex flex-col items-start justify-center w-full bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white'>
+    <div className='h-full w-full lg:w-1/3 lg:mx-auto wow animate__animated animate__fadeIn flex flex-col items-start justify-center bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white'>
       <div className='h-full w-full '>
         {/* <button
           onClick={() => startTraining(true)}
@@ -421,7 +421,7 @@ const Train: NextPage<Props> = (props) => {
                 {/* {('0' + (100 - ((time / 10) % 10))).slice(-2)} */}
               </div>
             </div>
-            <div className='text-center flex text-sm flex'></div>
+            <div className='text-center flex text-sm'></div>
             <div className='text-center text-sm flex w-full'>{logCount}</div>
             <div className='text-center text-sm flex w-full'>
               Correct: {correctCount}
