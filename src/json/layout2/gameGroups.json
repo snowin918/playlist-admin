@@ -3,7 +3,7 @@
     "id": 1,
     "title": "Cash",
     "prefix": "cash",
-    "active": true,
+    "active": false,
     "events": [
       {
         "title": "EP",
