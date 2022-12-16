@@ -30,6 +30,7 @@ interface PokerState {
     range: string;
     action: string;
   };
+  street: string;
 }
 
 // Define the initial state using that type
@@ -55,13 +56,14 @@ const initialState: PokerState = {
   layoutViews: {
     collapsedTimeline: false,
   },
-  node: 'preflop',
+  node: '',
   pot: 0,
   EP: {
     stack: 100,
     range: 'AA',
     action: '',
   },
+  street: 'preflop',
 };
 
 export const pokerSlice = createSlice({

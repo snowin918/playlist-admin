@@ -20,7 +20,7 @@ const EventCards: React.FC<EventCardProps> = (props: EventCardProps) => {
                 ? 'animate-border from-teal-500 via-purple-500 to-pink-500 bg-[length:400%_400%] p-0.5 transition bg-gradient-to-r'
                 : 'border-transparent border-2 border-solid hover:border-primary'
             }
-            h-[2.5em] min-w-[5em] group overflow-hidden rounded shrink-0  bg-clip-padding flex cursor-pointer`}
+            h-[2.5em] min-w-[5em] group overflow-hidden rounded-md shrink-0  bg-clip-padding flex cursor-pointer`}
             onClick={() => handleDetail(true)}
           >
             <div
@@ -30,12 +30,12 @@ const EventCards: React.FC<EventCardProps> = (props: EventCardProps) => {
                   ? 'bg-white dark:bg-gray-800'
                   : 'bg-white dark:bg-customBlack-100'
               }
-              w-full h-full flex flex-row dark:group-hover:bg-gray-800`}
+              w-full h-full flex flex-row dark:group-hover:bg-gray-800 rounded-md`}
             >
               <div
                 className={`
                 ${item.active ? 'text-primary' : 'dark:text-customBlack-900'}
-                px-[0.5em] py-0 h-full underline flex items-center text-[1em] font-bold uppercase group-hover:text-primary`}
+                px-[0.5em] py-0 h-full flex items-center text-[1em] font-bold uppercase group-hover:text-primary rtpFont`}
               >
                 {' '}
                 {item.title}{' '}
@@ -84,7 +84,7 @@ const EventCards: React.FC<EventCardProps> = (props: EventCardProps) => {
                 ? 'h-[2.5em] min-w-[5em]'
                 : 'lg:h-[9.25em] lg:min-w-[7.625em]'
             }
-            group overflow-hidden rounded shrink-0  bg-clip-padding flex cursor-pointer`}
+            group overflow-hidden rounded-md shrink-0  bg-clip-padding flex cursor-pointer`}
             onClick={() => collapseStatus && handleDetail(true)}
           >
             <div
@@ -95,7 +95,7 @@ const EventCards: React.FC<EventCardProps> = (props: EventCardProps) => {
                   : 'bg-white dark:bg-customBlack-100'
               }
               ${collapseStatus ? 'flex-row' : 'flex-row lg:flex-col'}
-              w-full h-full flex dark:group-hover:bg-gray-800`}
+              rounded-md w-full h-full flex dark:group-hover:bg-gray-800`}
             >
               <div
                 className={`
@@ -105,7 +105,7 @@ const EventCards: React.FC<EventCardProps> = (props: EventCardProps) => {
                     ? 'px-[0.5em] py-0 h-full'
                     : 'px-[0.5em] py-0 h-full lg:h-auto lg:px-[0.8em] lg:pt-[0.25em] lg:pb-0'
                 }
-                underline flex items-center text-[1em] font-bold uppercase group-hover:text-primary`}
+                flex items-center text-[1em] font-bold uppercase group-hover:text-primary rtpFont`}
               >
                 {' '}
                 {item.title}{' '}
@@ -128,14 +128,14 @@ const EventCards: React.FC<EventCardProps> = (props: EventCardProps) => {
                   item.actions.map((action, i) => (
                     <div
                       key={`${item.title}-${action.text}-${i}`}
-                      className='leading-[1.125em] h-[1.125em] hidden lg:flex items-center hover:bg-gray-200 dark:hover:bg-customBlack-300'
+                      className='leading-[1.125em] h-[1.125em] hidden lg:flex items-center hover:text-white hover:dark:text-inherit hover:bg-gradient-to-r hover:bg-opacity-30 from-blue-500 to-purple-500'
                     >
                       <div
                         className={`
                       ${
                         item.active
-                          ? 'text-black dark:text-gray-100'
-                          : 'text-black dark:text-customBlack-900'
+                          ? 'text-black hover:text-white dark:text-gray-100'
+                          : 'text-black hover:text-white dark:text-customBlack-900'
                       }
                       py-0 px-[0.8em] text-[1em] w-full flex items-center whitespace-nowrap uppercase dark:group-hover:text-gray-100`}
                       >

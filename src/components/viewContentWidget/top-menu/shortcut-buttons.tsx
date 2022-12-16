@@ -116,7 +116,7 @@ const ShortcutButtons: React.FC<ShortcutButtonComponentProps> = (
         {items.map((item, i) => (
           <div
             key={`${item.title}-${i}`}
-            className='relative py-0 px-2 h-9 text-gray-100 bg-gray-500 dark:bg-customBlack-200 hover:bg-primary rounded-[4px] cursor-pointer flex items-center group '
+            className='relative py-0 px-2 h-9 text-gray-100 bg-gray-500 dark:bg-customBlack-200 hover:bg-primary rounded-md cursor-pointer flex items-center group '
           >
             {item.icon}
             <div className='z-0 opacity-0 hidden group-hover:z-3 group-hover:opacity-100 group-hover:block absolute translate-x-9 whitespace-nowrap rounded font-normal text-sm py-1 px-3 bg-customBlack-300'>

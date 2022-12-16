@@ -318,7 +318,7 @@ const TopMenu: React.FC = () => {
                                     ? 'text-primary'
                                     : 'dark:text-customBlack-900'
                                 }
-                                h-auto px-[0.8em] pt-[0.25em] pb-0 underline flex items-center text-[1em] font-bold uppercase group-hover:text-primary`}
+                                h-auto px-[0.8em] pt-[0.25em] pb-0 underline flex items-center text-[1em] font-bold uppercase group-hover:text-primary rtpFont`}
                                 >
                                   {' '}
                                   {item.title}{' '}

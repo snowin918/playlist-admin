@@ -116,7 +116,7 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
               : 'before:bg-customBlack-200',
             `before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-[3px] before:w-full before:z-3 hover:before:bg-primary`,
             'hover:bg-customBlack-500 relative min-w-[14rem]',
-            'text-base text-gray-100 uppercase h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-[4px]'
+            'text-base text-gray-100 uppercase h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-md'
           )}
         >
           <div
@@ -191,7 +191,7 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
               : 'before:bg-customBlack-200',
             `before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-[3px] before:w-full before:z-3 hover:before:bg-primary`,
             'hover:bg-customBlack-500 relative',
-            'rtpFont text-base text-gray-100 uppercase px-4 lg:px-8 py-0 h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-[4px]'
+            'rtpFont text-base text-gray-100 uppercase px-4 lg:px-8 py-0 h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-md'
           )}
           onClick={() => handleClick(1)}
         >
@@ -204,11 +204,11 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
               : 'before:bg-customBlack-200',
             `before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-[3px] before:w-full before:z-3 hover:before:bg-primary`,
             'rtpFont hover:bg-customBlack-500 relative',
-            'rtpFont text-base text-gray-100 uppercase px-4 lg:px-8 py-0 h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-[4px]'
+            'rtpFont text-base text-gray-100 uppercase px-4 lg:px-8 py-0 h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-md'
           )}
           onClick={() => handleClick(2)}
         >
-          breakdown
+          categories
         </div>
         <div
           className={classNames(
@@ -217,7 +217,7 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
               : 'before:bg-customBlack-200',
             `before:content-[''] before:absolute before:bottom-0 before:left-0 before:h-[3px] before:w-full before:z-3 hover:before:bg-primary`,
             'hover:bg-customBlack-500 relative',
-            'rtpFont text-base text-gray-100 uppercase px-4 lg:px-8 py-0 h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-[4px]'
+            'rtpFont text-base text-gray-100 uppercase px-4 lg:px-8 py-0 h-8 shrink-0 cursor-pointer font-medium flex items-center justify-center whitespace-nowrap tracking-[1px] rounded-md'
           )}
           onClick={() => handleClick(3)}
         >
@@ -244,7 +244,7 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
                   <i className='mdi mdi-menu-down group-hover/filterCard:rotate-180 text-2xl z-2 text-customBlack-900'></i>
                 </div>
               </div>
-              <div className='z-0 opacity-0 invisible group-hover/filterCard:visible group-hover/filterCard:z-10 group-hover/filterCard:opacity-100 hover:opacity-100 absolute bg-[#242424] rounded-[4px] shadow-menuShadow h-auto max-h-[32rem] min-w-full top-auto right-0 left-auto bottom-auto uppercase font-medium text-[0.8rem]'>
+              <div className='z-0 opacity-0 invisible group-hover/filterCard:visible group-hover/filterCard:z-10 group-hover/filterCard:opacity-100 hover:opacity-100 absolute bg-[#242424] rounded-md shadow-menuShadow h-auto max-h-[32rem] min-w-full top-auto right-0 left-auto bottom-auto uppercase font-medium text-[0.8rem]'>
                 <div className='flex flex-col items-center justify-center'>
                   <div className='my-2'>
                     <div className='flex m-0 mb-[2px]'>
@@ -436,7 +436,7 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
                 </div>
               </div>
 
-              <div className='z-0 opacity-0 invisible group-hover/combo:visible group-hover/combo:z-10 group-hover/combo:opacity-100 hover:opacity-100 absolute bg-[#242424] rounded-[4px] shadow-menuShadow h-auto max-h-[32rem] min-w-full top-auto right-0 left-auto bottom-auto uppercase font-medium text-[0.8rem] py-2'>
+              <div className='z-0 opacity-0 invisible group-hover/combo:visible group-hover/combo:z-10 group-hover/combo:opacity-100 hover:opacity-100 absolute bg-[#242424] rounded-md shadow-menuShadow h-auto max-h-[32rem] min-w-full top-auto right-0 left-auto bottom-auto uppercase font-medium text-[0.8rem] py-2'>
                 <div
                   className={clsx(
                     handComboStyles.height === HandComboHeight.RangeHeight &&
@@ -510,7 +510,7 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
                     Horizontal
                   </div>
                   <div className='relative mr-2 text-[0.8rem] uppercase font-medium group/line'>
-                    <div className='min-h-[unset] h-5 relative flex items-center justify-center rounded-[4px] overflow-hidden uppercase font-medium text-[0.8rem]'>
+                    <div className='min-h-[unset] h-5 relative flex items-center justify-center rounded-md overflow-hidden uppercase font-medium text-[0.8rem]'>
                       <div className="px-0.5 flex items-center justify-center text-gray-100 min-h-[unset] h-5 w-full relative bg-customBlack-300 after:content-[''] after:absolute after:h-full after:w-full after:z-1 after:opacity-0 hover:after:opacity-100 hover:after:bg-[hsla(0,0%,100%,0.125)]">
                         <div className='relative w-full min-w-[1.5rem] p-0 leading-none tracking-[0.5px] flex items-center justify-center z-2'>
                           <i
@@ -526,7 +526,7 @@ const SubMenu: React.FC<SubMenuComponentProps> = (
                         <i className='mdi mdi-menu-down group-hover/combo:rotate-180 text-2xl z-2 text-customBlack-900'></i>
                       </div>
                     </div>
-                    <div className='z-0 opacity-0 invisible group-hover/line:visible group-hover/line:z-[11] group-hover/line:opacity-100 hover:opacity-100 fixed bg-[#242424] rounded-[4px] shadow-menuShadow h-auto max-h-[32rem] min-w-[4rem] top-auto right-auto left-auto bottom-auto -translate-x-1/2 uppercase font-medium text-[0.8rem] py-2'>
+                    <div className='z-0 opacity-0 invisible group-hover/line:visible group-hover/line:z-[11] group-hover/line:opacity-100 hover:opacity-100 fixed bg-[#242424] rounded-md shadow-menuShadow h-auto max-h-[32rem] min-w-[4rem] top-auto right-auto left-auto bottom-auto -translate-x-1/2 uppercase font-medium text-[0.8rem] py-2'>
                       <div
                         className={clsx(
                           handComboStyles.showLine &&
