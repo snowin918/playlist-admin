@@ -3,7 +3,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 // Define a type for the slice state
 interface PokerState {
   game: string;
-  stackDepth: number;
+  bbs: number;
   seatCount: number;
   actionSeat: number;
   previousAction: string;
@@ -31,13 +31,19 @@ interface PokerState {
     action: string;
   };
   street: string;
+  preFlopAction: string;
+  seat1: string;
+  seat2: string;
 }
 
 // Define the initial state using that type
 const initialState: PokerState = {
   game: 'MTT',
-  stackDepth: 30,
+  bbs: 30,
+  preFlopAction: 'rfi',
   seatCount: 8,
+  seat1: 'EP',
+  seat2: 'BB',
   actionSeat: 0,
   previousAction: '0',
   flop: '',

@@ -19,7 +19,7 @@ module.exports = (phase) => {
   const env = {
     MONGO_SRV: (() => {
       if (isDev)
-        return 'mongodb+srv://mmdev:pirate29@cluster0.0xjlw.mongodb.net/test?retryWrites=true&w=majority';
+        return 'mongodb+srv://devrtp:devrtp@rtpdev.nbhviqg.mongodb.net/?retryWrites=true&w=majority';
       if (
         (isProd && process.env.VERCEL_GIT_COMMIT_REF === 'master') ||
         (isProd && process.env.VERCEL_GIT_COMMIT_REF === 'test') ||
