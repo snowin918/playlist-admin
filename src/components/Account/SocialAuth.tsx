@@ -19,13 +19,17 @@ const SocialAuth: NextPage<Props> = (props) => {
   const [success, setSuccess] = React.useState(false);
   const [loginState, setLoginState] = React.useState(false);
 
-  const callGoogle = useGoogleLogin({
+  const callGoogle: any = useGoogleLogin({
     //set loading and disabled to true and hide the button
     onSuccess: async (response) => {
-      //console.log(response);
-
+      setSuccess(true);
       setError('');
       googleResponse(response, props.url);
+    },
+    onError: async (error) => {
+      setLoading(false);
+      console.log(error);
+      return false;
     },
   });
 
@@ -35,10 +39,21 @@ const SocialAuth: NextPage<Props> = (props) => {
     callGoogle();
   }
 
+  //useEffect to detect is window is in focus
+  React.useEffect(() => {
+    window.addEventListener('focus', () => {
+      //if successful login, set loading and disabled to false and show the button
+
+      setLoading(false);
+      setDisabled(false);
+    });
+  }, []);
+
   async function googleResponse(response, url) {
     try {
       setLoading(true);
       setDisabled(true);
+      setSuccess(true);
       setError('');
       const url = `${baseUrl}/api/auth/google`;
       const payload = { access_token: response.access_token };
