@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "title": "MTT",
+    "title": "Cash",
     "prefix": "cash",
     "active": true,
     "events": [
@@ -263,7 +263,7 @@
   },
   {
     "id": 2,
-    "title": "Cash",
+    "title": "MTT",
     "prefix": "mtt",
     "active": true,
     "events": [
@@ -277,7 +277,7 @@
         "active": true
       },
       {
-        "title": "UTG1",
+        "title": "MP",
         "actions": [
           { "text": "Fold" },
           { "text": "Raise", "value": 2.3 },
@@ -286,7 +286,7 @@
         "active": false
       },
       {
-        "title": "LJ",
+        "title": "MP2",
         "actions": [
           { "text": "Fold" },
           { "text": "Raise", "value": 2.3 },
@@ -373,7 +373,7 @@
             "title": "100",
             "subTitle": "bb",
             "description": "",
-            "active": true,
+            "active": false,
             "unlock": false,
             "disabled": false
           },
@@ -421,7 +421,7 @@
             "title": "30",
             "subTitle": "bb",
             "description": "",
-            "active": false,
+            "active": true,
             "unlock": false,
             "disabled": false
           },
