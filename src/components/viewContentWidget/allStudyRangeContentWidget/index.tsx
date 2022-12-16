@@ -172,11 +172,11 @@ const AllStudyRangeContentWidget: React.FC<AllStudyRangeContentWidgetProps> = (
     }
   };
 
-  let bbs = 40;
+  let bbs = '40c';
   let heroSeat = 'HJ';
   let villainSeat = 'BB';
   let flop = '8s8h5d';
-  let node = 'r:0:c';
+  let node = 'r:0:c:b15';
 
   return (
     <div className='min-h-0 relative flex flex-col flex-1 z-1'>
