@@ -10,16 +10,6 @@ module.exports = {
     opacity: ({ after }) => after(['disabled']),
   },
   theme: {
-    ripple: {
-      colors: {
-        current: 'currentColor',
-        green: colors.emerald,
-        yellow: colors.amber,
-        purple: colors.violet,
-        gray: colors.neutral,
-        blule: colors.blue,
-      },
-    },
     screens: {
       xs: '540px',
       sm: '640px',
@@ -123,7 +113,6 @@ module.exports = {
     },
   },
   plugins: [
-    require('tailwindcss-ripple'),
     require('@tailwindcss/forms')({
       strategy: 'class',
     }),
