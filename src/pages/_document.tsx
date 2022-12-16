@@ -104,12 +104,6 @@ class MyDocument extends Document {
           <link
             rel='icon'
             type='image/png'
-            sizes='192x192'
-            href='/static/favicon/android-icon-192x192.png'
-          />
-          <link
-            rel='icon'
-            type='image/png'
             sizes='32x32'
             href='/static/favicon/favicon-32x32.png'
           />

@@ -66,26 +66,16 @@ const TestPage: NextPage<Props> = (props) => {
     fetchData();
     //update redux state to match the URL param for background
     const url = new URL(window.location.href);
-    const background = url.searchParams.get('background');
-    if (background) {
+    //loop through the URL params and update the redux state for each one
+    for (let param of url.searchParams) {
+      //set the redux state for each param no just background
       dispatch(
-        setConfig({
-          background: background,
+        setPoker({
+          [param[0]]: param[1],
         })
       );
     }
   }, []);
-
-  useEffect(() => {
-    const url = new URL(window.location.href);
-    const background = config.background;
-    if (url.searchParams.get('background')) {
-      url.searchParams.set('background', background);
-    } else {
-      url.searchParams.append('background', background);
-    }
-    window.history.replaceState({}, '', url);
-  }, [config.background]);
 
   return (
     <>
@@ -101,6 +91,15 @@ const TestPage: NextPage<Props> = (props) => {
       <button
         className='w-10 h-10 rounded-full bg-black dark:bg-white hover:bg-gray-200 hover:text-white'
         onClick={() => {
+          //add url query param for game to equal cash
+          const url = new URL(window.location.href);
+          if (url.searchParams.get('game')) {
+            url.searchParams.set('game', 'Cash');
+          } else {
+            url.searchParams.append('game', 'Cash');
+          }
+          window.history.replaceState({}, '', url);
+          //update redux state to match the URL param for game
           dispatch(
             setPoker({
               game: 'Cash',
