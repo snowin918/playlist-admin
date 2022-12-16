@@ -4,7 +4,7 @@ import Widget1 from 'components/dashboard/widget-1';
 import { Label } from 'components/forms/label';
 import { Hint } from 'components/forms/hint';
 import { InputWrapper } from 'components/forms/input-wrapper';
-import { parseCookies } from 'nookies';
+import { parseCookies, destroyCookie } from 'nookies';
 import { Select } from 'components/forms/select';
 import cookie from 'js-cookie';
 import expiredJwtCheck from 'utils/decode';
@@ -173,7 +173,6 @@ function dashboard() {
                       : 'border-transparent cursor-not-allowed opacity-50',
                     'whitespace-nowrap pb-4 px-1 border-b-2 text-sm'
                   )}
-                  disabled={!tab.current}
                   aria-current={tab.current ? 'page' : undefined}
                 >
                   {tab.name}
@@ -267,7 +266,6 @@ export const getServerSideProps = async (ctx) => {
       };
     }
   } else {
-    //TODO this doesnt work
     if (expiredJwtCheck(token)) {
       cookie.remove('token');
       return {
@@ -277,20 +275,31 @@ export const getServerSideProps = async (ctx) => {
         },
       };
     } else {
-      console.log('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$');
-      const payload = { headers: { Authorization: token } };
-      const url = `${baseUrl}/api/account`;
-      const responseUser = await axios.get(url, payload);
-      const user = responseUser.data;
-      const logUrl = `${baseUrl}/api/trainLogs`;
+      try {
+        const payload = { headers: { Authorization: token } };
+        const url = `${baseUrl}/api/account`;
+        const responseUser = await axios.get(url, payload);
+        const user = responseUser.data;
+        const logUrl = `${baseUrl}/api/trainLogs`;
 
-      const result = await axios.get(logUrl, payload);
+        const result = await axios.get(logUrl, payload);
 
-      console.log(ctx.query);
+        console.log(ctx.query);
 
-      return {
-        props: { trainLogs: result.data, queries: ctx.query, user: user },
-      };
+        return {
+          props: { trainLogs: result.data, queries: ctx.query, user: user },
+        };
+      } catch (error) {
+        console.log(error);
+        destroyCookie(ctx, 'token');
+        console.log('destroyed token');
+        return {
+          redirect: {
+            destination: '/login?redirect=dashboard',
+            permanent: false,
+          },
+        };
+      }
     }
   }
 };

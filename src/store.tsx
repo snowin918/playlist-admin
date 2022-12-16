@@ -14,6 +14,10 @@ const store = configureStore({
     navigation: navigationReducer,
     poker: pokerReducer,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }),
 });
 
 export type AppState = ReturnType<typeof store.getState>;
