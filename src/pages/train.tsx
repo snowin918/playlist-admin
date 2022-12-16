@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import TouchPad from 'components/Train/touchpad';
 import clsx from 'clsx';
-import { parseCookies } from 'nookies';
+import { parseCookies, destroyCookie } from 'nookies';
 import { NextPage } from 'next';
 import axios from 'axios';
 import Router from 'next/router';
@@ -505,14 +505,26 @@ export const getServerSideProps = async (ctx) => {
         },
       };
     } else {
-      const payload = { headers: { Authorization: token } };
-      const url = `${baseUrl}/api/account`;
-      const responseUser = await axios.get(url, payload);
-      const user = responseUser.data;
-      console.log('user', user);
-      return {
-        props: { queries: ctx.query, user: user },
-      };
+      try {
+        const payload = { headers: { Authorization: token } };
+        const url = `${baseUrl}/api/account`;
+        const responseUser = await axios.get(url, payload);
+        const user = responseUser.data;
+        console.log('user', user);
+        return {
+          props: { queries: ctx.query, user: user },
+        };
+      } catch (error) {
+        console.log(error);
+        destroyCookie(ctx, 'token');
+        console.log('destroyed token');
+        return {
+          redirect: {
+            destination: '/login?redirect=train',
+            permanent: false,
+          },
+        };
+      }
     }
   }
 };

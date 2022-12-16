@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import baseUrl from 'utils/baseUrl';
-import { parseCookies } from 'nookies';
+import { parseCookies, destroyCookie } from 'nookies';
 import cookie from 'js-cookie';
 import { NextPage } from 'next';
 import { setConfig } from 'slices/config';
@@ -41,7 +41,7 @@ const TestPage: NextPage<Props> = (props) => {
     const fetchData = async () => {
       const logUrl = `${baseUrl}/api/customer`;
       const token = cookie.get('token');
-      console.log(token);
+      //console.log(token);
       const payload = {
         headers: { Authorization: token },
       };
@@ -162,10 +162,10 @@ export const getServerSideProps = async (ctx) => {
         return {
           props: { trainLogs: result.data, queries: ctx.query, user: user },
         };
-      } catch {
-        cookie.remove('token');
+      } catch (error) {
+        console.log(error);
+        destroyCookie(ctx, 'token');
         console.log('destroyed token');
-
         return {
           redirect: {
             destination: '/login?redirect=testPage',
