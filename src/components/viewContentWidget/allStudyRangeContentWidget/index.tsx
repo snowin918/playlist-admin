@@ -172,71 +172,10 @@ const AllStudyRangeContentWidget: React.FC<AllStudyRangeContentWidgetProps> = (
     }
   };
 
-  let bbs = '40c';
-  let heroSeat = 'HJ';
-  let villainSeat = 'BB';
-  let flop = '8s8h5d';
-  let node = 'r:0:c:b15';
-
   return (
     <div className='min-h-0 relative flex flex-col flex-1 z-1'>
       <div className='flex flex-1 min-h-0'>
-        <div className='relative min-w-[42%] w-full hidden lg:flex flex-1 flex-col z-2'>
-          <div>
-            <label>
-              BBs:
-              <input
-                className='text-white dark:text-black'
-                type='text'
-                name='bbs'
-                value={bbs}
-              />
-            </label>
-            <br />
-            <label>
-              Hero Seat:
-              <input
-                className='text-white dark:text-black'
-                type='text'
-                name='heroSeat'
-                value={heroSeat}
-              />
-            </label>
-            <br />
-            <label>
-              Villain Seat:
-              <input
-                className='text-white dark:text-black'
-                type='text'
-                name='villainSeat'
-                value={villainSeat}
-              />
-            </label>
-            <br />
-            <label>
-              Flop:
-              <input
-                className='text-white dark:text-black'
-                type='text'
-                name='flop'
-                value={flop}
-              />
-            </label>
-            <br />
-            <label>
-              Node:
-              <input
-                className='text-white dark:text-black'
-                type='text'
-                name='node'
-                value={node}
-              />
-            </label>
-            <button>
-              <span>Submit</span>
-            </button>
-          </div>
-        </div>
+        <div className='relative min-w-[42%] w-full hidden lg:flex flex-1 flex-col z-2'></div>
         <div className='relative lg:min-w-[58%] flex flex-1 flex-col z-1'>
           {renderBlurContent()}
           <div className='grid flex-1 relative max-w-screen gap-2 bg-transparent overflow-x-hidden overflow-y-auto '>
