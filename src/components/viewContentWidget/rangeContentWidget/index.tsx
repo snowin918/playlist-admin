@@ -33,7 +33,7 @@ const RangeContentWidget: React.FC = () => {
                 <div className='flex flex-row-reverse'>
                   <div className='mx-1 whitespace-nowrap font-bold text-customBlack-900'>
                     <i className='mdi mdi-crown mr-1'></i>
-                    UTG
+                    EP
                   </div>
                 </div>
                 <div className='flex flex-row-reverse'>

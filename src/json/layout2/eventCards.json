@@ -1,6 +1,6 @@
 [
   {
-    "title": "UTG",
+    "title": "EP",
     "actions": [
       { "text": "Fold" },
       { "text": "Raise", "value": 2 },

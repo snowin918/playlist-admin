@@ -6,7 +6,7 @@
     "active": true,
     "events": [
       {
-        "title": "UTG",
+        "title": "EP",
         "actions": [
           { "text": "Fold" },
           { "text": "Raise", "value": 2 },
@@ -268,7 +268,7 @@
     "active": true,
     "events": [
       {
-        "title": "UTG",
+        "title": "EP",
         "actions": [
           { "text": "Fold" },
           { "text": "Raise", "value": 2.3 },
