@@ -70,8 +70,8 @@ const initialState: NavigationState[] = [
             items: [],
           },
           {
-            url: '/landingPage',
-            title: 'Landing Page',
+            url: '/dashboard',
+            title: 'Dashboard',
             items: [],
           },
           {
