@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 const LandingPage: React.FC = () => {
   return (
-    <div className='text-center max-w-6xl w-full px-4 gap-6 grid grid-rows-3 grid-cols-3 grid-auto-flow-col mx-auto my-auto'>
+    <div className='text-center max-w-6xl w-full px-4 gap-6 grid grid-rows-3 md:grid-cols-3 grid-auto-flow-col mx-auto my-auto'>
       <Link href='/view'>
         <a href='/view'>
           <div className='rtpFont cursor-pointer transition-all duration-200 ease-in-out transform hover:-translate-y-1 hover:scale-105 animate animate__animated animate__fadeIn p-6 bg-white border border-gray-200 rounded-lg shadow-md hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700'>
