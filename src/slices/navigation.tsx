@@ -16,10 +16,10 @@ import {
   FiHome,
   FiPlay,
 } from 'react-icons/fi';
-import { TbSwords } from 'react-icons/tb';
+import { TbSwords, TbDatabase } from 'react-icons/tb';
 
 export type NavigationState = {
-  title: string;
+  title?: string;
   url?: string | undefined;
   items: NavigationState[];
   icon?: React.ReactNode;
@@ -31,18 +31,18 @@ export type NavigationState = {
 
 const initialState: NavigationState[] = [
   {
-    title: 'Applications',
+    title: 'Quick Links',
     items: [
       {
-        url: '/testPage',
-        icon: <TbSwords size={20} />,
-        title: 'Train',
+        url: '/view?showQuickStart=true',
+        icon: <TbDatabase size={20} />,
+        title: 'GTO Database',
         items: [],
       },
       {
         url: '/',
         icon: <FiActivity size={20} />,
-        title: 'Apps',
+        title: 'Sample Pages',
         items: [
           {
             url: '/social-feed',
@@ -86,84 +86,84 @@ const initialState: NavigationState[] = [
           },
         ],
       },
-      {
-        url: '/',
-        icon: <FiList size={20} />,
-        title: 'Menu levels',
-        items: Array.from(Array(4).keys()).map((i) => {
-          return {
-            url: '/',
-            title: `Level 1-${i + 1}`,
-            items: Array.from(Array(4).keys()).map((j) => {
-              return {
-                url: '/',
-                title: `Level 2-${j + 1}`,
-                items: Array.from(Array(4).keys()).map((k) => {
-                  return {
-                    url: '/',
-                    title: `Level 3-${k + 1}`,
-                    items: Array.from(Array(4).keys()).map((l) => {
-                      return {
-                        url: '/',
-                        title: `Level 4-${l + 1}`,
-                        items: [],
-                      };
-                    }),
-                  };
-                }),
-              };
-            }),
-          };
-        }),
-      },
-      {
-        url: '/',
-        icon: <FiStar size={20} />,
-        title: 'Demos',
-        badge: {
-          color: 'bg-indigo-500 text-white',
-          text: 6,
-        },
-        items: [
-          {
-            url: '/demo-1',
-            title: 'Light background',
-            items: [],
-          },
-          {
-            url: '/demo-2',
-            title: 'Dark background',
-            items: [],
-          },
-          {
-            url: '/demo-3',
-            title: 'Small sidebar',
-            items: [],
-          },
-        ],
-      },
-      {
-        url: '/',
-        icon: <FiShoppingCart size={20} />,
-        title: 'E-commerce',
-        items: [
-          {
-            url: '/e-commerce',
-            title: 'Products',
-            items: [],
-          },
-          {
-            url: '/invoice',
-            title: 'Invoice',
-            items: [],
-          },
-          {
-            url: '/pricing-tables',
-            title: 'Pricing tables',
-            items: [],
-          },
-        ],
-      },
+      // {
+      //   url: '/',
+      //   icon: <FiList size={20} />,
+      //   title: 'Menu levels',
+      //   items: Array.from(Array(4).keys()).map((i) => {
+      //     return {
+      //       url: '/',
+      //       title: `Level 1-${i + 1}`,
+      //       items: Array.from(Array(4).keys()).map((j) => {
+      //         return {
+      //           url: '/',
+      //           title: `Level 2-${j + 1}`,
+      //           items: Array.from(Array(4).keys()).map((k) => {
+      //             return {
+      //               url: '/',
+      //               title: `Level 3-${k + 1}`,
+      //               items: Array.from(Array(4).keys()).map((l) => {
+      //                 return {
+      //                   url: '/',
+      //                   title: `Level 4-${l + 1}`,
+      //                   items: [],
+      //                 };
+      //               }),
+      //             };
+      //           }),
+      //         };
+      //       }),
+      //     };
+      //   }),
+      // },
+      // {
+      //   url: '/',
+      //   icon: <FiStar size={20} />,
+      //   title: 'Demos',
+      //   badge: {
+      //     color: 'bg-indigo-500 text-white',
+      //     text: 6,
+      //   },
+      //   items: [
+      //     {
+      //       url: '/demo-1',
+      //       title: 'Light background',
+      //       items: [],
+      //     },
+      //     {
+      //       url: '/demo-2',
+      //       title: 'Dark background',
+      //       items: [],
+      //     },
+      //     {
+      //       url: '/demo-3',
+      //       title: 'Small sidebar',
+      //       items: [],
+      //     },
+      //   ],
+      // },
+      // {
+      //   url: '/',
+      //   icon: <FiShoppingCart size={20} />,
+      //   title: 'E-commerce',
+      //   items: [
+      //     {
+      //       url: '/e-commerce',
+      //       title: 'Products',
+      //       items: [],
+      //     },
+      //     {
+      //       url: '/invoice',
+      //       title: 'Invoice',
+      //       items: [],
+      //     },
+      //     {
+      //       url: '/pricing-tables',
+      //       title: 'Pricing tables',
+      //       items: [],
+      //     },
+      //   ],
+      // },
     ],
   },
   {

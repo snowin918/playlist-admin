@@ -131,31 +131,37 @@ const Index: React.FC = () => {
 
   return (
     <>
-      <TopMenu />
-      <div className='lg:hidden flex shrink-0 justify-center overflow-x-auto overflow-y-hidden dark:bg-customBlack-100 rounded-b h-8 p-0 pointer-events-none'>
-        <div className='mx-2 my-0 flex flex-row items-center justify-center font-bold whitespace-nowrap'>
-          <div className='pr-2 text-base'>1.5 BB</div>
-          <div className='text-center text-sm text-customBlack-900 flex items-center justify-center'>
-            1.5 BB
+      <div className='relative flex-auto flex flex-col h-full w-full leading-normal'>
+        <div className='flex flex-col flex-1 min-h-0 overflow-clip dark:bg-customBlack-50 w-full z-2 h-screen'>
+          <div className='flex flex-col flex-1  min-h-0 overflow-clip dark:bg-customBlack-50 m-auto w-full'>
+            <TopMenu />
+            <div className='lg:hidden flex shrink-0 justify-center overflow-x-auto overflow-y-hidden dark:bg-customBlack-100 rounded-b h-8 p-0 pointer-events-none'>
+              <div className='mx-2 my-0 flex flex-row items-center justify-center font-bold whitespace-nowrap'>
+                <div className='pr-2 text-base'>1.5 BB</div>
+                <div className='text-center text-sm text-customBlack-900 flex items-center justify-center'>
+                  1.5 BB
+                </div>
+              </div>
+            </div>
+            <SubMenu
+              gameTabMenu={state.gameTabMenu}
+              selectedGameTabMenu={state.selectedGameTabMenu}
+              tabIndex={state.selectedTabIndex}
+              filterCards={state.filterCards}
+              isInclude={state.isInclude}
+              handComboStyles={state.handComboStyles}
+              handleClick={handleTabClick}
+              handleSelectContent={handleGameContentClick}
+              openHelpModal={handleOpenHelp}
+              toggleCardInclude={handleToggleCardInclude}
+              selectFilterCard={handleSelectFilterCard}
+              allClearFilterCard={handleClearFilterCard}
+              onChangeStyle={handleChangeHandComboStyle}
+            />
+            {renderContent()}
           </div>
         </div>
       </div>
-      <SubMenu
-        gameTabMenu={state.gameTabMenu}
-        selectedGameTabMenu={state.selectedGameTabMenu}
-        tabIndex={state.selectedTabIndex}
-        filterCards={state.filterCards}
-        isInclude={state.isInclude}
-        handComboStyles={state.handComboStyles}
-        handleClick={handleTabClick}
-        handleSelectContent={handleGameContentClick}
-        openHelpModal={handleOpenHelp}
-        toggleCardInclude={handleToggleCardInclude}
-        selectFilterCard={handleSelectFilterCard}
-        allClearFilterCard={handleClearFilterCard}
-        onChangeStyle={handleChangeHandComboStyle}
-      />
-      {renderContent()}
     </>
   );
 };

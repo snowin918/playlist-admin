@@ -27,7 +27,7 @@ const Layout1: React.FC<Layout1Props> = ({ children }) => {
           <LeftSidebar1 />
           <div className='main w-full bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white'>
             <Navbar1 />
-            <div className='h-full w-full p-4'>{children}</div>
+            <div className='h-full w-full'>{children}</div>
           </div>
         </div>
       </div>
