@@ -19,8 +19,6 @@ interface Props {
 }
 
 const Train: NextPage<Props> = (props) => {
-  const isServer = typeof window === 'undefined';
-  const WOW = !isServer ? require('wow.js') : null;
   const [padData, setPadData] = useState('');
   const [touchId, setTouchId] = useState('');
   const [number, setNumber] = useState(Math.floor(Math.random() * 10) + 1);

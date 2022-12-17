@@ -96,8 +96,7 @@
     "underscore": "^1.13.6",
     "unplugin-icons": "^0.14.11",
     "uuid": "^3.4.0",
-    "validator": "^13.7.0",
-    "wow.js": "^1.2.2"
+    "validator": "^13.7.0"
   },
   "license": "ISC",
   "devDependencies": {

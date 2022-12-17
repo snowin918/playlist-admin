@@ -24,7 +24,6 @@ const Index: NextPage<Props> = (props) => {
   const config = useAppSelector((state) => state.config);
   const { background } = config;
   const isServer = typeof window === 'undefined';
-  const WOW = !isServer ? require('wow.js') : null;
   const tinySlider = !isServer ? require('tiny-slider') : null;
 
   useEffect(() => {
