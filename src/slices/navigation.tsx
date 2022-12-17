@@ -64,6 +64,26 @@ const initialState: NavigationState[] = [
             title: 'Todo',
             items: [],
           },
+          {
+            url: '/testPage',
+            title: 'Test Page',
+            items: [],
+          },
+          {
+            url: '/landingPage',
+            title: 'Landing Page',
+            items: [],
+          },
+          {
+            url: '/view',
+            title: 'View',
+            items: [],
+          },
+          {
+            url: '/',
+            title: 'Homepage',
+            items: [],
+          },
         ],
       },
       {
