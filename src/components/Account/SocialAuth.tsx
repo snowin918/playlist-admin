@@ -4,6 +4,7 @@ import axios from 'axios';
 import catchErrors from 'utils/catchErrors';
 import { NextPage } from 'next';
 import { useGoogleLogin } from '@react-oauth/google';
+import FacebookLogin from 'react-facebook-login/dist/facebook-login-render-props';
 import { handleSocialLogin, handleLogin } from '../../utils/auth';
 
 import uuidv4 from 'uuid/v4';
@@ -154,13 +155,13 @@ const SocialAuth: NextPage<Props> = (props) => {
       <>
         <p className='mb-4 font-medium text-gray-700'>Sign in with</p>
         <div className='social-auth lg:w-1/3 w-full flex'></div>
-        <div className='w-1/2 flex'>
-          <button
-            onMouseDown={createRipple}
-            onClick={login}
-            className='p-8 border-2 dark:bg-slate-900 border-slate-600 rounded-md googleButton rtpButton'
-          >
-            <div className='' style={{ float: 'left' }}>
+        <div className='md:w-1/2 flex'>
+          <div className='w-1/3 flex mr-4'>
+            <button
+              onMouseDown={createRipple}
+              onClick={login}
+              className='w-full p-8 border-2 dark:bg-slate-900 border-slate-600 rounded-md googleButton rtpButton'
+            >
               <svg
                 className='inline mdi mdi-google -z-10'
                 viewBox='0 0 90 92'
@@ -186,8 +187,31 @@ const SocialAuth: NextPage<Props> = (props) => {
                 ></path>
               </svg>
               <div>Google</div>
-            </div>
-          </button>
+            </button>
+          </div>
+          <div className='w-1/3 flex'>
+            <FacebookLogin
+              appId={process.env.FACEBOOK_CLIENT_ID}
+              callback={facebookResponse}
+              render={(renderProps) => (
+                <button
+                  onMouseDown={createRipple}
+                  onClick={(event) => renderProps.onClick(event)}
+                  className='w-full p-8 border-2 dark:bg-slate-900 border-slate-600 rounded-md facebookButton rtpButton'
+                >
+                  <i
+                    className='mdi mdi-facebook'
+                    style={{
+                      fontSize: '65px',
+                      color: '#4267B2',
+                      lineHeight: '1',
+                    }}
+                  ></i>
+                  <div>Facebook</div>
+                </button>
+              )}
+            />
+          </div>
         </div>
       </>
 
