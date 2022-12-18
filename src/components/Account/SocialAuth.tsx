@@ -146,7 +146,7 @@ const SocialAuth: NextPage<Props> = (props) => {
             style={{ top: '50%' }}
           >
             <div className='flex justify-center items-center'>
-              <div className='w-24 h-24 border-l-4 border-purple-500 rounded-full animate-spin'></div>
+              <div className='w-24 h-24 border-l-4 border-slate-400 rounded-full animate-spin'></div>
             </div>
           </span>
         </div>
