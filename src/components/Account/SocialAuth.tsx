@@ -19,6 +19,27 @@ const SocialAuth: NextPage<Props> = (props) => {
   const [success, setSuccess] = React.useState(false);
   const [loginState, setLoginState] = React.useState(false);
 
+  async function createRipple(event) {
+    const button = event.currentTarget;
+    console.log(event);
+    const circle = document.createElement('span');
+    const diameter = Math.max(button.clientWidth, button.clientHeight);
+    const radius = diameter / 2;
+
+    circle.style.width = circle.style.height = `${diameter}px`;
+    circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+    circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+    circle.classList.add('ripple');
+
+    const ripple = button.getElementsByClassName('ripple')[0];
+
+    if (ripple) {
+      ripple.remove();
+    }
+
+    button.appendChild(circle);
+  }
+
   const callGoogle: any = useGoogleLogin({
     //set loading and disabled to true and hide the button
     onSuccess: async (response) => {
@@ -132,8 +153,14 @@ const SocialAuth: NextPage<Props> = (props) => {
         <p className='mb-4 font-medium text-gray-700'>Sign in with</p>
         <div className='social-auth lg:w-1/3 w-full flex'></div>
         <div className='w-1/2 flex'>
-          <button onClick={() => login()} className='w-full z-10'>
-            <div className='googleButton' style={{ float: 'left' }}>
+          <button
+            onClick={async function (event) {
+              await createRipple(event);
+              login();
+            }}
+            className='p-8 border-2 dark:bg-slate-900 border-slate-600 rounded-md googleButton rtpButton'
+          >
+            <div className='' style={{ float: 'left' }}>
               <svg
                 className='inline mdi mdi-google -z-10'
                 viewBox='0 0 90 92'
