@@ -20,6 +20,7 @@ const SocialAuth: NextPage<Props> = (props) => {
   const [loginState, setLoginState] = React.useState(false);
 
   async function createRipple(event) {
+    //set a timer to remove the ripple after 0.5 seconds
     const button = event.currentTarget;
     const circle = document.createElement('span');
     const diameter = Math.max(button.clientWidth, button.clientHeight);
@@ -32,7 +33,7 @@ const SocialAuth: NextPage<Props> = (props) => {
 
     const ripple = button.getElementsByClassName('ripple')[0];
 
-    if (ripple) {
+    if (ripple && !ripple.classList.contains('ripple')) {
       ripple.remove();
     }
 
@@ -54,6 +55,8 @@ const SocialAuth: NextPage<Props> = (props) => {
   });
 
   async function login() {
+    //wait 200ms
+    await new Promise((resolve) => setTimeout(resolve, 100));
     setLoading(true);
     setDisabled(true);
     callGoogle();
