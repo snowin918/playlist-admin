@@ -137,7 +137,7 @@ const SocialAuth: NextPage<Props> = (props) => {
   return (
     <div>
       {loading && (
-        <div className='w-full h-full fixed block top-0 left-0 bg-gray-600 opacity-75 z-50'>
+        <div className='w-full h-full fixed block top-0 left-0 bg-slate-600 opacity-30 z-50'>
           <span
             className='text-bold opacity-100 w-1/2 top-1/2 my-0 mx-auto block relative z-10'
             style={{ top: '50%' }}
