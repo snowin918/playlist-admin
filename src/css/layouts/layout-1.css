@@ -11,7 +11,7 @@
         @apply z-0 flex flex-col w-full;
       }
     }
-    &[data-collapsed='true'] {
+    &[data-collapsed='false'] {
       .left-sidebar {
         @apply translate-x-0;
       }
