@@ -21,7 +21,6 @@ const SocialAuth: NextPage<Props> = (props) => {
 
   async function createRipple(event) {
     const button = event.currentTarget;
-    console.log(event);
     const circle = document.createElement('span');
     const diameter = Math.max(button.clientWidth, button.clientHeight);
     const radius = diameter / 2;
@@ -154,10 +153,8 @@ const SocialAuth: NextPage<Props> = (props) => {
         <div className='social-auth lg:w-1/3 w-full flex'></div>
         <div className='w-1/2 flex'>
           <button
-            onClick={async function (event) {
-              await createRipple(event);
-              login();
-            }}
+            onMouseDown={createRipple}
+            onClick={login}
             className='p-8 border-2 dark:bg-slate-900 border-slate-600 rounded-md googleButton rtpButton'
           >
             <div className='' style={{ float: 'left' }}>
