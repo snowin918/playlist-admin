@@ -16,17 +16,19 @@ const Layout1: React.FC<Layout1Props> = ({ children }) => {
   const navigation = useAppSelector((state) => state.navigation);
   const dispatch = useAppDispatch();
 
-  const handleCloseSidebar = () => {
-    console.log('handleCloseSidebar');
-    console.log('window.innerWidth', window.innerWidth);
+  const handleCloseSidebar = async () => {
+    //console.log('handleCloseSidebar');
+    //console.log('window.innerWidth', window.innerWidth);
     //if collapsed and on viewport width > 768px
-    if (!collapsed && window.innerWidth <= 768) {
-      console.log('collapsed', collapsed);
-      dispatch(
-        setConfig({
-          collapsed: !collapsed,
-        })
-      );
+    if (!collapsed) {
+      if (window.innerWidth <= 768) {
+        //console.log('collapsed', collapsed);
+        dispatch(
+          setConfig({
+            collapsed: !collapsed,
+          })
+        );
+      }
     }
   };
 
