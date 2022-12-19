@@ -14,6 +14,19 @@ const Layout1: React.FC<Layout1Props> = ({ children }) => {
   const config = useAppSelector((state) => state.config);
   const { background, layout, collapsed } = config;
 
+  //function that returns true if the viewport is is less than 768px wide and the sidebar is not collapsed
+  const isMobile = () => {
+    //if window is not undefined
+
+    if (typeof window !== 'undefined') {
+      if (window.innerWidth <= 768 && !collapsed) {
+        return true;
+      }
+    } else {
+      return false;
+    }
+  };
+
   const navigation = useAppSelector((state) => state.navigation);
   const dispatch = useAppDispatch();
 
@@ -46,7 +59,8 @@ const Layout1: React.FC<Layout1Props> = ({ children }) => {
         <RightSidebar1 />
         <div
           className={clsx(
-            window.innerWidth <= 768 && !collapsed && 'overflow-y-hidden',
+            isMobile() && 'overflow-y-hidden',
+            !isMobile() && '',
             'h-full wrapper'
           )}
         >
