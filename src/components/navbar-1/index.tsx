@@ -20,19 +20,20 @@ const Navbar: React.FC = () => {
     <div className='bg-white dark:bg-gray-900 text-gray-900 dark:text-white border-b border-gray-100 dark:border-gray-800 z-10'>
       <div className='flex items-center justify-start w-full'>
         {/* <Logo /> */}
-
-        <button
-          onClick={() =>
-            dispatch(
-              setConfig({
-                collapsed: !collapsed,
-              })
-            )
-          }
-          className='mx-4'
-        >
-          <FiMenu size={20} />
-        </button>
+        {collapsed && (
+          <button
+            onClick={() =>
+              dispatch(
+                setConfig({
+                  collapsed: !collapsed,
+                })
+              )
+            }
+            className='mx-4'
+          >
+            <FiMenu size={20} />
+          </button>
+        )}
 
         {/* <Search /> */}
         <Dropdown6 />
