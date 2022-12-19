@@ -66,7 +66,7 @@ const Logo: React.FC = () => {
                 })
               )
             }
-            className='block ml-auto mr-4 lg:hidden'
+            className='block ml-auto mr-1 lg:hidden'
           >
             <FiMenu size={20} />
           </button>

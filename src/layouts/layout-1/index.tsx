@@ -4,6 +4,7 @@ import LeftSidebar1 from 'components/left-sidebar-1';
 import RightSidebar1 from 'components/right-sidebar-1';
 import Script from 'next/script';
 import { setConfig } from 'slices/config';
+import clsx from 'clsx';
 
 export type Layout1Props = {
   children: React.ReactNode;
@@ -50,7 +51,15 @@ const Layout1: React.FC<Layout1Props> = ({ children }) => {
             className='main w-full bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white'
           >
             <Navbar1 />
-            <div className='h-full w-full'>{children}</div>
+            <div
+              className={clsx(
+                !collapsed && 'overflow-y-hidden',
+                collapsed && '',
+                'h-full w-full'
+              )}
+            >
+              {children}
+            </div>
           </div>
         </div>
       </div>
