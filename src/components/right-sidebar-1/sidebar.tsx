@@ -4,8 +4,8 @@ import Switch from 'react-switch';
 import { getColor } from 'functions/colors';
 
 const Component: React.FC = () => {
-  const onColor = `blue-200`;
-  const onHandleColor = `blue-500`;
+  const onColor = `blue-500`;
+  const onHandleColor = `blue-600`;
   const offColor = `gray-200`;
   const offHandleColor = 'white';
   const config = useAppSelector((state) => state.config);
