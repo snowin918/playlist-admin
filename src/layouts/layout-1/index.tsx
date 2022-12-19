@@ -12,7 +12,7 @@ export type Layout1Props = {
 
 const Layout1: React.FC<Layout1Props> = ({ children }) => {
   const config = useAppSelector((state) => state.config);
-  const { background, layout, collapsed } = config;
+  const { background, layout, collapsed, rightSidebar } = config;
 
   //function that returns true if the viewport is is less than 768px wide and the sidebar is not collapsed
   const isMobile = () => {
@@ -40,6 +40,15 @@ const Layout1: React.FC<Layout1Props> = ({ children }) => {
         dispatch(
           setConfig({
             collapsed: !collapsed,
+          })
+        );
+      }
+    } else if (rightSidebar) {
+      if (window.innerWidth <= 768) {
+        //console.log('collapsed', collapsed);
+        dispatch(
+          setConfig({
+            rightSidebar: !rightSidebar,
           })
         );
       }
