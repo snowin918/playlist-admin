@@ -1,5 +1,5 @@
 import baseUrl from '../utils/baseUrl';
-import { parseCookies } from 'nookies';
+import { parseCookies, destroyCookie } from 'nookies';
 import cookie from 'js-cookie';
 import axios from 'axios';
 import PlansDom from '../components/Plan/PlansLoad';
@@ -438,15 +438,26 @@ export const getServerSideProps = async (ctx) => {
         },
       };
     } else {
-      console.log('$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$');
-      const payload = { headers: { Authorization: token } };
-      const url = `${baseUrl}/api/account`;
-      const responseUser = await axios.get(url, payload);
-      const user = responseUser.data;
-      console.log('user', user);
-      return {
-        props: { queries: ctx.query, user: user },
-      };
+      try {
+        const payload = { headers: { Authorization: token } };
+        const url = `${baseUrl}/api/account`;
+        const responseUser = await axios.get(url, payload);
+        const user = responseUser.data;
+        console.log('user', user);
+        return {
+          props: { queries: ctx.query, user: user },
+        };
+      } catch (error) {
+        console.log(error);
+        destroyCookie(ctx, 'token');
+        console.log('destroyed token');
+        return {
+          redirect: {
+            destination: '/login?redirect=subscription',
+            permanent: false,
+          },
+        };
+      }
     }
   }
 };
