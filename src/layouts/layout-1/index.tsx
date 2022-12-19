@@ -44,22 +44,19 @@ const Layout1: React.FC<Layout1Props> = ({ children }) => {
         }`}
       >
         <RightSidebar1 />
-        <div className='h-full wrapper'>
+        <div
+          className={clsx(
+            window.innerWidth <= 768 && !collapsed && 'overflow-y-hidden',
+            'h-full wrapper'
+          )}
+        >
           <LeftSidebar1 />
           <div
             onClick={handleCloseSidebar}
             className='main w-full bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white'
           >
             <Navbar1 />
-            <div
-              className={clsx(
-                !collapsed && 'overflow-y-hidden',
-                collapsed && '',
-                'h-full w-full'
-              )}
-            >
-              {children}
-            </div>
+            <div className='h-full w-full'>{children}</div>
           </div>
         </div>
       </div>

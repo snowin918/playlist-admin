@@ -160,7 +160,7 @@ class MyDocument extends Document {
           <meta name='msapplication-TileColor' content='#22a9fd' />
           <meta name='theme-color' content='#22a9fd' />
         </Head>
-        <body className='text-base text-black bg-gray-50 dark:text-white dark:bg-slate-900'>
+        <body className='text-base text-black bg-gray-50 dark:text-white dark:bg-customBlack-50'>
           <div id='portal' />
           <Main />
 
