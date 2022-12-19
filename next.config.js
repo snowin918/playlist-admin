@@ -96,7 +96,7 @@ module.exports = (phase) => {
     })(),
     FACEBOOK_CLIENT_SECRET: (() => {
       if (isDev) return '1e25737aaed255ac50e38631beb8e677';
-      if (isProd) return process.env.FACEBOOK_PASS;
+      if (isProd) return '1e25737aaed255ac50e38631beb8e677';
       if (isStaging) return '1e25737aaed255ac50e38631beb8e677';
       return 'FACEBOOK_CLIENT_SECRET:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
