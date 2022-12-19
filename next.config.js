@@ -26,9 +26,9 @@ module.exports = (phase) => {
         (isProd && process.env.VERCEL_GIT_COMMIT_REF === 'master-br') ||
         (isProd && process.env.VERCEL_GIT_COMMIT_REF === 'test-br')
       ) {
-        return 'mongodb+srv://mmdev:pirate29@cluster0.0xjlw.mongodb.net/test?retryWrites=true&w=majority';
+        return 'mongodb+srv://devrtp:devrtp@rtpdev.nbhviqg.mongodb.net/?retryWrites=true&w=majority';
       } else {
-        return 'mongodb+srv://mmdev:pirate29@cluster0.0xjlw.mongodb.net/test?retryWrites=true&w=majority';
+        return 'mongodb+srv://devrtp:devrtp@rtpdev.nbhviqg.mongodb.net/?retryWrites=true&w=majority';
       }
     })(),
     GIT_BRANCH: (() => {
