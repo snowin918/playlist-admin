@@ -24,7 +24,7 @@ const Dropdown: React.FC = () => {
               />
               <span
                 className={clsx(
-                  'duration-300 ease-in-out',
+                  'duration-300 ease-in-out rtpFont',
                   !open && '',
                   open && 'text-blue-600'
                 )}

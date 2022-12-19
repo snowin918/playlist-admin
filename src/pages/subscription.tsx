@@ -36,6 +36,27 @@ declare global {
   }
 }
 
+function createRipple(event) {
+  const button = event.currentTarget;
+
+  const circle = document.createElement('span');
+  const diameter = Math.max(button.clientWidth, button.clientHeight);
+  const radius = diameter / 2;
+
+  circle.style.width = circle.style.height = `${diameter}px`;
+  circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+  circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+  circle.classList.add('ripple');
+
+  const ripple = button.getElementsByClassName('ripple')[0];
+
+  if (ripple) {
+    ripple.remove();
+  }
+
+  button.appendChild(circle);
+}
+
 const Subscription: NextPage<Props> = (props) => {
   const [invoices, setInvoices] = useState([]);
   const [changingPlan, setChangingPlan] = useState(false);
@@ -307,8 +328,9 @@ const Subscription: NextPage<Props> = (props) => {
           <Card ref={(cardForm) => (cardForm = cardForm)} />
         </div>
         <Button
-          className='mt-2 inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
+          className='mt-4 rtpButton rtpFont inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-500'
           onClick={handleUpdatePayment}
+          onMouseDown={createRipple}
         >
           Update Payment
         </Button>
@@ -322,7 +344,8 @@ const Subscription: NextPage<Props> = (props) => {
         <Plans currentPlan={customers.subscription.plan} plans={plans} />
         <Button
           onClick={handleChangeSubscription}
-          className='mt-4 mb-4 inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
+          onMouseDown={createRipple}
+          className='mt-4 rtpButton rtpFont inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-500'
         >
           {customers?.subscription?.status === 'cancelling'
             ? 'Resubscribe'
@@ -340,7 +363,7 @@ const Subscription: NextPage<Props> = (props) => {
       : '';
 
   return (
-    <div className='Subscription'>
+    <div className='p-4 Subscription'>
       <Script src='https://js.stripe.com/v3/' />
       <PlansDom />
       <div className='mb-4'>{renderSubscriptionStatus()}</div>
@@ -357,14 +380,15 @@ const Subscription: NextPage<Props> = (props) => {
           </p>
 
           {customers?.subscription?.status !== 'comped' ? (
-            <Button
-              className='mt-4 inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
+            <button
+              className='mt-4 rtpButton rtpFont inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-500'
               onClick={() => {
                 setChangingPlan(!changingPlan);
               }}
+              onMouseDown={createRipple}
             >
               {changingPlan ? 'Cancel' : 'Change Plan'}
-            </Button>
+            </button>
           ) : (
             true
           )}
@@ -387,10 +411,11 @@ const Subscription: NextPage<Props> = (props) => {
           </p>
           {customers.subscription.status !== 'comped' ? (
             <Button
-              className='mt-4 inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
+              className='mt-4 rtpButton rtpFont inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm text-white shadow-sm hover:bg-blue-500'
               onClick={() => {
                 setUpdatingPayment(!updatingPayment);
               }}
+              onMouseDown={createRipple}
             >
               {updatingPayment ? 'Cancel' : 'Update Payment'}
             </Button>

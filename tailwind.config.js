@@ -51,7 +51,7 @@ module.exports = {
         primary: '#3B82F6',
         error: '#f55353',
         customBlack: {
-          50: '#121212',
+          50: '#131313',
           100: '#1e1e1e',
           200: '#2f2f2f',
           300: '#3f3f3f',

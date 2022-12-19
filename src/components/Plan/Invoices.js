@@ -47,7 +47,7 @@ class InvoiceList extends React.Component {
                       <tr key={_id}>
                         <td className='text-white px-3 py-2 border-b border-gray-100 dark:border-gray-800 whitespace-nowrap'>
                           {paid ? (
-                            <label className='p-2 rounded bg-green-500'>
+                            <label className='rtpFont p-2 rounded bg-green-500'>
                               Paid
                             </label>
                           ) : (

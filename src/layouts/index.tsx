@@ -75,6 +75,7 @@ const Layouts: React.FC<LayoutProps> = ({ children }) => {
 
     case '/view':
     case '/train':
+    case '/subscription':
       return <Layout1>{children}</Layout1>;
     default:
       return <Layout1>{children}</Layout1>;

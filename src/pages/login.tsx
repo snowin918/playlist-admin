@@ -31,27 +31,28 @@ interface Props {
   url: string;
 }
 
-const Index: NextPage<Props> = (props) => {
-  function createRipple(event) {
-    const button = event.currentTarget;
+function createRipple(event) {
+  const button = event.currentTarget;
 
-    const circle = document.createElement('span');
-    const diameter = Math.max(button.clientWidth, button.clientHeight);
-    const radius = diameter / 2;
+  const circle = document.createElement('span');
+  const diameter = Math.max(button.clientWidth, button.clientHeight);
+  const radius = diameter / 2;
 
-    circle.style.width = circle.style.height = `${diameter}px`;
-    circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
-    circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
-    circle.classList.add('ripple');
+  circle.style.width = circle.style.height = `${diameter}px`;
+  circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+  circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+  circle.classList.add('ripple');
 
-    const ripple = button.getElementsByClassName('ripple')[0];
+  const ripple = button.getElementsByClassName('ripple')[0];
 
-    if (ripple) {
-      ripple.remove();
-    }
-
-    button.appendChild(circle);
+  if (ripple) {
+    ripple.remove();
   }
+
+  button.appendChild(circle);
+}
+
+const Index: NextPage<Props> = (props) => {
   const config = useAppSelector((state) => state.config);
   const [user, setUser] = React.useState(INITIAL_USER);
   const [disabled, setDisabled] = React.useState(false);
@@ -222,19 +223,22 @@ const Index: NextPage<Props> = (props) => {
 
                 <div className='flex justify-start space-x-2'>
                   <button
-                    onClick={createRipple}
+                    onClick={() => {
+                      reset();
+                    }}
+                    onMouseDown={createRipple}
                     disabled={isSubmitting || loading}
                     type='button'
-                    className='rtpFont rtpButton disabled:opacity-25 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 dark:bg-gray-600 dark:hover:bg-gray-700 dark:text-white dark:border-gray-600 dark:hover:border-gray-700 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500'
+                    className='rtpFont rtpButton disabled:opacity-25 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white dark:border-gray-600 dark:hover:border-gray-700 rounded-md shadow-sm hover:bg-gray-50 '
                   >
                     Cancel
                   </button>
 
                   <button
                     type='submit'
-                    onClick={createRipple}
+                    onMouseDown={createRipple}
                     disabled={isSubmitting || loading}
-                    className='rtpFont rtpButton disabled:opacity-25 inline-flex justify-center px-3 py-2 ml-3 text-sm font-medium text-white bg-blue-500 border border-transparent shadow-sm rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500'
+                    className='rtpFont rtpButton disabled:opacity-25 inline-flex justify-center px-3 py-2 ml-3 text-sm font-medium text-white bg-blue-600 border border-transparent shadow-sm rounded-md hover:bg-blue-500 '
                   >
                     Submit
                   </button>
