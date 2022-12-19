@@ -55,9 +55,9 @@ const SocialAuth: NextPage<Props> = (props) => {
     },
   });
 
-  async function login() {
+  async function loginGoogle() {
     //wait 200ms
-    await new Promise((resolve) => setTimeout(resolve, 100));
+    await new Promise((resolve) => setTimeout(resolve, 200));
     setLoading(true);
     setDisabled(true);
     callGoogle();
@@ -99,43 +99,28 @@ const SocialAuth: NextPage<Props> = (props) => {
     }
   }
 
-  async function facebookResponse(response) {
+  const facebookResponse = async function (response) {
     try {
-      this.setState({ loading: true });
-      this.setState({ error: '' });
+      setLoading(true);
+      setError('');
       if (response.accessToken) {
-        const url = `${baseUrl}/api/auth/facebook?login=${
-          this.props.login ? 'true' : 'false'
-        }&optin=${this.props.optin ? 'true' : 'false'}&_fprom_track=${
-          this.props.login ? '' : uuidv4()
-        }`;
+        const url = `${baseUrl}/api/auth/facebook?login=true`;
         const payload = { access_token: response.accessToken };
         const result = await axios.post(url, payload);
-
-        if (this.props.login) {
-          handleLogin(result.data);
-        } else {
-          handleSocialLogin(result.data);
-        }
+        handleLogin(result.data);
       } else {
-        this.setState({
-          loading: false,
-          success: false,
-          error: 'Error signing up user as facebook. Please try again later',
-        });
+        setLoading(false);
+        setSuccess(false);
+        catchErrors('error', setError);
       }
-    } catch (e) {
-      this.setState({
-        loading: false,
-        success: false,
-        error: e.response?.data
-          ? e.response?.data
-          : 'Error signing up user as facebook. Please try again later',
-      });
+    } catch (error) {
+      setLoading(false);
+      setSuccess(false);
+      catchErrors(error, setError);
     } finally {
-      this.setState({ loading: false });
+      setLoading(false);
     }
-  }
+  };
 
   return (
     <div>
@@ -159,7 +144,7 @@ const SocialAuth: NextPage<Props> = (props) => {
           <div className='w-1/3 flex mr-4'>
             <button
               onMouseDown={createRipple}
-              onClick={login}
+              onClick={loginGoogle}
               className='w-full p-8 border-2 dark:bg-slate-900 border-slate-600 rounded-md googleButton rtpButton'
             >
               <svg
@@ -196,7 +181,11 @@ const SocialAuth: NextPage<Props> = (props) => {
               render={(renderProps) => (
                 <button
                   onMouseDown={createRipple}
-                  onClick={(event) => renderProps.onClick(event)}
+                  onClick={async (event) => {
+                    await new Promise((resolve) => setTimeout(resolve, 200));
+                    renderProps.onClick(event);
+                    setLoading(true);
+                  }}
                   className='w-full p-8 border-2 dark:bg-slate-900 border-slate-600 rounded-md facebookButton rtpButton'
                 >
                   <i

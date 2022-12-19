@@ -89,15 +89,15 @@ module.exports = (phase) => {
       return 'GOOGLE_CLIENT_SECRET:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     FACEBOOK_CLIENT_ID: (() => {
-      if (isDev) return 'xxx';
-      if (isProd) return 'xxx';
-      if (isStaging) return 'xx';
+      if (isDev) return '1558418367702023';
+      if (isProd) return '1558418367702023';
+      if (isStaging) return '1558418367702023';
       return 'FACEBOOK_APP_ID:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     FACEBOOK_CLIENT_SECRET: (() => {
-      if (isDev) return 'xx';
+      if (isDev) return '1e25737aaed255ac50e38631beb8e677';
       if (isProd) return process.env.FACEBOOK_PASS;
-      if (isStaging) return 'xxx';
+      if (isStaging) return '1e25737aaed255ac50e38631beb8e677';
       return 'FACEBOOK_CLIENT_SECRET:not (isDev,isProd && !isStaging,isProd && isStaging)';
     })(),
     TWITTER_CONSUMER_KEY: (() => {
