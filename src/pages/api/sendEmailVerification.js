@@ -16,7 +16,7 @@ export default async (req, res) => {
     const mailOptions = {
       from: 'support@rangetrainerpro.com',
       to: `${email}`,
-      subject: 'RangeTrainer.app.com - Confirm Email Address',
+      subject: 'RangeTrainerPro.com - Confirm Email Address',
       text: `Verification Code: ${code}\n`,
     };
 

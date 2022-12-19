@@ -40,7 +40,7 @@ export default async (req, res) => {
       const mailOptions = {
         from: 'support@rangetrainerpro.com',
         to: `${user.username}`,
-        subject: 'RangeTrainer.app.com - Reset Email Link',
+        subject: 'RangeTrainerPro.com - Reset Email Link',
         text:
           'A password request was made for your account. Click the link below to enter a new password.\n\n' +
           `${baseUrl}/reset?token=${token}\n\n` +
