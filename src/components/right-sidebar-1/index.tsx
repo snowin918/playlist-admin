@@ -26,7 +26,7 @@ const RightSidebar: React.FC = () => {
       <div className='absolute top-0 left-0 bottom-0 h-full overflow-x-auto'>
         <div className='w-64 h-full'>
           <div className='flex flex-col'>
-            <div className='flex flex-row items-center justify-between h-16 px-4 text-white bg-blue-600'>
+            <div className='flex flex-row items-center justify-between h-16 px-4 text-white bg-gradient-to-t from-blue-600 from-blue-500 to-purple-500'>
               <div className='text-sm font-bold tracking-wider uppercase'>
                 Settings
               </div>

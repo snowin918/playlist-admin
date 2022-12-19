@@ -11,7 +11,7 @@ const Dropdown: React.FC = () => {
       <div>
         <Menu.Button className='relative py-2 focus:outline-none'>
           <TbSwords size={22} />
-          <span className='absolute inline-flex items-center justify-center w-4 h-4 p-0 font-bold leading-none text-center text-white bg-blue-600 rounded-full top-[1px] right-[14px] text-xs ring-2 ring-white'>
+          <span className='absolute inline-flex items-center justify-center w-4 h-4 p-0 font-bold leading-none text-center text-white bg-gradient-to-t from-blue-600 via-purple-600 to-purple-600 rounded-full top-[1px] right-[14px] text-xs ring-2 ring-white'>
             3
           </span>
         </Menu.Button>

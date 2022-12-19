@@ -54,7 +54,9 @@ const Logo: React.FC = () => {
               />
             </svg>
 
-            <span className='rtpFont ml-1 mt-5 mb-5'>rangetrainer</span>
+            <span className='rtpFont ml-1 mt-5 mb-5 lg:leading-normal leading-normal letter-spacing-1'>
+              rangetrainer
+            </span>
           </a>
         </Link>
         {!collapsed && (
