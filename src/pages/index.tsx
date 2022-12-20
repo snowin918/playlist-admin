@@ -7,6 +7,7 @@ import { NextPage } from 'next';
 import { useAppSelector, useAppDispatch } from 'store';
 import feather from 'feather-icons';
 import Footer from 'components/landing/footer';
+import Router from 'next/router';
 
 interface Props {
   username: string;
@@ -27,36 +28,12 @@ const Index: NextPage<Props> = (props) => {
   const tinySlider = !isServer ? require('tiny-slider') : null;
 
   useEffect(() => {
-    //get the cookie for Cookie Accepted
     const cookies = parseCookies();
-    if (cookies.CookieConsent === 'true') {
-      setCookieAccepted(true);
-    } else {
-      setCookieAccepted(false);
+    const token = cookies.token;
+    if (token) {
+      Router.push('/dashboard');
     }
-    //get the cookie for Layout
-  }, [cookieAccepted]);
 
-  const changeBackground = () => {
-    const navbarHeight: number =
-      document.getElementById('topnav')?.clientHeight!;
-    if (window.scrollY >= navbarHeight) {
-      setNavbar(true);
-    } else {
-      setNavbar(false);
-    }
-  };
-
-  const acceptedCookie = () => {
-    setCookieAccepted(true);
-    setCookie(null, 'CookieConsent', 'true', {
-      maxAge: 30 * 24 * 60 * 60,
-      path: '/',
-      sameSite: 'lax',
-    });
-  };
-
-  useEffect(() => {
     const slider = tinySlider.tns({
       container: '.my-slider',
       items: 1,
@@ -95,6 +72,36 @@ const Index: NextPage<Props> = (props) => {
       changeBackground();
     });
   }, []);
+
+  useEffect(() => {
+    //get the cookie for Cookie Accepted
+    const cookies = parseCookies();
+    if (cookies.CookieConsent === 'true') {
+      setCookieAccepted(true);
+    } else {
+      setCookieAccepted(false);
+    }
+    //get the cookie for Layout
+  }, [cookieAccepted]);
+
+  const changeBackground = () => {
+    const navbarHeight: number =
+      document.getElementById('topnav')?.clientHeight!;
+    if (window.scrollY >= navbarHeight) {
+      setNavbar(true);
+    } else {
+      setNavbar(false);
+    }
+  };
+
+  const acceptedCookie = () => {
+    setCookieAccepted(true);
+    setCookie(null, 'CookieConsent', 'true', {
+      maxAge: 30 * 24 * 60 * 60,
+      path: '/',
+      sameSite: 'lax',
+    });
+  };
 
   return (
     <>
@@ -193,7 +200,7 @@ const Index: NextPage<Props> = (props) => {
               </p>
 
               <div className='mt-6'>
-                <Link href='/view'>
+                <Link href='/login'>
                   <a className='relative inline-flex items-center justify-center p-4 px-5 py-3 overflow-hidden font-medium text-blue-600 transition duration-300 ease-out rounded-full shadow-xl group hover:ring-1 hover:ring-purple-500'>
                     <span className='absolute inset-0 w-full h-full bg-gradient-to-br from-blue-600 via-purple-600 to-pink-700'></span>
                     <span className='absolute bottom-0 right-0 block w-64 h-64 mb-32 mr-4 transition duration-500 origin-bottom-left transform rotate-45 translate-x-24 bg-pink-500 rounded-full opacity-30 group-hover:rotate-90 ease'></span>
