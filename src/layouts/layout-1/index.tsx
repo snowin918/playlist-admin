@@ -5,6 +5,7 @@ import RightSidebar1 from 'components/right-sidebar-1';
 import Script from 'next/script';
 import { setConfig } from 'slices/config';
 import clsx from 'clsx';
+import Transition from 'components/Transitions/Transition';
 
 export type Layout1Props = {
   children: React.ReactNode;
@@ -74,12 +75,15 @@ const Layout1: React.FC<Layout1Props> = ({ children }) => {
           )}
         >
           <LeftSidebar1 />
+
           <div
             onClick={handleCloseSidebar}
             className='main w-full bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-white'
           >
             <Navbar1 />
-            <div className='h-full w-full'>{children}</div>
+            <Transition>
+              <div className='h-full w-full'>{children}</div>
+            </Transition>
           </div>
         </div>
       </div>

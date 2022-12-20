@@ -4,17 +4,9 @@ import ButtonItem from 'components/buttons/ripple';
 const LandingPage: React.FC = () => {
   return (
     <div className='mt-4 text-center max-w-6xl w-full px-4 gap-6 grid grid-rows-3 md:grid-cols-3 grid-auto-flow-col mx-auto my-auto'>
-      <ButtonItem url='/dashboard' text='View Solves' />
-      <Link href='/train'>
-        <a
-          href='/train'
-          className='animation-delay-[100ms] rtpFont cursor-pointer transition-all duration-200 ease-in-out transform hover:-translate-y-1 hover:scale-105 animate animate__animated animate__fadeIn p-6 bg-white border border-gray-200 rounded-lg shadow-md hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700'
-        >
-          <h5 className='select-none mb-2 text-2xl  tracking-tight text-gray-900 dark:text-white'>
-            Train
-          </h5>
-        </a>
-      </Link>
+      <ButtonItem url='/view' text='View Solves' />
+      <ButtonItem url='/train' text='Train' />
+
       <a
         href='#'
         className='animation-delay-[200ms] rtpFont transition-all duration-200 ease-in-out transform hover:-translate-y-1 hover:scale-105 animate__animated animate__fadeIn p-6 bg-white border border-gray-200 rounded-lg shadow-md hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700'
