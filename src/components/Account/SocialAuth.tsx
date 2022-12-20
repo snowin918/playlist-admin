@@ -85,7 +85,7 @@ const SocialAuth: NextPage<Props> = (props) => {
       let redirect = props.url;
 
       if (redirect == '') {
-        redirect = '/view';
+        redirect = '/dashboard';
       }
       if (loginState) {
         handleLogin(result.data, redirect);

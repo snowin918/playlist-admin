@@ -9,7 +9,7 @@ export function handleLogin(token, redirect) {
     redirect === null ||
     redirect === ''
   ) {
-    Router.push('/view');
+    Router.push('/dashboard');
   } else {
     let input = redirect;
     var redirectValue = input['redirect'];
@@ -24,7 +24,7 @@ export function handleLogin(token, redirect) {
     console.log(redirectValue + queryString);
     let final = redirectValue + queryString;
     if (final == 'undefined') {
-      final = '/view';
+      final = '/dashboard';
     }
     Router.push(final);
   }
@@ -39,7 +39,7 @@ export function handleSocialLogin(token, redirect) {
     redirect === null ||
     redirect === ''
   ) {
-    Router.push('/view');
+    Router.push('/dashboard');
   } else {
     let input = redirect;
     var redirectValue = input['redirect'];
@@ -54,7 +54,7 @@ export function handleSocialLogin(token, redirect) {
     console.log(redirectValue + queryString);
     let final = redirectValue + queryString;
     if (final == 'undefined') {
-      final = '/view';
+      final = '/dashboard';
     }
     console.log(final);
     Router.push(final);

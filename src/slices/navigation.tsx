@@ -76,7 +76,7 @@ const initialState: NavigationState[] = [
           },
           {
             url: '/view',
-            title: 'View',
+            title: 'View Solves',
             items: [],
           },
           {
