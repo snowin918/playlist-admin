@@ -131,7 +131,7 @@ const SocialAuth: NextPage<Props> = (props) => {
             style={{ top: '50%' }}
           >
             <div className='flex justify-center items-center'>
-              <div className='w-24 h-24 border-l-4 border-slate-400 rounded-full animate-spin'></div>
+              <div className='w-24 h-24 border-l-4  border-slate-400 rounded-full animate-spin'></div>
             </div>
           </span>
         </div>
@@ -145,7 +145,7 @@ const SocialAuth: NextPage<Props> = (props) => {
             <button
               onMouseDown={createRipple}
               onClick={loginGoogle}
-              className='w-full p-8 border-2 dark:bg-slate-900 border-slate-600 rounded-md googleButton rtpButton'
+              className='hover:bg-slate-200 w-full p-8 border-2 dark:bg-slate-900 dark:hover:bg-slate-800 border-slate-600 rounded-md googleButton rtpButton'
             >
               <svg
                 className='inline mdi mdi-google -z-10'
@@ -186,7 +186,7 @@ const SocialAuth: NextPage<Props> = (props) => {
                     renderProps.onClick(event);
                     setLoading(true);
                   }}
-                  className='w-full p-8 border-2 dark:bg-slate-900 border-slate-600 rounded-md facebookButton rtpButton'
+                  className='w-full p-8 border-2 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border-slate-600 rounded-md facebookButton rtpButton'
                 >
                   <i
                     className='mdi mdi-facebook'
