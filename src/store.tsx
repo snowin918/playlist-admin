@@ -25,6 +25,8 @@ export type AppState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
 
 export default store;
-storeSynchronize(store);
+storeSynchronize(store, {
+  whitelist: ['poker', 'config'],
+});
 export const useAppDispatch = (): AppDispatch => useDispatch<AppDispatch>();
 export const useAppSelector: TypedUseSelectorHook<AppState> = useSelector;
