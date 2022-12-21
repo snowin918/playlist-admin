@@ -107,12 +107,12 @@ const TestPage: NextPage<Props> = (props) => {
           );
         }}
       ></button>
-      <div>{props.user.email} -- from parent page Props</div>
-      <div>{background} -- from Redux state</div>
-      <div>{game} -- from Redux state</div>
-      <div>{JSON.stringify(props.queries)} -- from URL params</div>
-      <div>{JSON.stringify(customerData)} -- from useEffect</div>
-      <div>{JSON.stringify(props.trainLogs)} -- from getServerSideProps</div>
+      <div className='mb-4'>{props.user.email} </div>
+      {/* <div>{background} -- from Redux state</div> */}
+      <div>Game Type: {game}</div>
+      {/* <div>{JSON.stringify(props.queries)} -- from URL params</div>
+      <div>{JSON.stringify(customerData)} -- from useEffect</div> */}
+      {/* <div>{JSON.stringify(props.trainLogs)} -- from getServerSideProps</div> */}
     </>
   );
 };

@@ -3,8 +3,9 @@ import Router from 'next/router';
 import Layout from 'layouts';
 import { Provider } from 'react-redux';
 import Head from 'next/head';
-import store from 'store';
+import { store, persistor } from 'store';
 import { GoogleOAuthProvider } from '@react-oauth/google';
+import { PersistGate } from 'redux-persist/integration/react';
 
 import 'css/layouts/layout-1.css';
 import 'css/layouts/layout-2.css';
@@ -38,18 +39,20 @@ class MyApp extends App {
     return (
       <GoogleOAuthProvider clientId={process.env.GOOGLE_CLIENT_ID}>
         <Provider store={store}>
-          <Layout>
-            <Head>
-              <title>
-                RangeTrainer.app - The best way to improve your poker game!
-              </title>
-              <meta
-                name='viewport'
-                content='width=device-width, initial-scale=1, shrink-to-fit=no, maximum-scale=1'
-              />
-            </Head>
-            <Component {...pageProps} />
-          </Layout>
+          <PersistGate loading={null} persistor={persistor}>
+            <Layout>
+              <Head>
+                <title>
+                  RangeTrainer.app - The best way to improve your poker game!
+                </title>
+                <meta
+                  name='viewport'
+                  content='width=device-width, initial-scale=1, shrink-to-fit=no, maximum-scale=1'
+                />
+              </Head>
+              <Component {...pageProps} />
+            </Layout>
+          </PersistGate>
         </Provider>
       </GoogleOAuthProvider>
     );
