@@ -5,6 +5,7 @@ import configReducer from 'slices/config';
 import leftSidebarReducer from 'slices/left-sidebar';
 import navigationReducer from 'slices/navigation';
 import pokerReducer from 'slices/poker';
+import storeSynchronize from 'redux-localstore';
 
 const store = configureStore({
   reducer: {
@@ -24,6 +25,6 @@ export type AppState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
 
 export default store;
-
+storeSynchronize(store);
 export const useAppDispatch = (): AppDispatch => useDispatch<AppDispatch>();
 export const useAppSelector: TypedUseSelectorHook<AppState> = useSelector;
